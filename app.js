@@ -20,10 +20,12 @@
   /* ---------------- Données ---------------- */
   const blank = () => ({
     version: 1,
-    settings: { ftp: P.meta.ftpDefault, eventDate: P.meta.event.date, gh: { repo: "frederictillier-design/Mon-Plan-T1-2027", path: "data/journal.json", branch: "main", token: "" } },
+    settings: { ftp: P.meta.ftpDefault, ref: "ftp", cp: null, wp: null, eventDate: P.meta.event.date, gh: { repo: "frederictillier-design/Mon-Plan-T1-2027", path: "data/journal.json", branch: "main", token: "" } },
     log: {},        // "YYYY-MM-DD|workoutKey" -> {status, dur, w, np, hr, cad, rpe, feel, note, ts}
     weights: [],    // {date, kg}
     tests: [],      // {date, w20, ftp, note}
+    testsCP: [],    // {date, p3, p12, cp, wp}
+    kcal: [],       // {date, kcal} calories actives
     updated: null
   });
   let S = load();
@@ -57,14 +59,27 @@
   const fmt = (s, opt = { weekday: "short", day: "numeric", month: "short" }) => parse(s).toLocaleDateString("fr-FR", opt);
   const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
   const ftp = () => Number(S.settings.ftp) || P.meta.ftpDefault;
-  const W = (pct) => Math.round(ftp() * pct / 100);
-  const watts = (z) => (z ? (z[0] === z[1] ? `${W(z[0])} W` : `${W(z[0])}–${W(z[1])} W`) : "—");
+  // Base des cibles : FTP, ou puissance critique (CP) après un test 3 + 12
+  const isCP = () => S.settings.ref === "cp" && Number(S.settings.cp) > 0;
+  const refW = () => (isCP() ? Number(S.settings.cp) : ftp());
+  const refName = () => (isCP() ? "CP" : "FTP");
+  const W = (pct) => Math.round(refW() * pct / 100);
+  const pctOf = (s) => (isCP() && s.cp) || s.z;
+  const useWp = (s) => isCP() && s.rep && Number(S.settings.wp) > 0;
+  const watts = (s) => {
+    if (!s || !s.z) return "—";
+    if (useWp(s)) return [0.6, 0.8].map((x) => Math.round(refW() + x * S.settings.wp / s.rep)).join("–") + " W";
+    const z = pctOf(s); return z[0] === z[1] ? `${W(z[0])} W` : `${W(z[0])}–${W(z[1])} W`;
+  };
+  const pctTxt = (s) => (useWp(s) ? "60–80 % de W′" : `${pctOf(s)[0]}–${pctOf(s)[1]} %`);
+  const nf = (n) => Math.round(n).toLocaleString("fr-FR");
   const hm = (min) => { if (!min) return "—"; const h = Math.floor(min / 60), m = Math.round(min % 60); return h ? `${h}h${m ? pad(m) : ""}` : `${m} min`; };
   const dateOf = (weekN, dayIdx) => addDays(P.meta.start, (weekN - 1) * 7 + dayIdx);
   const lkey = (date, wk) => `${date}|${wk}`;
 
   // Liste à plat de toutes les séances planifiées
   const ALL = [];
+  P.prelude.days.forEach((x) => x.keys.forEach((k) => ALL.push({ week: 0, day: DAYS[(parse(x.date).getDay() + 6) % 7], idx: 0, date: x.date, key: k, wo: P.workouts[k] })));
   P.weeks.forEach((w) => DAYS.forEach((d, i) => (w.days[d] || []).forEach((k) => {
     ALL.push({ week: w.n, day: d, idx: i, date: dateOf(w.n, i), key: k, wo: P.workouts[k] });
   })));
@@ -80,7 +95,7 @@
   /* ---------------- Rendu général ---------------- */
   let TAB = "today";
   function render() {
-    $("#ftp-chip").textContent = `FTP ${ftp()} W`;
+    $("#ftp-chip").textContent = `${refName()} ${refW()} W`;
     const v = $("#view");
     ({ today: viewToday, plan: viewPlan, suivi: viewSuivi, doc: viewDoc, settings: viewSettings })[TAB](v);
     document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("active", b.dataset.tab === TAB));
@@ -100,7 +115,7 @@
   function mainTarget(wo) {
     // l'étape la plus intense, pour l'aperçu
     const s = (wo.steps || []).filter((x) => x.z).sort((a, b) => b.z[1] - a.z[1])[0];
-    return s ? watts(s.z) : "";
+    return s ? watts(s) : "";
   }
   function bindSessions(root) {
     root.querySelectorAll(".session").forEach((b) => b.addEventListener("click", () => openSession(b.dataset.date, b.dataset.key)));
@@ -127,7 +142,9 @@
 
     if (wn === 0) {
       const d0 = daysBetween(t, P.meta.start);
-      html += `<div class="card"><h2>Le plan démarre le lundi 4 janvier</h2><p class="small">Dans ${d0} jours. Prochain repère : <b>test FTP du 19 décembre</b>. Saisis-le dans <b>Suivi</b> : la FTP et toutes les cibles en watts seront mises à jour.</p></div>`;
+      html += `<div class="card"><h2>Le plan démarre le lundi 4 janvier</h2><p class="small">Dans ${d0} jour${d0 > 1 ? "s" : ""}. Saisis le test FTP du 31 décembre dans <b>Suivi</b> : la FTP et toutes les cibles en watts seront mises à jour.</p></div>`;
+      if (t >= P.energy.start) html += kcalToday(t);
+      html += preludeCard();
       html += weekCard(P.weeks[0], "Aperçu — semaine 1");
     } else if (wn > P.weeks.length) {
       html += `<div class="card"><h2>Trimestre terminé 🎉</h2><p class="small">Consulte le bilan dans <b>Suivi</b> et exporte tes données dans <b>Réglages</b>.</p></div>`;
@@ -136,6 +153,7 @@
       const todays = ALL.filter((x) => x.date === t);
       html += `<div class="card"><div class="row"><h2>Aujourd'hui · ${esc(fmt(t, { weekday: "long", day: "numeric", month: "long" }))}</h2></div>
         ${todays.map((x) => sessionBtn(x)).join("") || '<div class="empty">Rien de prévu</div>'}</div>`;
+      html += kcalToday(t);
       html += weekCard(wk, `Semaine ${wk.n} · ${blockName(wk.block)}`);
     }
     // séances passées non saisies
@@ -143,6 +161,37 @@
     if (missing.length) html += `<div class="card"><h3>À saisir</h3>${missing.map((x) => sessionBtn(x, { showDate: true })).join("")}</div>`;
     v.innerHTML = html;
     bindSessions(v);
+    bindKcal("#kt-add", () => t, "#kt-val");
+  }
+  function preludeCard() {
+    return `<div class="card"><h2>${esc(P.prelude.title)}</h2><p class="small">${esc(P.prelude.desc)}</p>
+      ${P.prelude.days.map((x) => `<div class="day ${x.date === today() ? "today" : ""}"><div class="d"><b>${DAY_LABELS[DAYS[(parse(x.date).getDay() + 6) % 7]]}</b>${fmt(x.date, { day: "numeric", month: "short" })}</div>
+      <div>${x.keys.map((k) => sessionBtn({ date: x.date, key: k, wo: P.workouts[k] })).join("")}</div></div>`).join("")}</div>`;
+  }
+
+  /* ---------------- Dépense active ---------------- */
+  function kcalStats(month) {
+    const r = S.kcal.filter((x) => x.date.startsWith(month) && x.date >= P.energy.start).sort((a, b) => a.date < b.date ? -1 : 1);
+    const sum = r.reduce((a, x) => a + x.kcal, 0);
+    return { r, sum, n: r.length, avg: r.length ? sum / r.length : 0, ok: r.filter((x) => x.kcal >= P.energy.min).length };
+  }
+  function kcalToday(t) {
+    const cur = (S.kcal.find((x) => x.date === t) || {}).kcal, E = P.energy, left = E.min - (cur || 0);
+    const st = kcalStats(t.slice(0, 7));
+    return `<div class="card"><h2>Dépense active du jour</h2>
+      <div class="row"><b>${cur ? nf(cur) : "—"} / ${E.min} kcal</b><span class="small">${st.n ? "moyenne du mois : " + nf(st.avg) + " kcal" : ""}</span></div>
+      <div class="bar"><span style="width:${Math.min(100, (cur || 0) / E.min * 100)}%"></span></div>
+      <p class="small">${!cur ? "Calories actives de ta montre, en plus de la dépense au repos." : left > 0 ? `Encore ${nf(left)} kcal : marche ou Z1, sans intensité.` : "Minimum atteint ✓"}</p>
+      <div class="form-grid"><div><label for="kt-val">Calories actives (kcal)</label><input id="kt-val" type="number" inputmode="numeric" value="${cur ?? ""}"></div>
+      <div style="align-self:end"><button class="btn" id="kt-add" style="width:100%">Enregistrer</button></div></div></div>`;
+  }
+  function bindKcal(btn, date, field) {
+    const b = $(btn); if (!b) return;
+    b.addEventListener("click", () => {
+      const d = date(), k = Number($(field).value);
+      if (!d || !(k > 0)) return toast("Indique la date et les calories actives");
+      S.kcal = S.kcal.filter((x) => x.date !== d).concat({ date: d, kcal: Math.round(k) }); save(); render(); toast("Dépense enregistrée");
+    });
   }
   const blockName = (id) => (P.blocks.find((b) => b.id === id) || {}).name || "";
   function weekStats(wk) {
@@ -170,8 +219,9 @@
   /* ---------------- Onglet Plan ---------------- */
   function viewPlan(v) {
     const wn = weekOfDate(today());
-    let html = `<div class="card"><h2>${esc(P.meta.title)}</h2><p class="small">13 semaines · 4 janvier → 4 avril 2027 · cibles calculées sur une FTP de <b>${ftp()} W</b>.</p>
+    let html = `<div class="card"><h2>${esc(P.meta.title)}</h2><p class="small">13 semaines · 4 janvier → 4 avril 2027 · cibles calculées sur ${isCP() ? "une CP" : "une FTP"} de <b>${refW()} W</b>.</p>
       <div class="legend">${Object.entries(SPORT).filter(([k]) => k !== "repos").map(([, s]) => `<span><span class="dot" style="background:${s.color}"></span> ${s.label}</span>`).join("")}</div></div>`;
+    html += preludeCard();
     P.blocks.forEach((b) => {
       html += `<h3 style="margin:18px 4px 8px">${esc(b.name)}</h3><p class="small" style="margin:0 4px 10px">${esc(b.focus)}</p>`;
       b.weeks.forEach((n) => {
@@ -196,7 +246,7 @@
     const isBike = wo.sport === "velo" || wo.sport === "test";
     const track = wo.sport !== "repos";
     const rows = (wo.steps || []).map((s) => `<tr><td>${esc(s.t)}${s.n ? `<div class="n">${esc(s.n)}</div>` : ""}</td>
-      <td>${s.d ? hm(s.d) : ""}</td>${isBike ? `<td class="w">${s.z ? watts(s.z) : ""}<div class="n">${s.z ? s.z[0] + "–" + s.z[1] + " %" : ""}</div></td><td>${esc(s.c || "")}</td>` : ""}</tr>`).join("");
+      <td>${s.d ? hm(s.d) : ""}</td>${isBike ? `<td class="w">${s.z ? watts(s) : ""}<div class="n">${s.z ? pctTxt(s) : ""}</div></td><td>${esc(s.c || "")}</td>` : ""}</tr>`).join("");
     let html = `<div class="small">${esc(fmt(date, { weekday: "long", day: "numeric", month: "long" }))} · ${(SPORT[wo.sport] || {}).label || ""}</div>
       <h2>${esc(wo.title)}</h2>
       <p class="small">${wo.dur ? "Durée " + hm(wo.dur) : ""}${wo.tss ? " · charge ~" + wo.tss + " TSS" : ""}${wo.outdoor ? " · extérieur si possible" : ""}</p>
@@ -216,7 +266,7 @@
         <div class="full"><label>Commentaire</label><textarea id="f-note" placeholder="Jambes, sommeil, météo, matériel…">${esc(L.note ?? "")}</textarea></div>
       </div>
       <div class="btn-row"><button class="btn" id="f-save">Enregistrer</button>${S.log[lkey(date, key)] ? '<button class="btn danger" id="f-del">Effacer</button>' : ""}</div>`;
-      if (wo.sport === "test") html += `<p class="small">Pour un test FTP, saisis aussi la moyenne des 20 min dans <b>Suivi → Tests FTP</b> : la nouvelle FTP sera proposée.</p>`;
+      if (wo.sport === "test") html += key === "test_cp" ? `<p class="small">Saisis aussi P3 et P12 dans <b>Suivi → Tests CP</b> : CP, W′ et les nouvelles cibles seront calculées.</p>` : `<p class="small">Saisis aussi la moyenne des 20 min dans <b>Suivi → Tests FTP</b> : la nouvelle FTP sera proposée.</p>`;
     }
     $("#modal-body").innerHTML = html;
     const m = $("#modal");
@@ -259,6 +309,31 @@
       <div style="align-self:end"><button class="btn" id="w-add" style="width:100%">Ajouter</button></div></div>
       ${listTable(ws.slice().reverse().slice(0, 8), ["Date", "kg"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), x.kg], "w")}</div>`;
 
+    // Dépense active
+    const E = P.energy, kMonth = today() < E.start ? E.avgMonth : today().slice(0, 7), ks = kcalStats(kMonth), isAvg = kMonth === E.avgMonth;
+    const kEnd = iso(new Date(+kMonth.slice(0, 4), +kMonth.slice(5), 0, 12)), kDays = Number(kEnd.slice(8));
+    const kLeft = kDays - ks.n, kNeed = kLeft > 0 ? (E.avg * kDays - ks.sum) / kLeft : 0;
+    html += `<div class="card"><h2>Dépense active · ${esc(fmt(kMonth + "-01", { month: "long", year: "numeric" }))}</h2>
+      <p class="small">Minimum ${E.min} kcal par jour en plus du repos${isAvg ? `, moyenne du mois au-delà de ${nf(E.avg)} kcal` : ""}.</p>
+      <div class="grid k3"><div class="kpi"><div class="lbl">Moyenne</div><div class="val">${ks.n ? nf(ks.avg) : "—"}</div><div class="sub">kcal/j sur ${ks.n} jour${ks.n > 1 ? "s" : ""}</div></div>
+      <div class="kpi"><div class="lbl">Jours ≥ ${E.min}</div><div class="val">${ks.ok}/${ks.n}</div></div>
+      ${isAvg ? `<div class="kpi"><div class="lbl">À tenir</div><div class="val">${kLeft > 0 ? nf(Math.max(E.min, kNeed)) : "—"}</div><div class="sub">kcal/j sur les jours restants</div></div>` : ""}</div>
+      <div class="legend" style="margin-top:10px"><span><i style="background:var(--series-1)"></i>Calories actives</span><span><i class="dash"></i>${E.min}${isAvg ? " et " + nf(E.avg) : ""} kcal</span></div>
+      <div class="chart-wrap" id="ch-kcal"></div>
+      <div class="form-grid" style="margin-top:10px"><div><label for="k-date">Date</label><input id="k-date" type="date" value="${today()}"></div>
+      <div><label for="k-val">Calories actives (kcal)</label><input id="k-val" type="number" inputmode="numeric"></div>
+      <div style="align-self:end"><button class="btn" id="k-add" style="width:100%">Ajouter</button></div></div>
+      ${listTable([...S.kcal].sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8), ["Date", "kcal"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), nf(x.kcal)], "k")}</div>`;
+
+    // Tests CP
+    html += `<div class="card"><h2>Tests CP (3 + 12 min)</h2>
+      <p class="small">CP = (P12 × 720 − P3 × 180) ÷ 540 · W′ = (P3 − CP) × 180. Repères : 13/01, 27/01, 03/03, 31/03.</p>
+      <div class="form-grid"><div><label for="c-date">Date</label><input id="c-date" type="date" value="${today()}"></div>
+      <div><label for="c-p3">P3 : moyenne 3 min (W)</label><input id="c-p3" type="number" inputmode="numeric"></div>
+      <div><label for="c-p12">P12 : moyenne 12 min (W)</label><input id="c-p12" type="number" inputmode="numeric"></div>
+      <div class="full"><button class="btn" id="c-add">Enregistrer le test</button></div></div>
+      ${listTable([...S.testsCP].sort((a, b) => a.date < b.date ? 1 : -1), ["Date", "P3 / P12", "CP", "W′"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), `${x.p3} / ${x.p12} W`, x.cp + " W", (x.wp / 1000).toFixed(1).replace(".", ",") + " kJ"], "c")}</div>`;
+
     // Tests FTP
     html += `<div class="card"><h2>Tests FTP</h2>
       <div class="legend"><span><i style="background:var(--series-1)"></i>FTP testée</span><span><i class="dash"></i>Objectif ${P.meta.ftpGoal} W</span></div>
@@ -266,7 +341,7 @@
       <div class="form-grid" style="margin-top:10px"><div><label>Date</label><input id="t-date" type="date" value="${today()}"></div>
       <div><label>Moyenne 20 min (W)</label><input id="t-w20" type="number" inputmode="numeric"></div>
       <div><label>ou FTP directe (W)</label><input id="t-ftp" type="number" inputmode="numeric" placeholder="ex. test rampe"></div>
-      <div class="full"><button class="btn" id="t-add">Enregistrer le test</button> <span class="small">FTP = 95 % de la moyenne des 20 min. Repères : 19/12, 27/01, 03/03, 31/03.</span></div></div>
+      <div class="full"><button class="btn" id="t-add">Enregistrer le test</button> <span class="small">FTP = 95 % de la moyenne des 20 min. Repère : 31/12.</span></div></div>
       ${listTable(ts.slice().reverse(), ["Date", "20 min", "FTP", "W/kg"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), x.w20 ? x.w20 + " W" : "—", x.ftp + " W", (x.ftp / weightAt(x.date)).toFixed(2)], "t")}</div>`;
 
     // Volume hebdo
@@ -292,6 +367,11 @@
       targets: [{ pts: [[start, P.meta.weightStart], [S.settings.eventDate, P.meta.weightGoal]], label: "trajectoire" }],
       yPad: 1, decimals: 1
     });
+    lineChart($("#ch-kcal"), {
+      xMin: kMonth + "-01", xMax: kEnd, days: true, series: [{ pts: ks.r.map((x) => [x.date, x.kcal]), color: "var(--series-1)", unit: "kcal" }],
+      targets: [E.min].concat(isAvg ? [E.avg] : []).map((y) => ({ pts: [[kMonth + "-01", y], [kEnd, y]] })),
+      yMinForce: Math.min(600, ...ks.r.map((x) => x.kcal)), yMaxForce: Math.max(1200, ...ks.r.map((x) => x.kcal))
+    });
     lineChart($("#ch-ftp"), {
       xMin: "2026-12-01", xMax: end, series: [{ pts: ts.map((x) => [x.date, x.ftp]), color: "var(--series-1)", unit: "W" }],
       targets: [{ pts: [["2026-12-01", P.meta.ftpGoal], [end, P.meta.ftpGoal]], label: "objectif" }],
@@ -305,16 +385,28 @@
       if (!kg || !d) return toast("Indique la date et le poids");
       S.weights = S.weights.filter((x) => x.date !== d).concat({ date: d, kg }); save(); render(); toast("Poids enregistré");
     });
+    bindKcal("#k-add", () => $("#k-date").value, "#k-val");
+    $("#c-add").addEventListener("click", () => {
+      const d = $("#c-date").value, p3 = Number($("#c-p3").value), p12 = Number($("#c-p12").value);
+      if (!d || !p3 || !p12) return toast("Indique la date, P3 et P12");
+      if (p3 <= p12) return toast("P3 doit être supérieure à P12 : vérifie les valeurs");
+      const cpx = (p12 * 720 - p3 * 180) / 540, cp = Math.round(cpx), wp = Math.round((p3 - cpx) * 180);
+      const ok = wp >= 10000 && wp <= 25000, res = `CP ${cp} W · W′ ${(wp / 1000).toFixed(1).replace(".", ",")} kJ.`;
+      S.testsCP = S.testsCP.filter((x) => x.date !== d).concat({ date: d, p3, p12, cp, wp });
+      if (confirm(ok ? `${res} Utiliser ce résultat pour toutes les cibles du plan ?` : `${res} W′ sort de la plage attendue (10 à 25 kJ) : l'effort de 3 min était sans doute mal dosé, mieux vaut refaire le test. Utiliser quand même ce résultat ?`)) Object.assign(S.settings, { ref: "cp", cp, wp });
+      save(); render(); toast("Test CP enregistré");
+    });
     $("#t-add").addEventListener("click", () => {
       const d = $("#t-date").value, w20 = Number($("#t-w20").value) || undefined; let f = Number($("#t-ftp").value) || (w20 ? Math.round(w20 * 0.95) : 0);
       if (!d || !f) return toast("Indique la moyenne 20 min ou la FTP");
       S.tests = S.tests.filter((x) => x.date !== d).concat({ date: d, w20, ftp: f });
-      if (confirm(`Nouvelle FTP : ${f} W. L'utiliser pour toutes les cibles du plan ?`)) S.settings.ftp = f;
+      if (confirm(`Nouvelle FTP : ${f} W. L'utiliser pour toutes les cibles du plan ?`)) Object.assign(S.settings, { ftp: f, ref: "ftp" });
       save(); render(); toast("Test enregistré");
     });
     v.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
       const [kind, d] = b.dataset.del.split("|");
-      if (kind === "w") S.weights = S.weights.filter((x) => x.date !== d); else S.tests = S.tests.filter((x) => x.date !== d);
+      const list = { w: "weights", t: "tests", c: "testsCP", k: "kcal" }[kind];
+      S[list] = S[list].filter((x) => x.date !== d);
       save(); render();
     }));
     v.querySelectorAll("tr[data-key]").forEach((r) => r.addEventListener("click", () => openSession(r.dataset.date, r.dataset.key)));
@@ -358,7 +450,8 @@
     // mois
     const months = []; let d = parse(o.xMin); d.setDate(1); d.setMonth(d.getMonth() + 1);
     while (d.getTime() <= x1) { months.push(iso(d)); d.setMonth(d.getMonth() + 1); }
-    g += months.map((m) => `<text x="${X(m)}" y="${SVGH - 8}" text-anchor="middle">${parse(m).toLocaleDateString("fr-FR", { month: "short" })}</text>`).join("");
+    if (o.days) for (let i = 0, t = o.xMin; t <= o.xMax; i++, t = addDays(t, 1)) if (i === 0 || (i + 1) % 5 === 0) g += `<text x="${X(t)}" y="${SVGH - 8}" text-anchor="middle">${i + 1}</text>`;
+    g += (o.days ? [] : months).map((m) => `<text x="${X(m)}" y="${SVGH - 8}" text-anchor="middle">${parse(m).toLocaleDateString("fr-FR", { month: "short" })}</text>`).join("");
     g += o.targets.map((t) => `<polyline fill="none" stroke="var(--target)" stroke-width="1.5" stroke-dasharray="5 4" points="${t.pts.map((p) => X(p[0]) + "," + Y(p[1])).join(" ")}"/>`).join("");
     o.series.forEach((s) => {
       if (s.pts.length > 1) g += `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${s.pts.map((p) => X(p[0]) + "," + Y(p[1])).join(" ")}"/>`;
@@ -410,7 +503,7 @@
   /* ---------------- Onglet Document ---------------- */
   function viewDoc(v) {
     v.innerHTML = `<div class="card doc">${docHTML()}</div>
-      <div class="btn-row no-print"><button class="btn ghost" onclick="window.print()">Imprimer / PDF</button><a class="btn ghost" href="Plan-T1-2027.pdf" target="_blank" rel="noopener">PDF complet (FTP 288 W)</a><a class="btn ghost" href="PLAN.md" target="_blank" rel="noopener">Version Markdown</a></div>`;
+      <div class="btn-row no-print"><button class="btn ghost" onclick="window.print()">Imprimer / PDF</button><a class="btn ghost" href="Plan-T1-2027.pdf" target="_blank" rel="noopener">PDF complet (FTP ${P.meta.ftpDefault} W)</a><a class="btn ghost" href="PLAN.md" target="_blank" rel="noopener">Version Markdown</a></div>`;
   }
   function docHTML() {
     const m = P.meta;
@@ -419,8 +512,11 @@
       <b>Cibles juin 2027 :</b> FTP &gt; ${m.ftpGoal} W · poids ${m.weightGoal} kg (départ ${m.weightStart} kg, FTP ${m.ftpDefault} W).<br>
       <b>Référence :</b> ${esc(m.reference2026)}</p>
       <h2>Principes</h2><ul>${P.principles.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <h2>Zones de puissance (FTP ${ftp()} W)</h2><table><tr><th>Zone</th><th>%FTP</th><th>Watts</th></tr>
-      ${P.zones.map((z) => `<tr><td>${z.z} — ${esc(z.name)}</td><td>${z.pct[0]}–${z.pct[1]} %</td><td>${W(z.pct[0])}–${W(z.pct[1])} W</td></tr>`).join("")}</table>`;
+      <h2>Zones de puissance (${refName()} ${refW()} W)</h2><table><tr><th>Zone</th><th>% ${refName()}</th><th>Watts</th></tr>
+      ${P.zones.map((z) => { const p = (isCP() && z.cp) || z.pct; return `<tr><td>${z.z} — ${esc(z.name)}</td><td>${p[0]}–${p[1]} %</td><td>${W(p[0])}–${W(p[1])} W</td></tr>`; }).join("")}</table>
+      <h2>${esc(P.prelude.title)}</h2><p>${esc(P.prelude.desc)}</p>
+      <h2>Dépense active</h2><p>${esc(P.energy.goal)}</p><ul>${P.energy.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <table><tr><th>Période</th><th>Moyenne estimée</th></tr>${P.energy.estimate.map(([a, b]) => `<tr><td>${esc(a)}</td><td>~${nf(b)} kcal/j</td></tr>`).join("")}</table><p><small>${esc(P.energy.estimateNote)}</small></p>`;
     h += `<section class="blk"><h2>Vue d'ensemble</h2><table><tr><th>Sem.</th><th>Dates</th><th>Type</th><th>Thème</th><th>Vélo</th><th>Total</th></tr>
       ${P.weeks.map((wk) => { let v = 0, t = 0; DAYS.forEach((d) => wk.days[d].forEach((k) => { const w = P.workouts[k]; t += w.dur; if (w.sport === "velo" || w.sport === "test") v += w.dur; }));
         return `<tr><td><b>S${wk.n}</b></td><td>${fmt(dateOf(wk.n, 0), { day: "numeric", month: "short" })} → ${fmt(dateOf(wk.n, 6), { day: "numeric", month: "short" })}</td><td>${{ charge: "Charge", recup: "Allégée", ski: "Ski", test: "Reprise + test" }[wk.type]}</td><td>${esc(wk.theme)}</td><td>${hm(v)}</td><td>${hm(t)}</td></tr>`; }).join("")}</table></section>`;
@@ -436,7 +532,7 @@
     const order = ["velo", "test", "natation", "renfo", "eveil"];
     order.forEach((sp) => Object.entries(P.workouts).filter(([, w]) => w.sport === sp).forEach(([, w]) => {
       const bike = sp === "velo" || sp === "test";
-      h += `<h3>${esc(w.title)} <small>(${hm(w.dur)})</small></h3><ul>${w.steps.map((s) => `<li>${esc(s.t)}${s.d ? " — " + hm(s.d) : ""}${bike && s.z ? ` — <b>${watts(s.z)}</b> (${s.z[0]}–${s.z[1]} %)` : ""}${s.c ? ` — ${esc(s.c)} rpm` : ""}${s.n ? `<br><small>${esc(s.n)}</small>` : ""}</li>`).join("")}</ul>`;
+      h += `<h3>${esc(w.title)} <small>(${hm(w.dur)})</small></h3><ul>${w.steps.map((s) => `<li>${esc(s.t)}${s.d ? " — " + hm(s.d) : ""}${bike && s.z ? ` — <b>${watts(s)}</b> (${pctTxt(s)})` : ""}${s.c ? ` — ${esc(s.c)} rpm` : ""}${s.n ? `<br><small>${esc(s.n)}</small>` : ""}</li>`).join("")}</ul>`;
     }));
     return h;
   }
@@ -446,9 +542,12 @@
     const gh = S.settings.gh;
     v.innerHTML = `<div class="card"><h2>Paramètres</h2><div class="form-grid">
         <div><label>FTP actuelle (W)</label><input id="s-ftp" type="number" value="${ftp()}"></div>
+        <div><label for="s-ref">Base des cibles</label><select id="s-ref"><option value="ftp">FTP</option><option value="cp" ${isCP() ? "selected" : ""}>CP / W′</option></select></div>
+        <div><label for="s-cp">CP (W)</label><input id="s-cp" type="number" value="${S.settings.cp ?? ""}" placeholder="après le 13/01"></div>
+        <div><label for="s-wp">W′ (J)</label><input id="s-wp" type="number" value="${S.settings.wp ?? ""}" placeholder="ex. 15600"></div>
         <div><label>Date de l'Ardéchoise</label><input id="s-ev" type="date" value="${S.settings.eventDate}"></div>
         <div style="align-self:end"><button class="btn" id="s-save" style="width:100%">Enregistrer</button></div></div>
-        <p class="small">Toutes les cibles en watts du plan se recalculent à partir de la FTP.</p></div>
+        <p class="small">Toutes les cibles en watts du plan se recalculent à partir de la base choisie : FTP jusqu'au test du 13/01, puis CP / W′.</p></div>
       <div class="card"><h2>Archivage local</h2>
         <p class="small">Tes saisies sont stockées dans ce navigateur, sur cet appareil. Exporte-les régulièrement, ou active l'archivage GitHub ci-dessous.${S.updated ? ` Dernière modification : ${new Date(S.updated).toLocaleString("fr-FR")}.` : ""}</p>
         <div class="btn-row"><button class="btn ghost" id="x-json">Exporter (JSON)</button><button class="btn ghost" id="x-csv">Exporter le journal (CSV)</button>
@@ -464,10 +563,13 @@
         <div class="btn-row"><button class="btn" id="g-push">Archiver sur GitHub</button><button class="btn ghost" id="g-pull">Restaurer depuis GitHub</button></div>
         <p class="small" id="g-msg"></p></div>
       <div class="card"><h2>Réinitialiser</h2><p class="small">Efface toutes les saisies de cet appareil (pense à exporter avant).</p><button class="btn danger" id="r-all">Tout effacer</button></div>
-      <p class="small muted" style="text-align:center">Plan T1-2027 · v1 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length} tests</p>`;
+      <p class="small muted" style="text-align:center">Plan T1-2027 · v2 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
 
     $("#s-save").addEventListener("click", () => {
       const f = Number($("#s-ftp").value); if (f > 100) S.settings.ftp = f;
+      const cp = Number($("#s-cp").value) || null, wp = Number($("#s-wp").value) || null;
+      if ($("#s-ref").value === "cp" && !cp) return toast("Indique la CP pour l'utiliser comme base");
+      Object.assign(S.settings, { cp, wp, ref: $("#s-ref").value });
       if ($("#s-ev").value) S.settings.eventDate = $("#s-ev").value;
       save(); render(); toast("Paramètres enregistrés");
     });
@@ -489,7 +591,8 @@
     S.log = Object.assign({}, S.log, d.log);
     const merge = (a, b) => { const m = new Map(a.map((x) => [x.date, x])); (b || []).forEach((x) => m.set(x.date, x)); return [...m.values()]; };
     S.weights = merge(S.weights, d.weights); S.tests = merge(S.tests, d.tests);
-    if (d.settings) { S.settings.ftp = d.settings.ftp || S.settings.ftp; S.settings.eventDate = d.settings.eventDate || S.settings.eventDate; }
+    S.testsCP = merge(S.testsCP, d.testsCP); S.kcal = merge(S.kcal, d.kcal);
+    if (d.settings) { S.settings.ftp = d.settings.ftp || S.settings.ftp; if (d.settings.cp) Object.assign(S.settings, { cp: d.settings.cp, wp: d.settings.wp, ref: d.settings.ref || "ftp" }); S.settings.eventDate = d.settings.eventDate || S.settings.eventDate; }
     S.settings.gh.token = token; save();
   }
   function toCSV() {

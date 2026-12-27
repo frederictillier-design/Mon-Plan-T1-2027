@@ -74,7 +74,7 @@ html += `<section class="page cover">
   <h1>${P.meta.cover.lines.map((l, i) => `<span class="${i >= P.meta.cover.accentFrom ? "acc" : ""}">${esc(l)}</span>`).join("<br>")}</h1>
   <p class="lead">${esc(P.meta.cover.lead)}</p>
   <div class="stats">
-    <div><b>13</b><span>SEMAINES</span></div><div><b>3</b><span>TESTS FTP</span></div><div><b>3</b><span>BLOCS</span></div>
+    <div><b>13</b><span>SEMAINES</span></div><div><b>1 + 4</b><span>TESTS FTP + CP</span></div><div><b>3</b><span>BLOCS</span></div>
     <div><b>${vMin}–${vMax} h</b><span>VÉLO / SEMAINE</span></div><div><b>3</b><span>ÉVEILS / SEMAINE</span></div><div><b>1</b><span>SEMAINE DE SKI</span></div>
   </div>
   <div class="goals"><div><span class="lbl">FTP</span><b>${P.meta.ftpDefault} → &gt; ${P.meta.ftpGoal} W</b></div><div><span class="lbl">POIDS</span><b>${P.meta.weightStart} → ${P.meta.weightGoal} kg</b></div><div><span class="lbl">W/KG</span><b>${(P.meta.ftpDefault / P.meta.weightStart).toFixed(2)} → ${(P.meta.ftpGoal / P.meta.weightGoal).toFixed(2)}</b></div><div><span class="lbl">OBJECTIF</span><b>Volcanique · juin 2027</b></div></div>
@@ -89,11 +89,23 @@ html += `<section class="page p2">
   <table class="tt"><thead><tr><th>JOUR</th><th>MATIN</th><th>SOIR</th><th>POURQUOI LÀ</th></tr></thead><tbody>
   ${P.semaineType.map((r) => `<tr><td class="day">${esc(r.j)}</td><td>${esc(r.m)}</td><td>${esc(r.s)}</td><td class="why">${esc(r.why)}</td></tr>`).join("")}</tbody></table>
   <h2>Les plages</h2>
-  <p class="sub wide">Toutes les séances sont écrites en pourcentage de FTP. Les watts indiqués sont calculés pour une FTP de <b>${FTP} W</b> : ils se recalent après chaque test (19/12, 27/01, 03/03, 31/03). Les plages cardiaques sont exprimées en pourcentage de la FC seuil, c'est-à-dire la FC moyenne des minutes 5 à 20 du test, et non de la FC max.</p>
+  <p class="sub wide">Toutes les séances sont écrites en pourcentage de FTP. Les watts indiqués sont calculés pour une FTP de <b>${FTP} W</b> : ils se recalent après le test FTP du 31/12, puis sur la puissance critique (CP) après chaque test CP (13/01, 27/01, 03/03, 31/03). Les plages cardiaques sont exprimées en pourcentage de la FC seuil, c'est-à-dire la FC moyenne des minutes 5 à 20 du test, et non de la FC max.</p>
   <table class="tt zones"><thead><tr><th>ZONE</th><th>% FTP</th><th>WATTS (${FTP} W)</th><th>% FC SEUIL</th><th>SENSATION</th></tr></thead><tbody>
   ${P.zones.filter((z) => z.z !== "Z6").map((z) => `<tr><td><span class="sw" style="background:${zoneColor(z.pct[0] + 1)}"></span><b>${z.z} · ${esc(z.name)}</b></td><td class="mono">${z.pct[0] === 0 ? "&lt; 55 %" : `${z.pct[0]} – ${z.pct[1]} %`}</td><td class="mono">${z.pct[0] === 0 ? `&lt; ${W(55)} W` : `${W(z.pct[0])} – ${W(z.pct[1])} W`}</td><td class="mono">${esc(z.fc)}</td><td>${esc(z.feel)}</td></tr>`).join("")}</tbody></table>
   <div class="legend">${[["Récupération", C.z1], ["Endurance", C.z2], ["Tempo", C.z3], ["Sweet spot", C.ss], ["Seuil", C.z4], ["VO₂max", C.z5], ["Éveil", C.eveil], ["Renfo", C.renfo], ["Natation", C.natation], ["Ski", C.ski], ["Repos", C.repos]].map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>
   <p class="sub wide">Chaque séance porte un petit profil : la hauteur des barres représente l'intensité, la largeur représente le temps. Un coup d'œil suffit à voir la forme de la séance avant de la lire.</p>
+</section>`;
+
+// 2b. Mise en route + dépense active
+html += `<section class="page">
+  <h2>La mise en route</h2><p class="sub wide">${esc(P.prelude.desc)}</p>
+  <table class="tt"><thead><tr><th>DATE</th><th>SÉANCE</th><th>CONTENU</th><th>DURÉE</th></tr></thead><tbody>
+  ${P.prelude.days.map((x) => x.keys.map((k) => { const w = P.workouts[k]; return `<tr><td class="day" style="width:34mm">${dd(new Date(x.date + "T12:00:00"), { weekday: "long", day: "numeric", month: "short" })}</td><td><b>${esc(w.title)}</b></td><td>${w.dur && k !== "test_ftp" ? summary(w) : k === "test_ftp" ? "Protocole détaillé dans les pages Tests." : esc(w.steps[0].t)}</td><td class="mono">${hm(w.dur) || "—"}</td></tr>`; }).join("")).join("")}</tbody></table>
+  <h2>La dépense active</h2><p class="goal">${esc(P.energy.goal)}</p>
+  ${P.energy.rules.map((r) => `<div class="rule" style="border-color:${C.ss}">${esc(r)}</div>`).join("")}
+  <h3>Estimation pour janvier</h3>
+  <table class="tt"><thead><tr><th>PÉRIODE</th><th>MOYENNE ESTIMÉE</th></tr></thead><tbody>${P.energy.estimate.map(([a, b], i, l) => `<tr><td>${i === l.length - 1 ? `<b>${esc(a)}</b>` : esc(a)}</td><td class="mono">~${b.toLocaleString("fr-FR")} kcal/j</td></tr>`).join("")}</tbody></table>
+  <p class="sub wide">${esc(P.energy.estimateNote)}</p>
 </section>`;
 
 // 3. Blocs et semaines
@@ -140,8 +152,8 @@ html += `<section class="page"><h2>Les séances hors vélo, en détail</h2>
 const T = P.workouts.test_ftp;
 html += `<section class="page">
   <div class="kicker">TESTS</div><h2 class="bt">FTP 20 MINUTES</h2>
-  <div class="mono dim">Samedi 19 décembre · Mercredi 27 janvier · Mercredi 3 mars · Mercredi 31 mars</div>
-  <p class="goal">Déterminer la FTP et la FC seuil, sur lesquelles sont construites toutes les plages du plan. Le protocole est reproduit à l'identique à chaque test : c'est la seule façon d'obtenir une comparaison qui veuille dire quelque chose.</p>
+  <div class="mono dim">Jeudi 31 décembre (à confirmer)</div>
+  <p class="goal">Déterminer la FTP et la FC seuil, sur lesquelles sont construites les plages des semaines 1 et 2. Le protocole est identique aux tests précédents, pour rester comparable à l'historique.</p>
   <div class="two"><div class="box"><div class="lbl">MATÉRIEL ET RÉGLAGES</div><p>Direto X en mode Slope ou Level, jamais ERG. Rouvy en simulation sur une montée régulière, ou parcours plat avec résistance réelle. Ventilateur obligatoire.</p></div>
   <div class="box"><div class="lbl">AVANT DE COMMENCER</div><ul><li>Calibrer le Direto X après 10 minutes de pédalage, jamais à froid.</li><li>Pas d'alcool la veille, nuit normale, aucune séance dure dans les 48 h.</li><li>Repas léger 2 à 3 h avant.</li><li>Choisir le braquet à l'échauffement pour tenir la cible entre 85 et 90 rpm, puis ne plus y toucher.</li></ul></div></div>
   <h3>Le protocole, bloc par bloc</h3>
@@ -152,6 +164,25 @@ html += `<section class="page">
   <div class="pace"><b>Minutes 10 à 17</b><p>Tenir. Si c'est possible, monter de 2 à 3 %, pas plus.</p></div>
   <div class="pace"><b>Minutes 17 à 20</b><p>Tout donner. C'est le seul moment où l'on accélère franchement.</p></div>
   <p class="sub wide"><b>Résultat :</b> FTP = 95 % de la puissance moyenne des 20 minutes. FC seuil = FC moyenne des minutes 5 à 20. Saisir les deux dans l'application (Suivi → Tests FTP).</p>
+</section>`;
+
+// 4b. Protocole CP
+const TC = P.workouts.test_cp;
+html += `<section class="page">
+  <div class="kicker">TESTS</div><h2 class="bt">PUISSANCE CRITIQUE 3 + 12 MINUTES</h2>
+  <div class="mono dim">Mercredi 13 janvier · Mercredi 27 janvier · Mercredi 3 mars · Mercredi 31 mars</div>
+  <p class="goal">Mesurer la puissance critique (CP), ce que tu tiens longtemps, et la réserve W′, la « batterie » utilisable au-dessus. À partir du 18 janvier, ces deux valeurs remplacent la FTP pour calculer les cibles.</p>
+  <h3>Le protocole, bloc par bloc</h3>
+  <table class="tt proto"><tbody>${TC.steps.map((s) => `<tr class="${/EFFORT/.test(s.t) ? "hl" : ""}"><td class="mono">${hm(s.d)}</td><td><b>${esc(s.t)}</b></td><td class="mono">${s.z[0]}–${s.z[1]} % · ${W(s.z[0])}–${W(s.z[1])} W</td><td>${esc(s.n || "")}${s.c ? ` Cadence ${esc(s.c)} rpm.` : ""}</td></tr>`).join("")}</tbody></table>
+  <h3>Le calcul</h3>
+  <div class="pace"><b>CP (W)</b><p class="mono">(P12 × 720 − P3 × 180) ÷ 540</p></div>
+  <div class="pace"><b>W′ (J)</b><p class="mono">(P3 − CP) × 180</p></div>
+  <div class="pace"><b>Exemple</b><p>P3 = 380 W et P12 = 315 W donnent CP = 293 W et W′ = 15,6 kJ.</p></div>
+  <p class="sub wide"><b>Contrôle :</b> CP doit tomber à environ 90-95 % de P12, et W′ entre 10 et 25 kJ. Sinon, l'effort de 3 min était mal dosé : refaire le test.</p>
+  <h3>Ce qui change dans les cibles</h3>
+  <div class="rule"><b>Sous la CP</b> — mêmes pourcentages, appliqués à la CP. Le seuil se limite à 95-100 % de CP, et les efforts continus de 20 min à 92-97 %.</div>
+  <div class="rule"><b>Au-dessus de la CP</b> — le VO₂max se dose en part de W′ : 60 à 80 % par répétition. Puissance = CP + (part × W′) ÷ durée en secondes.</div>
+  <p class="sub wide">Saisir P3 et P12 dans l'application (Suivi → Tests CP) : elle calcule CP, W′ et toutes les cibles.</p>
 </section>`;
 
 // 5. Types de séances

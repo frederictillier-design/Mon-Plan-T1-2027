@@ -2,10 +2,10 @@
 
 **Objectif :** L'Ardéchoise — La Volcanique — 185 km · 3 300 m D+ · Saint-Félicien (date à confirmer).  
 **Cibles juin 2027 :** FTP > 300 W · poids 85 kg (départ : 90 kg, FTP 288 W, soit 3.20 → 3.53 W/kg).  
-**Période :** 4 janvier → 4 avril 2027 (13 semaines). Test de référence le 19/12/2026.  
+**Période :** 4 janvier → 4 avril 2027 (13 semaines). Test FTP de départ le 31/12/2026 (à confirmer), premier test CP le 13/01/2027.  
 **Référence :** Volcanique 2026 : 10h55 au total, 9h20 en mouvement, 168 W moyens, −14 % de puissance en 2e moitié, 1h35 d'arrêts.
 
-> Les watts ci-dessous sont calculés sur une FTP de **288 W**. Dans l'application, ils se recalculent automatiquement après chaque test.
+> Les watts ci-dessous sont calculés sur une FTP de **288 W**, à remplacer par la valeur du 31/12, puis par CP / W′ après le 13/01. Dans l'application, ils se recalculent automatiquement après chaque test.
 
 ## Principes
 
@@ -15,9 +15,43 @@
 - Dimanche : sortie longue en 2 parties. D'abord une partie solo, qui contient toute l'intensité. Puis 1h45 à 2h avec Pol en bas de Z2 (56-62 % de la FTP). Si la météo est mauvaise : partie solo sur home trainer (2 h maximum), partie avec Pol dehors si possible.
 - Un samedi par mois (16/01, 13/02, 13/03) : sortie Z2 en plus, pour enchaîner deux jours de vélo.
 - Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.
-- Tests FTP : 19/12 (point de départ), 27/01, 03/03 et 31/03, toujours avec le même protocole. Après chaque test, mettre à jour la FTP dans Réglages : toutes les cibles en watts se recalculent.
+- Tests : FTP 20 min le 31/12 (point de départ), puis CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent.
+- Du 4 au 17 janvier, les cibles sont calculées sur la FTP du 31/12. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).
+- Dépense active : au moins 800 kcal par jour en plus du repos, et plus de 1 000 kcal par jour en moyenne sur janvier.
 - Cadence : 85-95 rpm en intérieur et au moins 75 rpm en montée. Une cadence sous 60 rpm doit alerter (leçon de l'EDT 2026).
 - Poids : déficit modéré (~300-400 kcal/j) les jours faciles, pas de déficit les jours de qualité et de sortie longue, protéines ~1,6-2 g/kg. Objectif −0,7 kg/mois.
+
+## Mise en route — 31 décembre → 3 janvier
+
+Test FTP le 31/12 (à confirmer), puis deux jours tranquilles en Z1. Si le test n'a pas lieu, le plan démarre le 4 janvier sur la FTP de 288 W.
+
+| Date | Séance |
+|---|---|
+| jeu. 31 déc. | Test FTP 20 min (Rouvy, mode Slope) |
+| ven. 1 janv. | Vélo tranquille Z1 |
+| sam. 2 janv. | Vélo tranquille Z1 |
+| dim. 3 janv. | Repos |
+
+## Dépense active
+
+Au moins 800 kcal actives chaque jour, en plus de la dépense au repos, et une moyenne de janvier au-delà de 1 000 kcal par jour (plus de 31 000 kcal sur le mois).
+
+- Compter les calories actives (activité quotidienne comprise), pas les calories totales, qui incluent le repos.
+- Jours à compléter : mardi, vendredi et samedi sans vélo, environ 400 à 500 kcal à trouver. Repère : 1 h de marche soutenue ≈ 200 à 275 kcal.
+- Compléter par de la marche ou du Z1, jamais par de l'intensité : ces jours servent à récupérer.
+- Ne pas creuser le déficit alimentaire en plus : la dépense supplémentaire compte dans les 300-400 kcal/j prévus.
+- En cas de maladie ou de fatigue marquée, le minimum est suspendu.
+
+| Période | Moyenne estimée |
+|---|---|
+| 1-3 janv. | ~830 kcal/j |
+| S1 | ~1020 kcal/j |
+| S2 | ~1125 kcal/j |
+| S3 | ~1110 kcal/j |
+| S4 (allégée) | ~870 kcal/j |
+| Janvier | ~1010 kcal/j |
+
+_Estimation avec les séances prévues, chaque jour creux étant complété jusqu'à 800 kcal. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier._
 
 ## Zones de puissance (FTP 288 W)
 
@@ -36,18 +70,18 @@
 | Sem. | Dates | Type | Thème | Vélo | Total |
 |---|---|---|---|---|---|
 | S1 | 4 janv. → 10 janv. | Charge | Reprise structurée | 5h10 | 8h53 |
-| S2 | 11 janv. → 17 janv. | Charge | Sweet spot + premier doublé | 7h35 | 11h18 |
+| S2 | 11 janv. → 17 janv. | Charge | Test CP (mer. 13/01) + premier doublé | 7h35 | 11h18 |
 | S3 | 18 janv. → 24 janv. | Charge | Pic du bloc A | 6h15 | 9h58 |
-| S4 | 25 janv. → 31 janv. | Allégée | Décharge + test FTP (mer. 27/01) | 4h06 | 7h09 |
+| S4 | 25 janv. → 31 janv. | Allégée | Décharge + test CP (mer. 27/01) | 4h20 | 7h23 |
 | S5 | 1 févr. → 7 févr. | Charge | Entrée en seuil | 5h55 | 9h38 |
 | S6 | 8 févr. → 14 févr. | Charge | Seuil + VO₂max + doublé | 8h35 | 12h18 |
 | S7 | 15 févr. → 21 févr. | Charge | Pic du bloc B · départ au ski samedi | 2h35 | 6h18 |
 | S8 | 22 févr. → 28 févr. | Ski | Semaine de ski — coupure vélo | 2h | 2h50 |
-| S9 | 1 mars → 7 mars | Reprise + test | Reprise + test FTP (mer. 03/03) | 5h21 | 8h49 |
+| S9 | 1 mars → 7 mars | Reprise + test | Reprise + test CP (mer. 03/03) | 5h35 | 9h03 |
 | S10 | 8 mars → 14 mars | Charge | Seuil long + fatigue + doublé | 8h50 | 12h33 |
 | S11 | 15 mars → 21 mars | Charge | Spécifique montée | 7h15 | 10h58 |
 | S12 | 22 mars → 28 mars | Charge | Pic du trimestre — répétition Volcanique | 7h50 | 11h33 |
-| S13 | 29 mars → 4 avr. | Allégée | Décharge + test FTP (mer. 31/03) | 4h36 | 7h39 |
+| S13 | 29 mars → 4 avr. | Allégée | Décharge + test CP (mer. 31/03) | 4h50 | 7h53 |
 
 ## Bloc A — Base & sweet spot
 
@@ -56,9 +90,9 @@ Volume aérobie, sweet spot, force-vélocité, renforcement en endurance de forc
 | Sem. | Lun | Mar | Mer | Jeu | Ven | Sam | Dim |
 |---|---|---|---|---|---|---|---|
 | **S1** (4 janv.) | Éveil 1 — Mobilité & activation + Sweet spot 3 × 12 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Force-vélocité | Renfo A — Bas du corps · endurance de force + Natation — technique & battement | Renfo B — Haut du corps & gainage | Repos | Sortie longue 2h30 (solo + Pol) |
-| **S2** (11 janv.) | Éveil 1 — Mobilité & activation + Sweet spot 3 × 15 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 30/30 — 2 × 10 | Renfo A — Bas du corps · endurance de force + Natation — technique & battement | Renfo B — Haut du corps & gainage | Samedi : sortie Z2 2 h (doublé) | Sortie longue 3 h — solo tempo + Pol |
+| **S2** (11 janv.) | Éveil 1 — Mobilité & activation + Endurance + vélocité | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — Bas du corps · endurance de force + Natation — technique & battement | Renfo B — Haut du corps & gainage | Samedi : sortie Z2 2 h (doublé) | Sortie longue 3 h — solo tempo + Pol |
 | **S3** (18 janv.) | Éveil 1 — Mobilité & activation + Sweet spot 2 × 20 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Force-vélocité | Renfo A — Bas du corps · endurance de force + Natation — technique & battement | Renfo B — Haut du corps & gainage | Repos | Sortie longue 3h30 — solo tempo + Pol |
-| **S4** (25 janv.) | Éveil 1 — Mobilité & activation + Récupération active | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test FTP 20 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — semaine allégée | Renfo B — version allégée | Repos | Sortie souple 2 h (avec Pol) |
+| **S4** (25 janv.) | Éveil 1 — Mobilité & activation + Récupération active | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — semaine allégée | Renfo B — version allégée | Repos | Sortie souple 2 h (avec Pol) |
 
 ## Bloc B — Seuil & VO₂max
 
@@ -77,11 +111,11 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 
 | Sem. | Lun | Mar | Mer | Jeu | Ven | Sam | Dim |
 |---|---|---|---|---|---|---|---|
-| **S9** (1 mars) | Éveil 1 — Mobilité & activation + Endurance + vélocité | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test FTP 20 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Repos | Sortie longue 3 h — reprise post-ski (solo + Pol) |
+| **S9** (1 mars) | Éveil 1 — Mobilité & activation + Endurance + vélocité | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Repos | Sortie longue 3 h — reprise post-ski (solo + Pol) |
 | **S10** (8 mars) | Éveil 1 — Mobilité & activation + Seuil continu 2 × 20 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 6 × 4 min | Renfo A — Bas du corps · force explosive + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Samedi : sortie Z2 2 h (doublé) | Sortie longue 4 h — solo spécifique + Pol |
 | **S11** (15 mars) | Éveil 1 — Mobilité & activation + Over-unders 3 × 12 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Force-endurance en montée + vélocité | Renfo A — Bas du corps · force explosive + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Repos | Sortie longue 4h30 — solo spécifique + Pol |
 | **S12** (22 mars) | Éveil 1 — Mobilité & activation + Seuil continu 2 × 20 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 6 × 4 min | Renfo A — Bas du corps · force explosive + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Repos | Sortie longue 5 h — répétition Volcanique (solo + Pol) |
-| **S13** (29 mars) | Éveil 1 — Mobilité & activation + Récupération active | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test FTP 20 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — semaine allégée | Renfo B — version allégée | Repos | Sortie longue 2h30 (solo + Pol) |
+| **S13** (29 mars) | Éveil 1 — Mobilité & activation + Récupération active | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — semaine allégée | Renfo B — version allégée | Repos | Sortie longue 2h30 (solo + Pol) |
 
 ## Bibliothèque des séances
 
@@ -92,12 +126,6 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - Échauffement progressif — 15 min — **144–202 W** (50–70 %) — 85-95 rpm · _3 accélérations de 10 s à 110 rpm_
 - 3 × 12 min sweet spot — 46 min — **253–265 W** (88–92 %) — 85-95 rpm · _Récup 5 min à 55 % entre les blocs_
 - Z2 + retour au calme — 14 min — **144–187 W** (50–65 %) — 90 rpm
-
-**Sweet spot 3 × 15 min** — 1h25
-
-- Échauffement progressif — 15 min — **144–202 W** (50–70 %) — 85-95 rpm · _3 accélérations de 10 s_
-- 3 × 15 min sweet spot — 55 min — **253–268 W** (88–93 %) — 85-95 rpm · _Récup 5 min à 55 %_
-- Retour au calme — 15 min — **144–173 W** (50–60 %) — 90 rpm
 
 **Sweet spot 2 × 20 min** — 1h20
 
@@ -128,13 +156,6 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _3 accélérations de 10 s_
 - 3 × 12 min : (2 min à 95 % + 1 min à 105 %) × 4 — 48 min — **274–302 W** (95–105 %) — 85-95 rpm · _Récup 6 min à 55 %. Simule les relances en col_
 - Retour au calme — 17 min — **144–173 W** (50–60 %) — 90 rpm
-
-**VO2max 30/30 — 2 × 10** — 1h10
-
-- Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _3 accélérations de 10 s_
-- 2 × (10 × 30 s à 120 % / 30 s à 50 %) — 25 min — **340–360 W** (118–125 %) — 95-105 rpm · _5 min de récup entre les 2 séries_
-- Z2 — 20 min — **173–202 W** (60–70 %) — 90 rpm
-- Retour au calme — 10 min — **130–158 W** (45–55 %) — 90 rpm
 
 **VO2max 5 × 3 min** — 1h10
 
@@ -177,6 +198,10 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 **Récupération active** — 1h
 
 - Z1-Z2 souple — 1h — **144–187 W** (50–65 %) — 90-95 rpm · _Aucune intensité_
+
+**Vélo tranquille Z1** — 1h
+
+- Z1 continu — 1h — **130–158 W** (45–55 %) — 85-95 rpm · _Aucune intensité. Compléter par de la marche pour atteindre 800 kcal actives_
 
 **Samedi : sortie Z2 2 h (doublé)** — 2h (extérieur si possible)
 
@@ -238,6 +263,15 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - Avec Pol — bas de Z2 — 2h — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
 ### Test
+
+**Test CP 3 + 12 min (Rouvy, mode Slope)** — 1h20
+
+- Échauffement progressif — 20 min — **158–216 W** (55–75 %) — 85-95 rpm · _Avec 3 × 1 min à environ 100 %, récup 1 min_
+- Souple — 5 min — **115–158 W** (40–55 %) — 90 rpm
+- EFFORT 1 — 3 min à fond — 3 min — **346–374 W** (120–130 %) — 85-95 rpm · _Partir fort mais pas en sprint, finir vidé. Noter P3. Les watts sont un repère, pas une limite_
+- Récupération — 30 min — **115–158 W** (40–55 %) — 90 rpm · _Indispensable pour que l'effort 2 soit valable_
+- EFFORT 2 — 12 min à fond — 12 min — **300–317 W** (104–110 %) — 85-95 rpm · _Régulier, comme un test 20 min. Noter P12_
+- Retour au calme — 10 min — **115–158 W** (40–55 %) — 90 rpm
 
 **Test FTP 20 min (Rouvy, mode Slope)** — 1h06
 

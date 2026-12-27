@@ -2,7 +2,7 @@
    Source unique du plan : utilisée par l'application (index.html), par build-doc.js (PLAN.md)
    et par build-pdf.js (PDF au format du « Plan FTP sept.-déc. 2026 »).
    Les cibles de puissance sont exprimées en % de FTP : l'app les convertit en watts
-   avec la FTP réglée dans « Réglages » (288 W par défaut, à mettre à jour après le test du 19/12/2026). */
+   avec la FTP réglée dans « Réglages » (288 W par défaut, à mettre à jour après le test du 31/12/2026, puis CP / W′ à partir du test du 13/01/2027). */
 
 const PLAN = {
   meta: {
@@ -15,12 +15,39 @@ const PLAN = {
     weightStart: 90,
     weightGoal: 85,
     event: { name: "L'Ardéchoise — La Volcanique", date: "2027-06-19", note: "185 km · 3 300 m D+ · Saint-Félicien (date à confirmer)" },
-    baselineTest: "2026-12-19",
+    baselineTest: "2026-12-31",
     reference2026: "Volcanique 2026 : 10h55 au total, 9h20 en mouvement, 168 W moyens, −14 % de puissance en 2e moitié, 1h35 d'arrêts.",
     cover: {
       lines: ["TREIZE", "SEMAINES", "VERS", "LA VOLCANIQUE"], accentFrom: 3,
-      lead: "Du 4 janvier au 4 avril 2027. Trois tests FTP, trois blocs, une semaine de ski. Vélo le lundi et le mercredi soir, renforcement et éveils le matin, sortie longue le dimanche — en solo puis avec Pol."
+      lead: "Du 4 janvier au 4 avril 2027. Un test FTP de départ, quatre tests CP, trois blocs, une semaine de ski. Vélo le lundi et le mercredi soir, renforcement et éveils le matin, sortie longue le dimanche — en solo puis avec Pol."
     }
+  },
+
+  /* Avant la semaine 1 */
+  prelude: {
+    title: "Mise en route — 31 décembre → 3 janvier",
+    desc: "Test FTP le 31/12 (à confirmer), puis deux jours tranquilles en Z1. Si le test n'a pas lieu, le plan démarre le 4 janvier sur la FTP de 288 W.",
+    days: [
+      { date: "2026-12-31", keys: ["test_ftp"] },
+      { date: "2027-01-01", keys: ["z1_easy"] },
+      { date: "2027-01-02", keys: ["z1_easy"] },
+      { date: "2027-01-03", keys: ["repos"] }
+    ]
+  },
+
+  /* Dépense active : calories en plus de la dépense au repos */
+  energy: {
+    start: "2027-01-01", min: 800, avgMonth: "2027-01", avg: 1000,
+    goal: "Au moins 800 kcal actives chaque jour, en plus de la dépense au repos, et une moyenne de janvier au-delà de 1 000 kcal par jour (plus de 31 000 kcal sur le mois).",
+    rules: [
+      "Compter les calories actives (activité quotidienne comprise), pas les calories totales, qui incluent le repos.",
+      "Jours à compléter : mardi, vendredi et samedi sans vélo, environ 400 à 500 kcal à trouver. Repère : 1 h de marche soutenue ≈ 200 à 275 kcal.",
+      "Compléter par de la marche ou du Z1, jamais par de l'intensité : ces jours servent à récupérer.",
+      "Ne pas creuser le déficit alimentaire en plus : la dépense supplémentaire compte dans les 300-400 kcal/j prévus.",
+      "En cas de maladie ou de fatigue marquée, le minimum est suspendu."
+    ],
+    estimate: [["1-3 janv.", 830], ["S1", 1020], ["S2", 1125], ["S3", 1110], ["S4 (allégée)", 870], ["Janvier", 1010]],
+    estimateNote: "Estimation avec les séances prévues, chaque jour creux étant complété jusqu'à 800 kcal. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier."
   },
 
   /* Hiérarchie des chantiers : quand deux choses entrent en conflit, celle du haut gagne */
@@ -48,9 +75,9 @@ const PLAN = {
     { z: "Z2", name: "Endurance", pct: [56, 75], fc: "75 – 83 %", feel: "Base aérobie. Phrases complètes possibles." },
     { z: "Z3", name: "Tempo", pct: [76, 87], fc: "84 – 91 %", feel: "Soutenu mais confortable. Phrases courtes." },
     { z: "SS", name: "Sweet spot", pct: [88, 94], fc: "92 – 95 %", feel: "Inconfortable, tenable 20 à 40 min. Quelques mots." },
-    { z: "Z4", name: "Seuil", pct: [95, 105], fc: "96 – 102 %", feel: "Respiration profonde et rythmée. Un mot à la fois." },
-    { z: "Z5", name: "VO₂max", pct: [106, 120], fc: "décalée, non pilotable", feel: "Maximal sur 30 s à 5 min. Aucune parole." },
-    { z: "Z6", name: "Anaérobie", pct: [121, 150], fc: "non pilotable", feel: "Sprints et relances." }
+    { z: "Z4", name: "Seuil", pct: [95, 105], cp: [95, 100], fc: "96 – 102 %", feel: "Respiration profonde et rythmée. Un mot à la fois." },
+    { z: "Z5", name: "VO₂max", pct: [106, 120], cp: [101, 130], fc: "décalée, non pilotable", feel: "Maximal sur 30 s à 5 min. Aucune parole." },
+    { z: "Z6", name: "Anaérobie", pct: [121, 150], cp: [131, 160], fc: "non pilotable", feel: "Sprints et relances." }
   ],
 
   principles: [
@@ -60,7 +87,9 @@ const PLAN = {
     "Dimanche : sortie longue en 2 parties. D'abord une partie solo, qui contient toute l'intensité. Puis 1h45 à 2h avec Pol en bas de Z2 (56-62 % de la FTP). Si la météo est mauvaise : partie solo sur home trainer (2 h maximum), partie avec Pol dehors si possible.",
     "Un samedi par mois (16/01, 13/02, 13/03) : sortie Z2 en plus, pour enchaîner deux jours de vélo.",
     "Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.",
-    "Tests FTP : 19/12 (point de départ), 27/01, 03/03 et 31/03, toujours avec le même protocole. Après chaque test, mettre à jour la FTP dans Réglages : toutes les cibles en watts se recalculent.",
+    "Tests : FTP 20 min le 31/12 (point de départ), puis CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent.",
+    "Du 4 au 17 janvier, les cibles sont calculées sur la FTP du 31/12. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).",
+    "Dépense active : au moins 800 kcal par jour en plus du repos, et plus de 1 000 kcal par jour en moyenne sur janvier.",
     "Cadence : 85-95 rpm en intérieur et au moins 75 rpm en montée. Une cadence sous 60 rpm doit alerter (leçon de l'EDT 2026).",
     "Poids : déficit modéré (~300-400 kcal/j) les jours faciles, pas de déficit les jours de qualité et de sortie longue, protéines ~1,6-2 g/kg. Objectif −0,7 kg/mois."
   ],
@@ -87,11 +116,6 @@ const PLAN = {
         { t: "Échauffement progressif", d: 15, z: [50, 70], c: "85-95", n: "3 accélérations de 10 s à 110 rpm" },
         { t: "3 × 12 min sweet spot", d: 46, z: [88, 92], c: "85-95", n: "Récup 5 min à 55 % entre les blocs" },
         { t: "Z2 + retour au calme", d: 14, z: [50, 65], c: "90" } ] },
-    ss_3x15: { sport: "velo", title: "Sweet spot 3 × 15 min", dur: 85, tss: 80,
-      steps: [
-        { t: "Échauffement progressif", d: 15, z: [50, 70], c: "85-95", n: "3 accélérations de 10 s" },
-        { t: "3 × 15 min sweet spot", d: 55, z: [88, 93], c: "85-95", n: "Récup 5 min à 55 %" },
-        { t: "Retour au calme", d: 15, z: [50, 60], c: "90" } ] },
     ss_2x20: { sport: "velo", title: "Sweet spot 2 × 20 min", dur: 80, tss: 78,
       steps: [
         { t: "Échauffement progressif", d: 15, z: [50, 70], c: "85-95", n: "2 × 1 min à 100 %" },
@@ -100,7 +124,7 @@ const PLAN = {
     th_4x8: { sport: "velo", title: "Seuil 4 × 8 min", dur: 75, tss: 78,
       steps: [
         { t: "Échauffement progressif", d: 15, z: [50, 75], c: "85-95", n: "3 accélérations de 10 s" },
-        { t: "4 × 8 min au seuil", d: 44, z: [96, 102], c: "88-95", n: "Récup 4 min à 55 %" },
+        { t: "4 × 8 min au seuil", d: 44, z: [96, 102], cp: [95, 100], c: "88-95", n: "Récup 4 min à 55 %" },
         { t: "Retour au calme", d: 16, z: [50, 60], c: "90" } ] },
     th_3x12: { sport: "velo", title: "Seuil 3 × 12 min", dur: 80, tss: 85,
       steps: [
@@ -110,34 +134,28 @@ const PLAN = {
     th_2x20: { sport: "velo", title: "Seuil continu 2 × 20 min", dur: 85, tss: 92,
       steps: [
         { t: "Échauffement progressif", d: 15, z: [50, 75], c: "85-95", n: "2 × 1 min à 105 %" },
-        { t: "2 × 20 min au seuil", d: 48, z: [95, 100], c: "85-92", n: "Récup 8 min à 55 %. Position de grimpeur, buste stable" },
+        { t: "2 × 20 min au seuil", d: 48, z: [95, 100], cp: [92, 97], c: "85-92", n: "Récup 8 min à 55 %. Position de grimpeur, buste stable" },
         { t: "Z2 + retour au calme", d: 22, z: [50, 65], c: "90" } ] },
     ou_3x12: { sport: "velo", title: "Over-unders 3 × 12 min", dur: 80, tss: 88,
       steps: [
         { t: "Échauffement progressif", d: 15, z: [50, 75], c: "85-95", n: "3 accélérations de 10 s" },
         { t: "3 × 12 min : (2 min à 95 % + 1 min à 105 %) × 4", d: 48, z: [95, 105], c: "85-95", n: "Récup 6 min à 55 %. Simule les relances en col" },
         { t: "Retour au calme", d: 17, z: [50, 60], c: "90" } ] },
-    vo2_3030: { sport: "velo", title: "VO2max 30/30 — 2 × 10", dur: 70, tss: 65,
-      steps: [
-        { t: "Échauffement progressif", d: 15, z: [50, 75], c: "85-95", n: "3 accélérations de 10 s" },
-        { t: "2 × (10 × 30 s à 120 % / 30 s à 50 %)", d: 25, z: [118, 125], c: "95-105", n: "5 min de récup entre les 2 séries" },
-        { t: "Z2", d: 20, z: [60, 70], c: "90" },
-        { t: "Retour au calme", d: 10, z: [45, 55], c: "90" } ] },
     vo2_5x3: { sport: "velo", title: "VO2max 5 × 3 min", dur: 70, tss: 70,
       steps: [
         { t: "Échauffement progressif", d: 15, z: [50, 75], c: "85-95", n: "2 × 1 min à 105 %" },
-        { t: "5 × 3 min VO2max", d: 30, z: [110, 115], c: "95-105", n: "Récup 3 min à 50 %" },
+        { t: "5 × 3 min VO2max", d: 30, z: [110, 115], rep: 180, c: "95-105", n: "Récup 3 min à 50 %" },
         { t: "Z2", d: 15, z: [60, 70], c: "90" },
         { t: "Retour au calme", d: 10, z: [45, 55], c: "90" } ] },
     vo2_5x4: { sport: "velo", title: "VO2max 5 × 4 min", dur: 75, tss: 78,
       steps: [
         { t: "Échauffement progressif", d: 15, z: [50, 75], c: "85-95", n: "2 × 1 min à 105 %" },
-        { t: "5 × 4 min VO2max", d: 40, z: [108, 115], c: "95-105", n: "Récup 4 min à 50 %" },
+        { t: "5 × 4 min VO2max", d: 40, z: [108, 115], rep: 240, c: "95-105", n: "Récup 4 min à 50 %" },
         { t: "Z2 + retour au calme", d: 20, z: [50, 65], c: "90" } ] },
     vo2_6x4: { sport: "velo", title: "VO2max 6 × 4 min", dur: 85, tss: 88,
       steps: [
         { t: "Échauffement progressif", d: 15, z: [50, 75], c: "85-95", n: "2 × 1 min à 105 %" },
-        { t: "6 × 4 min VO2max", d: 48, z: [108, 115], c: "95-105", n: "Récup 4 min à 50 %" },
+        { t: "6 × 4 min VO2max", d: 48, z: [108, 115], rep: 240, c: "95-105", n: "Récup 4 min à 50 %" },
         { t: "Z2 + retour au calme", d: 22, z: [50, 65], c: "90" } ] },
     force_cad: { sport: "velo", title: "Force-vélocité", dur: 85, tss: 72,
       steps: [
@@ -157,6 +175,16 @@ const PLAN = {
         { t: "Retour au calme", d: 15, z: [45, 55], c: "90" } ] },
     z2_easy: { sport: "velo", title: "Récupération active", dur: 60, tss: 35,
       steps: [ { t: "Z1-Z2 souple", d: 60, z: [50, 65], c: "90-95", n: "Aucune intensité" } ] },
+    z1_easy: { sport: "velo", title: "Vélo tranquille Z1", dur: 60, tss: 25,
+      steps: [ { t: "Z1 continu", d: 60, z: [45, 55], c: "85-95", n: "Aucune intensité. Compléter par de la marche pour atteindre 800 kcal actives" } ] },
+    test_cp: { sport: "test", title: "Test CP 3 + 12 min (Rouvy, mode Slope)", dur: 80, tss: 85,
+      steps: [
+        { t: "Échauffement progressif", d: 20, z: [55, 75], c: "85-95", n: "Avec 3 × 1 min à environ 100 %, récup 1 min" },
+        { t: "Souple", d: 5, z: [40, 55], c: "90" },
+        { t: "EFFORT 1 — 3 min à fond", d: 3, z: [120, 130], c: "85-95", n: "Partir fort mais pas en sprint, finir vidé. Noter P3. Les watts sont un repère, pas une limite" },
+        { t: "Récupération", d: 30, z: [40, 55], c: "90", n: "Indispensable pour que l'effort 2 soit valable" },
+        { t: "EFFORT 2 — 12 min à fond", d: 12, z: [104, 110], c: "85-95", n: "Régulier, comme un test 20 min. Noter P12" },
+        { t: "Retour au calme", d: 10, z: [40, 55], c: "90" } ] },
     test_ftp: { sport: "test", title: "Test FTP 20 min (Rouvy, mode Slope)", dur: 66, tss: 75,
       steps: [
         { t: "Échauffement progressif", d: 10, z: [55, 70], c: "90" },
@@ -316,15 +344,15 @@ const PLAN = {
     { n: 1,  block: 1, type: "charge", charge: 3, theme: "Reprise structurée",
       desc: "Première semaine au format définitif. On réinstalle le sweet spot et le geste de cadence, sans chercher la fatigue.",
       days: { lun: ["eveil1", "ss_3x12"], mar: ["eveil3"], mer: ["eveil2", "force_cad"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["repos"], dim: ["long_2h30"] } },
-    { n: 2,  block: 1, type: "charge", charge: 4, theme: "Sweet spot + premier doublé",
-      desc: "Premier rappel de VO₂max court (30/30) et premier week-end en doublé : samedi Z2, dimanche solo tempo puis Pol.",
-      days: { lun: ["eveil1", "ss_3x15"], mar: ["eveil3"], mer: ["eveil2", "vo2_3030"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_3h_tempo"] } },
+    { n: 2,  block: 1, type: "charge", charge: 4, theme: "Test CP (mer. 13/01) + premier doublé",
+      desc: "Premier test CP 3 + 12 min mercredi, avec un lundi allégé pour arriver frais. Premier week-end en doublé : samedi Z2, dimanche solo tempo puis Pol.",
+      days: { lun: ["eveil1", "z2_cad"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_3h_tempo"] } },
     { n: 3,  block: 1, type: "charge", charge: 4, theme: "Pic du bloc A",
-      desc: "Le sweet spot passe à 2 × 20 min. La sortie longue atteint 3h30 avec 3 × 20 min de tempo en solo.",
+      desc: "Cibles recalculées sur CP et W′ si le test du 13/01 est valide. Le sweet spot passe à 2 × 20 min. La sortie longue atteint 3h30 avec 3 × 20 min de tempo en solo.",
       days: { lun: ["eveil1", "ss_2x20"], mar: ["eveil3"], mer: ["eveil2", "force_cad"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h30_tempo"] } },
-    { n: 4,  block: 1, type: "recup", charge: 2, theme: "Décharge + test FTP (mer. 27/01)",
-      desc: "Semaine de décharge, avec le test FTP n° 2 mercredi. Lundi souple, renfo allégé, aucune intensité en dehors du test.",
-      days: { lun: ["eveil1", "z2_easy"], mar: ["eveil3"], mer: ["eveil2", "test_ftp"], jeu: ["renfoA_light", "nat_souple"], ven: ["renfoB_light"], sam: ["repos"], dim: ["long_2h_easy"] } },
+    { n: 4,  block: 1, type: "recup", charge: 2, theme: "Décharge + test CP (mer. 27/01)",
+      desc: "Semaine de décharge, avec le deuxième test CP mercredi. Lundi souple, renfo allégé, aucune intensité en dehors du test.",
+      days: { lun: ["eveil1", "z2_easy"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_light", "nat_souple"], ven: ["renfoB_light"], sam: ["repos"], dim: ["long_2h_easy"] } },
     { n: 5,  block: 2, type: "charge", charge: 3, theme: "Entrée en seuil",
       desc: "Nouvelles zones issues du test du 27/01. Premier seuil en 4 × 8 min et premiers 5 × 3 min de VO₂max. Le renfo passe en force.",
       days: { lun: ["eveil1", "th_4x8"], mar: ["eveil3"], mer: ["eveil2", "vo2_5x3"], jeu: ["renfoA_2", "nat_end"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h30_tempo"] } },
@@ -337,9 +365,9 @@ const PLAN = {
     { n: 8,  block: 2, type: "ski", charge: 1, theme: "Semaine de ski — coupure vélo",
       desc: "Coupure vélo. Le ski est une vraie charge pour les jambes : mobilité 10 min chaque soir, sommeil et hydratation. Reprise dimanche avec Pol.",
       days: { lun: ["ski", "mob_10"], mar: ["ski", "mob_10"], mer: ["ski", "mob_10"], jeu: ["ski", "mob_10"], ven: ["ski", "mob_10"], sam: ["voyage"], dim: ["long_2h_easy"] } },
-    { n: 9,  block: 3, type: "test", charge: 2, theme: "Reprise + test FTP (mer. 03/03)",
-      desc: "Retour du ski : lundi d'endurance avec vélocité, test FTP n° 3 mercredi, renfo allégé. Les zones du bloc C partent de ce test.",
-      days: { lun: ["eveil1", "z2_cad"], mar: ["eveil3"], mer: ["eveil2", "test_ftp"], jeu: ["renfoA_light", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h_reprise"] } },
+    { n: 9,  block: 3, type: "test", charge: 2, theme: "Reprise + test CP (mer. 03/03)",
+      desc: "Retour du ski : lundi d'endurance avec vélocité, troisième test CP mercredi, renfo allégé. Les zones du bloc C partent de ce test.",
+      days: { lun: ["eveil1", "z2_cad"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_light", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h_reprise"] } },
     { n: 10, block: 3, type: "charge", charge: 4, theme: "Seuil long + fatigue + doublé",
       desc: "Seuil continu 2 × 20 min, VO₂max 6 × 4 min, et le dernier doublé du trimestre avec une sortie de 4 h.",
       days: { lun: ["eveil1", "th_2x20"], mar: ["eveil3"], mer: ["eveil2", "vo2_6x4"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_4h_fr"] } },
@@ -349,9 +377,9 @@ const PLAN = {
     { n: 12, block: 3, type: "charge", charge: 5, theme: "Pic du trimestre — répétition Volcanique",
       desc: "La semaine la plus dure du plan. Dimanche, 5 h avec au moins 1 500 m de dénivelé et le dernier col au sweet spot : on teste le ravitaillement et l'objectif zéro arrêt.",
       days: { lun: ["eveil1", "th_2x20"], mar: ["eveil3"], mer: ["eveil2", "vo2_6x4"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_5h_fr"] } },
-    { n: 13, block: 3, type: "recup", charge: 2, theme: "Décharge + test FTP (mer. 31/03)",
-      desc: "Décharge et test FTP n° 4, le bilan du trimestre. Comparer avec le 19/12 : objectif au moins 295 W, en route vers les 300 W de juin.",
-      days: { lun: ["eveil1", "z2_easy"], mar: ["eveil3"], mer: ["eveil2", "test_ftp"], jeu: ["renfoA_light", "nat_souple"], ven: ["renfoB_light"], sam: ["repos"], dim: ["long_2h30"] } }
+    { n: 13, block: 3, type: "recup", charge: 2, theme: "Décharge + test CP (mer. 31/03)",
+      desc: "Décharge et quatrième test CP, le bilan du trimestre. Comparer CP et W′ avec le 13/01 : objectif W′ +20 à 25 %, et CP en hausse vers les 300 W de FTP de juin.",
+      days: { lun: ["eveil1", "z2_easy"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_light", "nat_souple"], ven: ["renfoB_light"], sam: ["repos"], dim: ["long_2h30"] } }
   ],
 
   /* Pages finales du document */
@@ -361,7 +389,7 @@ const PLAN = {
     { t: "Sweet spot", z: "88 – 94 % FTP", format: "Blocs de 12 à 20 min. Le format dominant du bloc A, puis la qualité finale des sorties longues du bloc C.", why: "Le meilleur rapport entre stimulus et fatigue quand le volume en semaine est limité à 1h30.", watch: "En abuser crée une fatigue chronique sans relever le plafond. D'où le bloc B." },
     { t: "Seuil Z4", z: "95 – 105 % FTP", format: "Blocs de 8 à 20 min. Le cœur des blocs B et C.", why: "Déplace directement la FTP en améliorant la clairance du lactate. C'est la zone la plus rentable du plan pour dépasser 300 W.", watch: "Aussi la plus coûteuse : deux séances de seuil par semaine au maximum, jamais deux jours de suite." },
     { t: "Over-unders", z: "95 % puis 105 %", format: "3 × 12 min, alternance 2 min dessous / 1 min dessus.", why: "Apprend à évacuer le lactate en roulant. C'est exactement la contrainte d'un col dont la pente varie, comme le Rouvey.", watch: "Le retour à 95 % doit rester tenable ; sinon la cible est trop haute." },
-    { t: "VO₂max", z: "106 – 120 % FTP", format: "30/30, puis 5 × 3, 5 × 4 et 6 × 4 min.", why: "Relève le plafond aérobie. Sans lui, la FTP plafonne parce qu'elle ne peut pas dépasser un certain pourcentage de la VO₂max.", watch: "Cadence 95-105 rpm. Le mode ERG est acceptable pour ces séances." },
+    { t: "VO₂max", z: "106 – 120 % FTP", format: "5 × 3, 5 × 4 et 6 × 4 min. Une fois W′ connue, 60 à 80 % de W′ par répétition.", why: "Relève le plafond aérobie. Sans lui, la FTP plafonne parce qu'elle ne peut pas dépasser un certain pourcentage de la VO₂max.", watch: "Cadence 95-105 rpm. Le mode ERG est acceptable pour ces séances." },
     { t: "Force-vélocité & cadence", z: "Z3, cadence imposée", format: "Blocs à 55-70 rpm alternés avec de la haute cadence (100-110 rpm).", why: "Un problème mécanique plus qu'énergétique : sur la Volcanique, la cadence est tombée à 56-72 rpm dans le Rouvey. On travaille le geste et la stabilité du bassin.", watch: "Buste immobile, pas de déhanchement. Si les genoux tirent, remonter la cadence immédiatement." },
     { t: "Sortie longue solo + Pol", z: "Qualité en solo, puis 56-62 %", format: "Partie solo avec toute l'intensité, puis 1h45 à 2h avec Pol en bas de Z2.", why: "La durabilité : produire encore de la puissance après 4 à 6 h de selle. C'est ce qui a manqué au-delà du km 100 de la Volcanique.", watch: "Partie avec Pol vraiment facile, même si les jambes vont bien. S'alimenter toutes les 30 min dès la partie solo." }
   ],
@@ -373,16 +401,16 @@ const PLAN = {
     { t: "La sortie longue ne se remplace jamais par de l'intensité", d: "Deux heures de sweet spot ne remplacent pas quatre heures de selle. Ce sont deux adaptations différentes." }
   ],
   rules: [
-    { t: "Mode Slope ou Level, jamais ERG", d: "pour les quatre tests, sans exception. Pour les séances de VO₂max courtes, l'ERG est acceptable." },
+    { t: "Mode Slope ou Level, jamais ERG", d: "pour tous les tests, sans exception. Pour les séances de VO₂max courtes, l'ERG est acceptable." },
     { t: "Le renfo passe le matin, le vélo le soir", d: "jamais l'inverse, et jamais de travail lourd des jambes la veille d'une séance de qualité." },
     { t: "Home trainer : 2 h maximum", d: "même le dimanche. Dehors, on cherche la durée ; dedans, on cherche la densité." },
     { t: "Une séance ratée ne se rattrape pas", d: "on la saute et on reprend le fil. Les séances sacrifiables, dans l'ordre : le renfo B, l'éveil, puis la séance vélo du mercredi." },
-    { t: "Les zones se recalent après chaque test", d: "travailler sur des plages périmées est la première cause de plateau. L'application recalcule les watts dès que la FTP est mise à jour." },
+    { t: "Les zones se recalent après chaque test", d: "travailler sur des plages périmées est la première cause de plateau. L'application recalcule les watts dès qu'un test est enregistré." },
     { t: "Trois signaux d'alerte", d: "FC de repos élevée trois matins de suite, sommeil dégradé, ou puissance en chute sur une séance facile. Un seul suffit pour transformer la semaine en décharge." }
   ],
   aCaler: [
     { t: "Date de l'Ardéchoise 2027", d: "le 19 juin est une hypothèse (la Volcanique 2026 avait lieu le 13 juin). À confirmer dès l'ouverture des inscriptions." },
-    { t: "Test du 19 décembre", d: "il fixe la FTP et la FC seuil de départ. Saisir le résultat dans l'application : tous les watts du plan se recalculent." },
+    { t: "Test du 31 décembre", d: "à confirmer. Il fixe la FTP et la FC seuil de départ ; sans lui, le plan démarre sur 288 W. Saisir le résultat dans l'application : tous les watts du plan se recalculent." },
     { t: "Piscine pendant les vacances", d: "vérifier les horaires du jeudi soir pendant les vacances d'hiver. La semaine de ski (S8) n'a pas de natation." },
     { t: "Pol", d: "caler chaque semaine l'heure du rendez-vous du dimanche, pour que la partie solo soit faite avant de le retrouver." }
   ]
@@ -397,9 +425,9 @@ const PLAN = {
     ss_3x12: "Cadence 85-95 rpm sur les blocs. Si la FC dérive de plus de 5 bpm entre le 1er et le 3e bloc, rester à 88 % la semaine suivante.",
     force_cad: "Les blocs à 55-60 rpm se font assis, sans à-coups. Si les genoux tirent, remonter la cadence immédiatement.",
     force_cad2: "Cadence plancher 65 rpm : c'est l'anti-Rouvey. Sous 65, on baisse la puissance, pas la cadence.",
-    vo2_3030: "Les premières répétitions doivent sembler faciles : la difficulté arrive à partir de la 6e.",
     th_2x20: "Position de grimpeur, mains en haut du cintre, buste stable. Le second bloc est le vrai test.",
     ou_3x12: "Le retour à 95 % doit rester tenable ; sinon la cible est trop haute.",
+    test_cp: "Même vélo, même home trainer, même heure à chaque test. Pas de travail lourd des jambes la veille.",
     test_ftp: "Même protocole à chaque test, en mode Slope ou Level. Partir 5 % sous la cible les 2 premières minutes.",
     long_5h_fr: "Répétition générale : même petit-déjeuner, mêmes bidons et barres que le jour J. Objectif zéro arrêt subi.",
     long_4h_fr: "Plafond 80 % de la FTP dans les côtes de la première partie : c'est le départ de la Volcanique qu'on apprend.",

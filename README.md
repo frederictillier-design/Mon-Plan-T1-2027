@@ -2,9 +2,10 @@
 
 Application web statique (GitHub Pages) pour :
 
-- **présenter le plan** : 13 semaines, du 4 janvier au 4 avril 2027, avec les cibles en watts calculées à partir de la FTP ;
+- **présenter le plan** : 13 semaines, du 4 janvier au 4 avril 2027, avec les cibles en watts calculées à partir de la FTP, puis de la puissance critique (CP / W′) après le test du 13/01 ;
 - **suivre les séances** : statut, durée, watts moyens/NP, FC, cadence, RPE, sensations, commentaire ;
-- **suivre le poids et les tests FTP**, avec des graphiques (trajectoire vers 85 kg, objectif > 300 W) ;
+- **suivre la dépense active** : minimum 800 kcal par jour, moyenne de janvier au-delà de 1 000 kcal ;
+- **suivre le poids et les tests FTP et CP**, avec des graphiques (trajectoire vers 85 kg, objectif > 300 W) ;
 - **archiver les données** : stockage local, export JSON/CSV et archivage optionnel dans ce dépôt (`data/journal.json`) via un jeton GitHub ;
 - **consulter le document du plan** (onglet Document, imprimable ; version Markdown dans [`PLAN.md`](PLAN.md)).
 
