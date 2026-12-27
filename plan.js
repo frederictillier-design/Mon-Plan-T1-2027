@@ -50,6 +50,27 @@ const PLAN = {
     estimateNote: "Estimation avec les séances prévues, chaque jour creux étant complété jusqu'à 800 kcal. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier."
   },
 
+  /* Volume 2027 : objectif annuel, objectifs mensuels et estimation des séances du plan (sorties vélo, home trainer compris) */
+  volume: {
+    km: 7500, dplus: 110000,
+    goal: "7 500 km et 110 000 m de dénivelé positif sur 2027, home trainer compris (comme dans les totaux Strava). Réalisé en 2026 au 27/12 : environ 7 010 km et 100 500 m.",
+    months: [["Janvier", 620, 7500], ["Février", 450, 6000], ["Mars", 730, 11500], ["Avril", 740, 12500], ["Mai", 820, 15500], ["Juin", 780, 14000], ["Juillet", 720, 12000], ["Août", 760, 10000], ["Septembre", 620, 8000], ["Octobre", 480, 5000], ["Novembre", 440, 4500], ["Décembre", 340, 3500]],
+    ref2026: [[662, 8634], [372, 6000], [667, 7611], [668, 11963], [707, 15179], [730, 13116], [660, 10346], [686, 7456], [508, 7371], [303, 2860], [617, 5296], [428, 4636]],
+    rules: [
+      "Le dénivelé vient du choix des parcours, pas de séances en plus. Cinq séances de home trainer (une en S3, S6, S10, S11 et S12) se font sur un parcours de col : environ 1 000 m en 1h20, avec les mêmes cibles en watts.",
+      "Autres séances de qualité : parcours vallonné sur Rouvy (environ 450 m), pas de parcours plat.",
+      "Dimanche : la partie solo passe par les Monts d'Or ; la partie avec Pol reste facile et peu vallonnée.",
+      "Les durées des sorties ne changent pas au T1 : elles suffisent pour l'objectif du trimestre.",
+      "En cas de retard en fin de mois : ajouter 30 min de Z2 au samedi en doublé ou au dimanche, jamais d'intensité et jamais en semaine allégée. Au-delà de 10 % de retard, reporter sur avril-juin."
+    ],
+    /* estimation par séance : [km, m D+] */
+    est: { z1_easy: [28, 250], ss_3x12: [32, 440], force_cad: [37, 500], z2_cad: [35, 310], test_cp: [35, 400], ss_2x20: [35, 470], z2_easy: [28, 250], th_4x8: [32, 440], vo2_5x3: [30, 410], th_3x12: [35, 470], vo2_5x4: [32, 440], ou_3x12: [35, 470], th_2x20: [37, 500], vo2_6x4: [37, 500], force_cad2: [37, 500],
+      sat_z2: [50, 450], long_2h_easy: [48, 350], long_2h30: [60, 600], long_3h_tempo: [70, 800], long_3h30_tempo: [82, 950], long_4h_tempo: [92, 1200], long_3h_reprise: [72, 700], long_4h_fr: [92, 1200], long_4h30_fr: [100, 1400], long_5h_fr: [108, 1800] },
+    /* séances à faire sur un parcours de col : semaine → { séance: [km, m D+] } */
+    col: { 3: { ss_2x20: [17, 1000] }, 6: { th_3x12: [17, 1000] }, 10: { th_2x20: [18, 1060] }, 11: { force_cad2: [18, 1060] }, 12: { th_2x20: [18, 1060] } },
+    estNote: "Estimation d'après tes séances 2026 sur Rouvy et tes sorties dehors ; le réel dépend du parcours choisi."
+  },
+
   /* Hiérarchie des chantiers : quand deux choses entrent en conflit, celle du haut gagne */
   cadre: [
     { t: "FTP", d: "la priorité. Plus de 300 W en juin. Deux séances de qualité par semaine, non négociables." },
@@ -89,6 +110,7 @@ const PLAN = {
     "Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.",
     "Tests : FTP 20 min le 31/12 (point de départ), puis CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent.",
     "Du 4 au 17 janvier, les cibles sont calculées sur la FTP du 31/12. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).",
+    "Volume 2027 : 7 500 km et 110 000 m de dénivelé, soit 620 km / 7 500 m en janvier, 450 km / 6 000 m en février et 730 km / 11 500 m en mars.",
     "Dépense active : au moins 800 kcal par jour en plus du repos, et plus de 1 000 kcal par jour en moyenne sur janvier.",
     "Cadence : 85-95 rpm en intérieur et au moins 75 rpm en montée. Une cadence sous 60 rpm doit alerter (leçon de l'EDT 2026).",
     "Poids : déficit modéré (~300-400 kcal/j) les jours faciles, pas de déficit les jours de qualité et de sortie longue, protéines ~1,6-2 g/kg. Objectif −0,7 kg/mois."
@@ -348,7 +370,7 @@ const PLAN = {
       desc: "Premier test CP 3 + 12 min mercredi, avec un lundi allégé pour arriver frais. Premier week-end en doublé : samedi Z2, dimanche solo tempo puis Pol.",
       days: { lun: ["eveil1", "z2_cad"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_3h_tempo"] } },
     { n: 3,  block: 1, type: "charge", charge: 4, theme: "Pic du bloc A",
-      desc: "Cibles recalculées sur CP et W′ si le test du 13/01 est valide. Le sweet spot passe à 2 × 20 min. La sortie longue atteint 3h30 avec 3 × 20 min de tempo en solo.",
+      desc: "Cibles recalculées sur CP et W′ si le test du 13/01 est valide. Le sweet spot passe à 2 × 20 min. La sortie longue atteint 3h30 avec 3 × 20 min de tempo en solo. Parcours de col sur Rouvy lundi (environ 1 000 m).",
       days: { lun: ["eveil1", "ss_2x20"], mar: ["eveil3"], mer: ["eveil2", "force_cad"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h30_tempo"] } },
     { n: 4,  block: 1, type: "recup", charge: 2, theme: "Décharge + test CP (mer. 27/01)",
       desc: "Semaine de décharge, avec le deuxième test CP mercredi. Lundi souple, renfo allégé, aucune intensité en dehors du test.",
@@ -357,7 +379,7 @@ const PLAN = {
       desc: "Nouvelles zones issues du test du 27/01. Premier seuil en 4 × 8 min et premiers 5 × 3 min de VO₂max. Le renfo passe en force.",
       days: { lun: ["eveil1", "th_4x8"], mar: ["eveil3"], mer: ["eveil2", "vo2_5x3"], jeu: ["renfoA_2", "nat_end"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h30_tempo"] } },
     { n: 6,  block: 2, type: "charge", charge: 4, theme: "Seuil + VO₂max + doublé",
-      desc: "Seuil 3 × 12, VO₂max 5 × 4 et doublé du week-end : la semaine la plus chargée du bloc B.",
+      desc: "Seuil 3 × 12, VO₂max 5 × 4 et doublé du week-end : la semaine la plus chargée du bloc B. Parcours de col sur Rouvy lundi (environ 1 000 m).",
       days: { lun: ["eveil1", "th_3x12"], mar: ["eveil3"], mer: ["eveil2", "vo2_5x4"], jeu: ["renfoA_2", "nat_end"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_4h_tempo"] } },
     { n: 7,  block: 2, type: "charge", charge: 4, theme: "Pic du bloc B · départ au ski samedi",
       desc: "Over-unders lundi, VO₂max mercredi, puis départ au ski. Pas de sortie longue ce dimanche : la journée de ski la remplace.",
@@ -369,13 +391,13 @@ const PLAN = {
       desc: "Retour du ski : lundi d'endurance avec vélocité, troisième test CP mercredi, renfo allégé. Les zones du bloc C partent de ce test.",
       days: { lun: ["eveil1", "z2_cad"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_light", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h_reprise"] } },
     { n: 10, block: 3, type: "charge", charge: 4, theme: "Seuil long + fatigue + doublé",
-      desc: "Seuil continu 2 × 20 min, VO₂max 6 × 4 min, et le dernier doublé du trimestre avec une sortie de 4 h.",
+      desc: "Seuil continu 2 × 20 min, VO₂max 6 × 4 min, et le dernier doublé du trimestre avec une sortie de 4 h. Parcours de col sur Rouvy lundi (environ 1 000 m).",
       days: { lun: ["eveil1", "th_2x20"], mar: ["eveil3"], mer: ["eveil2", "vo2_6x4"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_4h_fr"] } },
     { n: 11, block: 3, type: "charge", charge: 4, theme: "Spécifique montée",
-      desc: "Force-endurance à 65-70 rpm (la cadence du Rouvey, mais tenue), puis 4h30 dont 2 × 15 min au seuil bas avant de retrouver Pol.",
+      desc: "Force-endurance à 65-70 rpm (la cadence du Rouvey, mais tenue), puis 4h30 dont 2 × 15 min au seuil bas avant de retrouver Pol. Parcours de col sur Rouvy mercredi (environ 1 000 m).",
       days: { lun: ["eveil1", "ou_3x12"], mar: ["eveil3"], mer: ["eveil2", "force_cad2"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_4h30_fr"] } },
     { n: 12, block: 3, type: "charge", charge: 5, theme: "Pic du trimestre — répétition Volcanique",
-      desc: "La semaine la plus dure du plan. Dimanche, 5 h avec au moins 1 500 m de dénivelé et le dernier col au sweet spot : on teste le ravitaillement et l'objectif zéro arrêt.",
+      desc: "La semaine la plus dure du plan. Dimanche, 5 h avec au moins 1 500 m de dénivelé et le dernier col au sweet spot : on teste le ravitaillement et l'objectif zéro arrêt. Parcours de col sur Rouvy lundi (environ 1 000 m).",
       days: { lun: ["eveil1", "th_2x20"], mar: ["eveil3"], mer: ["eveil2", "vo2_6x4"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_5h_fr"] } },
     { n: 13, block: 3, type: "recup", charge: 2, theme: "Décharge + test CP (mer. 31/03)",
       desc: "Décharge et quatrième test CP, le bilan du trimestre. Comparer CP et W′ avec le 13/01 : objectif W′ +20 à 25 %, et CP en hausse vers les 300 W de FTP de juin.",
@@ -415,6 +437,9 @@ const PLAN = {
     { t: "Pol", d: "caler chaque semaine l'heure du rendez-vous du dimanche, pour que la partie solo soit faite avant de le retrouver." }
   ]
 };
+
+/* Km et D+ estimés par semaine et par mois */
+PLAN.volumeOf = (n) => { const V = PLAN.volume, r = [0, 0]; Object.values(PLAN.weeks[n - 1].days).flat().forEach((k) => { const e = (V.col[n] || {})[k] || V.est[k]; if (e) { r[0] += e[0]; r[1] += e[1]; } }); return r; };
 
 /* Créneau par défaut quand la séance ne le précise pas */
 (function () {

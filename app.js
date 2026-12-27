@@ -515,6 +515,8 @@
       <h2>Zones de puissance (${refName()} ${refW()} W)</h2><table><tr><th>Zone</th><th>% ${refName()}</th><th>Watts</th></tr>
       ${P.zones.map((z) => { const p = (isCP() && z.cp) || z.pct; return `<tr><td>${z.z} — ${esc(z.name)}</td><td>${p[0]}–${p[1]} %</td><td>${W(p[0])}–${W(p[1])} W</td></tr>`; }).join("")}</table>
       <h2>${esc(P.prelude.title)}</h2><p>${esc(P.prelude.desc)}</p>
+      <h2>Volume 2027</h2><p>${esc(P.volume.goal)}</p>
+      <table><tr><th>Mois</th><th>Km</th><th>D+</th></tr>${P.volume.months.map(([m, k, d]) => `<tr><td>${esc(m)}</td><td>${nf(k)}</td><td>${nf(d)} m</td></tr>`).join("")}</table><ul>${P.volume.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <h2>Dépense active</h2><p>${esc(P.energy.goal)}</p><ul>${P.energy.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <table><tr><th>Période</th><th>Moyenne estimée</th></tr>${P.energy.estimate.map(([a, b]) => `<tr><td>${esc(a)}</td><td>~${nf(b)} kcal/j</td></tr>`).join("")}</table><p><small>${esc(P.energy.estimateNote)}</small></p>`;
     h += `<section class="blk"><h2>Vue d'ensemble</h2><table><tr><th>Sem.</th><th>Dates</th><th>Type</th><th>Thème</th><th>Vélo</th><th>Total</th></tr>

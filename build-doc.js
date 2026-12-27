@@ -24,14 +24,20 @@ md += `## Principes\n\n` + P.principles.map((x) => `- ${x}`).join("\n") + "\n\n"
 md += `## ${P.prelude.title}\n\n${P.prelude.desc}\n\n| Date | Séance |\n|---|---|\n` + P.prelude.days.map((x) => `| ${new Date(x.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })} | ${x.keys.map((k) => P.workouts[k].title).join(" + ")} |`).join("\n") + "\n\n";
 md += `## Dépense active\n\n${P.energy.goal}\n\n` + P.energy.rules.map((x) => `- ${x}`).join("\n") + `\n\n| Période | Moyenne estimée |\n|---|---|\n` + P.energy.estimate.map(([a, b]) => `| ${a} | ~${b} kcal/j |`).join("\n") + `\n\n_${P.energy.estimateNote}_\n\n`;
 
+const nf = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, " ");
+const VO = P.volume;
+md += `## Volume 2027\n\n${VO.goal}\n\n| Mois | Km | D+ (m) | Cumul km | Cumul D+ | 2026 (km / m) |\n|---|---|---|---|---|---|\n`;
+{ let k = 0, e = 0; VO.months.forEach(([m, a, d], i) => { k += a; e += d; md += `| ${m} | ${a} | ${nf(d)} | ${nf(k)} | ${nf(e)} | ${VO.ref2026[i][0]} / ${nf(VO.ref2026[i][1])}${i === 11 ? " (au 27/12)" : ""} |\n`; }); }
+md += "\n" + VO.rules.map((x) => `- ${x}`).join("\n") + `\n\n_${VO.estNote}_\n\n`;
+
 md += `## Zones de puissance (FTP ${FTP} W)\n\n| Zone | % FTP | Watts |\n|---|---|---|\n`;
 md += P.zones.map((z) => `| ${z.z} — ${z.name} | ${z.pct[0]}–${z.pct[1]} % | ${W(z.pct[0])}–${W(z.pct[1])} W |`).join("\n") + "\n\n";
 
-md += `## Vue d'ensemble\n\n| Sem. | Dates | Type | Thème | Vélo | Total |\n|---|---|---|---|---|---|\n`;
+md += `## Vue d'ensemble\n\n| Sem. | Dates | Type | Thème | Vélo | Total | Km | D+ (m) |\n|---|---|---|---|---|---|---|---|\n`;
 P.weeks.forEach((wk) => {
   let v = 0, t = 0;
   DAYS.forEach((d) => wk.days[d].forEach((k) => { const w = P.workouts[k]; t += w.dur; if (w.sport === "velo" || w.sport === "test") v += w.dur; }));
-  md += `| S${wk.n} | ${fd(dateOf(wk.n, 0))} → ${fd(dateOf(wk.n, 6))} | ${{ charge: "Charge", recup: "Allégée", ski: "Ski", test: "Reprise + test" }[wk.type]} | ${wk.theme} | ${hm(v)} | ${hm(t)} |\n`;
+  md += `| S${wk.n} | ${fd(dateOf(wk.n, 0))} → ${fd(dateOf(wk.n, 6))} | ${{ charge: "Charge", recup: "Allégée", ski: "Ski", test: "Reprise + test" }[wk.type]} | ${wk.theme} | ${hm(v)} | ${hm(t)} | ~${P.volumeOf(wk.n)[0]} | ~${nf(P.volumeOf(wk.n)[1])} |\n`;
 });
 md += "\n";
 

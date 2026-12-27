@@ -108,6 +108,15 @@ html += `<section class="page">
   <p class="sub wide">${esc(P.energy.estimateNote)}</p>
 </section>`;
 
+// 2c. Volume 2027
+html += `<section class="page">
+  <h2>Le volume 2027</h2><p class="goal">${esc(P.volume.goal)}</p>
+  <table class="tt"><thead><tr><th>MOIS</th><th>KM</th><th>D+</th><th>CUMUL KM</th><th>CUMUL D+</th></tr></thead><tbody>${(() => { let k = 0, e = 0; const n = (x) => x.toLocaleString("fr-FR"); return P.volume.months.map(([m, a, d]) => { k += a; e += d; return `<tr><td class="day">${esc(m)}</td><td class="mono">${n(a)}</td><td class="mono">${n(d)} m</td><td class="mono">${n(k)}</td><td class="mono">${n(e)} m</td></tr>`; }).join(""); })()}</tbody></table>
+  <h3>Comment le plan y répond</h3>
+  ${P.volume.rules.map((r) => `<div class="rule" style="border-color:${C.ss}">${esc(r)}</div>`).join("")}
+  <p class="sub wide">${esc(P.volume.estNote)}</p>
+</section>`;
+
 // 3. Blocs et semaines
 P.blocks.forEach((b) => {
   html += `<section class="page">

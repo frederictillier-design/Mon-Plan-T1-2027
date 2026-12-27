@@ -17,6 +17,7 @@
 - Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.
 - Tests : FTP 20 min le 31/12 (point de départ), puis CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent.
 - Du 4 au 17 janvier, les cibles sont calculées sur la FTP du 31/12. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).
+- Volume 2027 : 7 500 km et 110 000 m de dénivelé, soit 620 km / 7 500 m en janvier, 450 km / 6 000 m en février et 730 km / 11 500 m en mars.
 - Dépense active : au moins 800 kcal par jour en plus du repos, et plus de 1 000 kcal par jour en moyenne sur janvier.
 - Cadence : 85-95 rpm en intérieur et au moins 75 rpm en montée. Une cadence sous 60 rpm doit alerter (leçon de l'EDT 2026).
 - Poids : déficit modéré (~300-400 kcal/j) les jours faciles, pas de déficit les jours de qualité et de sortie longue, protéines ~1,6-2 g/kg. Objectif −0,7 kg/mois.
@@ -53,6 +54,33 @@ Au moins 800 kcal actives chaque jour, en plus de la dépense au repos, et une m
 
 _Estimation avec les séances prévues, chaque jour creux étant complété jusqu'à 800 kcal. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier._
 
+## Volume 2027
+
+7 500 km et 110 000 m de dénivelé positif sur 2027, home trainer compris (comme dans les totaux Strava). Réalisé en 2026 au 27/12 : environ 7 010 km et 100 500 m.
+
+| Mois | Km | D+ (m) | Cumul km | Cumul D+ | 2026 (km / m) |
+|---|---|---|---|---|---|
+| Janvier | 620 | 7 500 | 620 | 7 500 | 662 / 8 634 |
+| Février | 450 | 6 000 | 1 070 | 13 500 | 372 / 6 000 |
+| Mars | 730 | 11 500 | 1 800 | 25 000 | 667 / 7 611 |
+| Avril | 740 | 12 500 | 2 540 | 37 500 | 668 / 11 963 |
+| Mai | 820 | 15 500 | 3 360 | 53 000 | 707 / 15 179 |
+| Juin | 780 | 14 000 | 4 140 | 67 000 | 730 / 13 116 |
+| Juillet | 720 | 12 000 | 4 860 | 79 000 | 660 / 10 346 |
+| Août | 760 | 10 000 | 5 620 | 89 000 | 686 / 7 456 |
+| Septembre | 620 | 8 000 | 6 240 | 97 000 | 508 / 7 371 |
+| Octobre | 480 | 5 000 | 6 720 | 102 000 | 303 / 2 860 |
+| Novembre | 440 | 4 500 | 7 160 | 106 500 | 617 / 5 296 |
+| Décembre | 340 | 3 500 | 7 500 | 110 000 | 428 / 4 636 (au 27/12) |
+
+- Le dénivelé vient du choix des parcours, pas de séances en plus. Cinq séances de home trainer (une en S3, S6, S10, S11 et S12) se font sur un parcours de col : environ 1 000 m en 1h20, avec les mêmes cibles en watts.
+- Autres séances de qualité : parcours vallonné sur Rouvy (environ 450 m), pas de parcours plat.
+- Dimanche : la partie solo passe par les Monts d'Or ; la partie avec Pol reste facile et peu vallonnée.
+- Les durées des sorties ne changent pas au T1 : elles suffisent pour l'objectif du trimestre.
+- En cas de retard en fin de mois : ajouter 30 min de Z2 au samedi en doublé ou au dimanche, jamais d'intensité et jamais en semaine allégée. Au-delà de 10 % de retard, reporter sur avril-juin.
+
+_Estimation d'après tes séances 2026 sur Rouvy et tes sorties dehors ; le réel dépend du parcours choisi._
+
 ## Zones de puissance (FTP 288 W)
 
 | Zone | % FTP | Watts |
@@ -67,21 +95,21 @@ _Estimation avec les séances prévues, chaque jour creux étant complété jusq
 
 ## Vue d'ensemble
 
-| Sem. | Dates | Type | Thème | Vélo | Total |
-|---|---|---|---|---|---|
-| S1 | 4 janv. → 10 janv. | Charge | Reprise structurée | 5h10 | 8h53 |
-| S2 | 11 janv. → 17 janv. | Charge | Test CP (mer. 13/01) + premier doublé | 7h35 | 11h18 |
-| S3 | 18 janv. → 24 janv. | Charge | Pic du bloc A | 6h15 | 9h58 |
-| S4 | 25 janv. → 31 janv. | Allégée | Décharge + test CP (mer. 27/01) | 4h20 | 7h23 |
-| S5 | 1 févr. → 7 févr. | Charge | Entrée en seuil | 5h55 | 9h38 |
-| S6 | 8 févr. → 14 févr. | Charge | Seuil + VO₂max + doublé | 8h35 | 12h18 |
-| S7 | 15 févr. → 21 févr. | Charge | Pic du bloc B · départ au ski samedi | 2h35 | 6h18 |
-| S8 | 22 févr. → 28 févr. | Ski | Semaine de ski — coupure vélo | 2h | 2h50 |
-| S9 | 1 mars → 7 mars | Reprise + test | Reprise + test CP (mer. 03/03) | 5h35 | 9h03 |
-| S10 | 8 mars → 14 mars | Charge | Seuil long + fatigue + doublé | 8h50 | 12h33 |
-| S11 | 15 mars → 21 mars | Charge | Spécifique montée | 7h15 | 10h58 |
-| S12 | 22 mars → 28 mars | Charge | Pic du trimestre — répétition Volcanique | 7h50 | 11h33 |
-| S13 | 29 mars → 4 avr. | Allégée | Décharge + test CP (mer. 31/03) | 4h50 | 7h53 |
+| Sem. | Dates | Type | Thème | Vélo | Total | Km | D+ (m) |
+|---|---|---|---|---|---|---|---|
+| S1 | 4 janv. → 10 janv. | Charge | Reprise structurée | 5h10 | 8h53 | ~129 | ~1 540 |
+| S2 | 11 janv. → 17 janv. | Charge | Test CP (mer. 13/01) + premier doublé | 7h35 | 11h18 | ~190 | ~1 960 |
+| S3 | 18 janv. → 24 janv. | Charge | Pic du bloc A | 6h15 | 9h58 | ~136 | ~2 450 |
+| S4 | 25 janv. → 31 janv. | Allégée | Décharge + test CP (mer. 27/01) | 4h20 | 7h23 | ~111 | ~1 000 |
+| S5 | 1 févr. → 7 févr. | Charge | Entrée en seuil | 5h55 | 9h38 | ~144 | ~1 800 |
+| S6 | 8 févr. → 14 févr. | Charge | Seuil + VO₂max + doublé | 8h35 | 12h18 | ~191 | ~3 090 |
+| S7 | 15 févr. → 21 févr. | Charge | Pic du bloc B · départ au ski samedi | 2h35 | 6h18 | ~67 | ~910 |
+| S8 | 22 févr. → 28 févr. | Ski | Semaine de ski — coupure vélo | 2h | 2h50 | ~48 | ~350 |
+| S9 | 1 mars → 7 mars | Reprise + test | Reprise + test CP (mer. 03/03) | 5h35 | 9h03 | ~142 | ~1 410 |
+| S10 | 8 mars → 14 mars | Charge | Seuil long + fatigue + doublé | 8h50 | 12h33 | ~197 | ~3 210 |
+| S11 | 15 mars → 21 mars | Charge | Spécifique montée | 7h15 | 10h58 | ~153 | ~2 930 |
+| S12 | 22 mars → 28 mars | Charge | Pic du trimestre — répétition Volcanique | 7h50 | 11h33 | ~163 | ~3 360 |
+| S13 | 29 mars → 4 avr. | Allégée | Décharge + test CP (mer. 31/03) | 4h50 | 7h53 | ~123 | ~1 250 |
 
 ## Bloc A — Base & sweet spot
 
