@@ -4,6 +4,7 @@ Application web statique (GitHub Pages) pour :
 
 - **présenter le plan** : 13 semaines, du 4 janvier au 4 avril 2027, avec les cibles en watts calculées à partir de la FTP, puis de la puissance critique (CP / W′) après le test du 13/01 ;
 - **suivre les séances** : statut, durée, watts moyens/NP, FC, cadence, RPE, sensations, commentaire ;
+- **suivre le volume 2027** : km et D+ par séance ou par relevé mensuel Strava, comparés aux objectifs (7 500 km, 110 000 m) ;
 - **suivre la dépense active** : minimum 800 kcal par jour, moyenne de janvier au-delà de 1 000 kcal ;
 - **suivre le poids et les tests FTP et CP**, avec des graphiques (trajectoire vers 85 kg, objectif > 300 W) ;
 - **archiver les données** : stockage local, export JSON/CSV et archivage optionnel dans ce dépôt (`data/journal.json`) via un jeton GitHub ;

@@ -26,6 +26,7 @@
     tests: [],      // {date, w20, ftp, note}
     testsCP: [],    // {date, p3, p12, cp, wp}
     kcal: [],       // {date, kcal} calories actives
+    vol: [],        // {date, km, dp} total Strava du mois, relevé à cette date
     updated: null
   });
   let S = load();
@@ -144,16 +145,19 @@
       const d0 = daysBetween(t, P.meta.start);
       html += `<div class="card"><h2>Le plan démarre le lundi 4 janvier</h2><p class="small">Dans ${d0} jour${d0 > 1 ? "s" : ""}. Saisis le test FTP du 31 décembre dans <b>Suivi</b> : la FTP et toutes les cibles en watts seront mises à jour.</p></div>`;
       if (t >= P.energy.start) html += kcalToday(t);
+      html += volToday(t);
       html += preludeCard();
       html += weekCard(P.weeks[0], "Aperçu — semaine 1");
     } else if (wn > P.weeks.length) {
       html += `<div class="card"><h2>Trimestre terminé 🎉</h2><p class="small">Consulte le bilan dans <b>Suivi</b> et exporte tes données dans <b>Réglages</b>.</p></div>`;
+      html += volToday(t);
     } else {
       const wk = P.weeks[wn - 1];
       const todays = ALL.filter((x) => x.date === t);
       html += `<div class="card"><div class="row"><h2>Aujourd'hui · ${esc(fmt(t, { weekday: "long", day: "numeric", month: "long" }))}</h2></div>
         ${todays.map((x) => sessionBtn(x)).join("") || '<div class="empty">Rien de prévu</div>'}</div>`;
       html += kcalToday(t);
+      html += volToday(t);
       html += weekCard(wk, `Semaine ${wk.n} · ${blockName(wk.block)}`);
     }
     // séances passées non saisies
@@ -193,6 +197,70 @@
       S.kcal = S.kcal.filter((x) => x.date !== d).concat({ date: d, kcal: Math.round(k) }); save(); render(); toast("Dépense enregistrée");
     });
   }
+  /* ---------------- Volume 2027 (km et D+) ---------------- */
+  const VOL = P.volume, VY = "2027";
+  const volEst = (it) => (VOL.col[it.week] || {})[it.key] || VOL.est[it.key] || null;
+  // Réalisé d'un mois : dernier total Strava relevé + séances saisies après cette date (sinon toutes les séances saisies)
+  function volMonth(i) {
+    const m = `${VY}-${pad(i + 1)}`;
+    const ref = S.vol.filter((x) => x.date.startsWith(m)).sort((a, b) => a.date < b.date ? -1 : 1).pop();
+    const r = { km: ref ? ref.km : 0, dp: ref ? ref.dp : 0, ref, n: 0 };
+    Object.entries(S.log).forEach(([k, L]) => {
+      const d = k.split("|")[0];
+      if (!d.startsWith(m) || (ref && d <= ref.date) || L.status === "saute" || !(L.km || L.dp)) return;
+      r.km += Number(L.km) || 0; r.dp += Number(L.dp) || 0; r.n++;
+    });
+    return r;
+  }
+  // Part du mois attendue à la veille de t : selon les séances du plan de janvier à mars, au prorata des jours ensuite
+  function volShare(i, t) {
+    const m = `${VY}-${pad(i + 1)}`, tm = t.slice(0, 7);
+    if (tm > m) return [1, 1];
+    if (tm < m) return [0, 0];
+    if (i > 2) { const f = (Number(t.slice(8)) - 1) / new Date(+VY, i + 1, 0).getDate(); return [f, f]; }
+    const its = ALL.filter((x) => x.date.startsWith(m) && volEst(x));
+    const sum = (l, j) => l.reduce((a, x) => a + volEst(x)[j], 0), past = its.filter((x) => x.date < t);
+    return [0, 1].map((j) => sum(past, j) / sum(its, j));
+  }
+  function volStats(t) {
+    const months = VOL.months.map(([name, km, dp], i) => ({ name, km, dp, real: volMonth(i), sh: volShare(i, t) }));
+    const add = (f) => months.reduce((a, x) => a + f(x), 0);
+    return { months, km: add((x) => x.real.km), dp: add((x) => x.real.dp), xkm: add((x) => x.km * x.sh[0]), xdp: add((x) => x.dp * x.sh[1]) };
+  }
+  function volGap(real, exp, unit) {
+    const g = Math.round(real - exp);
+    if (exp < 1) return `objectif à ce jour : 0 ${unit}`;
+    if (Math.abs(g) < exp * 0.03) return `dans les temps (${nf(exp)} ${unit} prévus)`;
+    return `${g > 0 ? "avance" : "retard"} de ${nf(Math.abs(g))} ${unit} (${nf(exp)} prévus)`;
+  }
+  const volBar = (label, real, goal, unit) => `<div class="row" style="margin-top:10px"><b>${label}</b><span>${nf(real)} / ${nf(goal)} ${unit}</span></div><div class="bar"><span style="width:${Math.min(100, real / goal * 100)}%"></span></div>`;
+  const volIdx = (t) => (t < VY ? 0 : t.slice(0, 4) > VY ? 11 : Number(t.slice(5, 7)) - 1);
+  function volToday(t) {
+    if (t.slice(0, 4) !== VY) return "";
+    const m = volStats(t).months[volIdx(t)];
+    return `<div class="card"><h2>Volume · ${esc(m.name.toLowerCase())}</h2>${volBar("Distance", m.real.km, m.km, "km")}${volBar("Dénivelé", m.real.dp, m.dp, "m")}
+      <p class="small">Attendu avant aujourd'hui : ${nf(m.km * m.sh[0])} km et ${nf(m.dp * m.sh[1])} m.</p></div>`;
+  }
+  function volCard(t) {
+    const st = volStats(t), i = volIdx(t), m = st.months[i];
+    const late = (st.xkm > 0 && st.km < st.xkm * 0.9) || (st.xdp > 0 && st.dp < st.xdp * 0.9);
+    return `<div class="card"><h2>Volume 2027</h2>
+      <p class="small">Objectif : ${nf(VOL.km)} km et ${nf(VOL.dplus)} m de D+, home trainer compris.${t < VY ? " Le compteur démarre le 1er janvier." : ""}</p>
+      <div class="grid k3" style="grid-template-columns:1fr 1fr"><div class="kpi"><div class="lbl">Km depuis janvier</div><div class="val">${nf(st.km)}</div><div class="sub">${volGap(st.km, st.xkm, "km")}</div></div>
+      <div class="kpi"><div class="lbl">D+ depuis janvier</div><div class="val">${nf(st.dp)}</div><div class="sub">${volGap(st.dp, st.xdp, "m")}</div></div></div>
+      <h3 style="margin-top:14px">${esc(m.name)}</h3>${volBar("Distance", m.real.km, m.km, "km")}${volBar("Dénivelé", m.real.dp, m.dp, "m")}
+      ${late ? `<p class="small"><b>Plus de 10 % de retard :</b> ne rattrape pas avec de l'intensité. Ajoute 30 min de Z2 le week-end, hors semaine allégée, et reporte le reste sur avril-juin.</p>` : ""}
+      <table class="list" style="margin-top:12px"><thead><tr><th>Mois</th><th class="r">Km</th><th class="r">D+ (m)</th></tr></thead><tbody>
+      ${st.months.map((x, j) => `<tr${j === i ? ' style="font-weight:700"' : ""}><td>${esc(x.name)}</td><td class="r">${x.real.km ? nf(x.real.km) : "—"} / ${nf(x.km)}</td><td class="r">${x.real.dp ? nf(x.real.dp) : "—"} / ${nf(x.dp)}</td></tr>`).join("")}</tbody></table>
+      <h3 style="margin-top:14px">Recaler avec Strava</h3>
+      <p class="small">Les km et le D+ saisis dans tes séances s'additionnent tout seuls. Pour inclure tes autres sorties, relève ici le total Strava du mois : il remplace les séances jusqu'à cette date incluse, et les suivantes s'y ajoutent.</p>
+      <div class="form-grid"><div class="full"><label for="v-date">Relevé fait le</label><input id="v-date" type="date" value="${t}"></div>
+      <div><label for="v-km">Km du mois</label><input id="v-km" type="number" step="0.1" inputmode="decimal"></div>
+      <div><label for="v-dp">D+ du mois (m)</label><input id="v-dp" type="number" inputmode="numeric"></div>
+      <div class="full"><button class="btn" id="v-add">Enregistrer le relevé</button></div></div>
+      ${listTable([...S.vol].sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8), ["Relevé", "Km", "D+"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), nf(x.km), nf(x.dp) + " m"], "v")}</div>`;
+  }
+
   const blockName = (id) => (P.blocks.find((b) => b.id === id) || {}).name || "";
   function weekStats(wk) {
     const items = ALL.filter((x) => x.week === wk.n && isTrackable(x));
@@ -245,11 +313,12 @@
     const L = S.log[lkey(date, key)] || {};
     const isBike = wo.sport === "velo" || wo.sport === "test";
     const track = wo.sport !== "repos";
+    const ve = volEst({ week: weekOfDate(date), key });
     const rows = (wo.steps || []).map((s) => `<tr><td>${esc(s.t)}${s.n ? `<div class="n">${esc(s.n)}</div>` : ""}</td>
       <td>${s.d ? hm(s.d) : ""}</td>${isBike ? `<td class="w">${s.z ? watts(s) : ""}<div class="n">${s.z ? pctTxt(s) : ""}</div></td><td>${esc(s.c || "")}</td>` : ""}</tr>`).join("");
     let html = `<div class="small">${esc(fmt(date, { weekday: "long", day: "numeric", month: "long" }))} · ${(SPORT[wo.sport] || {}).label || ""}</div>
       <h2>${esc(wo.title)}</h2>
-      <p class="small">${wo.dur ? "Durée " + hm(wo.dur) : ""}${wo.tss ? " · charge ~" + wo.tss + " TSS" : ""}${wo.outdoor ? " · extérieur si possible" : ""}</p>
+      <p class="small">${wo.dur ? "Durée " + hm(wo.dur) : ""}${wo.tss ? " · charge ~" + wo.tss + " TSS" : ""}${wo.outdoor ? " · extérieur si possible" : ""}${ve ? ` · ~${ve[0]} km / ${nf(ve[1])} m D+` : ""}${(VOL.col[weekOfDate(date)] || {})[key] ? " · <b>parcours de col</b>" : ""}</p>
       <table class="steps"><thead><tr><th>Étape</th><th>Durée</th>${isBike ? "<th>Cible</th><th>rpm</th>" : ""}</tr></thead><tbody>${rows}</tbody></table>${wo.tip ? `<p class="small" style="border-left:3px solid var(--accent);padding-left:8px;font-style:italic">${esc(wo.tip)}</p>` : ""}`;
     if (track) {
       html += `<div class="sep"></div><h3>Mon ressenti</h3>
@@ -260,7 +329,9 @@
         ${isBike ? `<div><label>W moyens</label><input id="f-w" type="number" inputmode="numeric" value="${esc(L.w ?? "")}"></div>
         <div><label>W normalisés / intervalles</label><input id="f-np" type="number" inputmode="numeric" value="${esc(L.np ?? "")}"></div>
         <div><label>FC moyenne</label><input id="f-hr" type="number" inputmode="numeric" value="${esc(L.hr ?? "")}"></div>
-        <div><label>Cadence moy.</label><input id="f-cad" type="number" inputmode="numeric" value="${esc(L.cad ?? "")}"></div>` : `<div><label>Distance / volume</label><input id="f-vol" value="${esc(L.vol ?? "")}" placeholder="${wo.sport === "natation" ? "ex. 1 800 m" : ""}"></div>`}
+        <div><label>Cadence moy.</label><input id="f-cad" type="number" inputmode="numeric" value="${esc(L.cad ?? "")}"></div>
+        <div><label for="f-km">Distance (km)</label><input id="f-km" type="number" step="0.1" inputmode="decimal" value="${esc(L.km ?? "")}" placeholder="${ve ? "prévu ~" + ve[0] : ""}"></div>
+        <div><label for="f-dp">Dénivelé (m)</label><input id="f-dp" type="number" inputmode="numeric" value="${esc(L.dp ?? "")}" placeholder="${ve ? "prévu ~" + ve[1] : ""}"></div>` : `<div><label>Distance / volume</label><input id="f-vol" value="${esc(L.vol ?? "")}" placeholder="${wo.sport === "natation" ? "ex. 1 800 m" : ""}"></div>`}
         <div><label>Effort perçu (RPE 1-10)</label><input id="f-rpe" type="number" min="1" max="10" inputmode="numeric" value="${esc(L.rpe ?? "")}"></div>
         <div class="full"><label>Sensations</label><div class="seg feel" id="f-feel">${FEEL.map((e, i) => `<button type="button" data-v="${i + 1}" class="${Number(L.feel) === i + 1 ? "on" : ""}" aria-label="Ressenti ${i + 1} sur 5">${e}</button>`).join("")}</div></div>
         <div class="full"><label>Commentaire</label><textarea id="f-note" placeholder="Jambes, sommeil, météo, matériel…">${esc(L.note ?? "")}</textarea></div>
@@ -277,7 +348,7 @@
       $("#f-save").addEventListener("click", () => {
         if (!status) { toast("Choisis Fait, Partiel ou Sautée"); return; }
         const num = (id) => { const e = $(id); return e && e.value !== "" ? Number(e.value) : undefined; };
-        S.log[lkey(date, key)] = { status, dur: num("#f-dur"), w: num("#f-w"), np: num("#f-np"), hr: num("#f-hr"), cad: num("#f-cad"), vol: $("#f-vol") ? $("#f-vol").value : undefined, rpe: num("#f-rpe"), feel: feel || undefined, note: $("#f-note").value.trim(), ts: new Date().toISOString() };
+        S.log[lkey(date, key)] = { status, dur: num("#f-dur"), w: num("#f-w"), np: num("#f-np"), hr: num("#f-hr"), cad: num("#f-cad"), km: num("#f-km"), dp: num("#f-dp"), vol: $("#f-vol") ? $("#f-vol").value : undefined, rpe: num("#f-rpe"), feel: feel || undefined, note: $("#f-note").value.trim(), ts: new Date().toISOString() };
         save(); m.close(); render(); toast("Séance enregistrée");
       });
       const del = $("#f-del");
@@ -299,6 +370,8 @@
       <div class="kpi"><div class="lbl">Séances vélo faites</div><div class="val">${doneBike}</div></div>
       <div class="kpi"><div class="lbl">Volume réalisé</div><div class="val">${hm(weeks.reduce((a, w) => a + w.done, 0))}</div><div class="sub">sur ${hm(weeks.reduce((a, w) => a + w.planned, 0))} prévues</div></div>
     </div><div style="height:14px"></div>`;
+
+    html += volCard(today());
 
     // Poids
     html += `<div class="card"><h2>Poids</h2>
@@ -386,6 +459,12 @@
       S.weights = S.weights.filter((x) => x.date !== d).concat({ date: d, kg }); save(); render(); toast("Poids enregistré");
     });
     bindKcal("#k-add", () => $("#k-date").value, "#k-val");
+    $("#v-add").addEventListener("click", () => {
+      const d = $("#v-date").value, km = $("#v-km").value, dp = $("#v-dp").value;
+      if (!d.startsWith(VY)) return toast("Le volume se suit sur 2027 : choisis une date de 2027");
+      if (km === "" || dp === "" || Number(km) < 0 || Number(dp) < 0) return toast("Indique les km et le D+ du mois");
+      S.vol = S.vol.filter((x) => x.date !== d).concat({ date: d, km: Number(km), dp: Math.round(Number(dp)) }); save(); render(); toast("Relevé enregistré");
+    });
     $("#c-add").addEventListener("click", () => {
       const d = $("#c-date").value, p3 = Number($("#c-p3").value), p12 = Number($("#c-p12").value);
       if (!d || !p3 || !p12) return toast("Indique la date, P3 et P12");
@@ -405,7 +484,7 @@
     });
     v.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
       const [kind, d] = b.dataset.del.split("|");
-      const list = { w: "weights", t: "tests", c: "testsCP", k: "kcal" }[kind];
+      const list = { w: "weights", t: "tests", c: "testsCP", k: "kcal", v: "vol" }[kind];
       S[list] = S[list].filter((x) => x.date !== d);
       save(); render();
     }));
@@ -565,7 +644,7 @@
         <div class="btn-row"><button class="btn" id="g-push">Archiver sur GitHub</button><button class="btn ghost" id="g-pull">Restaurer depuis GitHub</button></div>
         <p class="small" id="g-msg"></p></div>
       <div class="card"><h2>Réinitialiser</h2><p class="small">Efface toutes les saisies de cet appareil (pense à exporter avant).</p><button class="btn danger" id="r-all">Tout effacer</button></div>
-      <p class="small muted" style="text-align:center">Plan T1-2027 · v2 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
+      <p class="small muted" style="text-align:center">Plan T1-2027 · v3 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
 
     $("#s-save").addEventListener("click", () => {
       const f = Number($("#s-ftp").value); if (f > 100) S.settings.ftp = f;
@@ -593,15 +672,15 @@
     S.log = Object.assign({}, S.log, d.log);
     const merge = (a, b) => { const m = new Map(a.map((x) => [x.date, x])); (b || []).forEach((x) => m.set(x.date, x)); return [...m.values()]; };
     S.weights = merge(S.weights, d.weights); S.tests = merge(S.tests, d.tests);
-    S.testsCP = merge(S.testsCP, d.testsCP); S.kcal = merge(S.kcal, d.kcal);
+    S.testsCP = merge(S.testsCP, d.testsCP); S.kcal = merge(S.kcal, d.kcal); S.vol = merge(S.vol, d.vol);
     if (d.settings) { S.settings.ftp = d.settings.ftp || S.settings.ftp; if (d.settings.cp) Object.assign(S.settings, { cp: d.settings.cp, wp: d.settings.wp, ref: d.settings.ref || "ftp" }); S.settings.eventDate = d.settings.eventDate || S.settings.eventDate; }
     S.settings.gh.token = token; save();
   }
   function toCSV() {
-    const head = ["date", "semaine", "jour", "seance", "sport", "duree_prevue_min", "statut", "duree_min", "w_moy", "w_np", "fc_moy", "cadence", "volume", "rpe", "ressenti_1a5", "commentaire"];
+    const head = ["date", "semaine", "jour", "seance", "sport", "duree_prevue_min", "statut", "duree_min", "w_moy", "w_np", "fc_moy", "cadence", "km", "dplus_m", "volume", "rpe", "ressenti_1a5", "commentaire"];
     const rows = ALL.filter((x) => S.log[lkey(x.date, x.key)]).map((x) => {
       const L = S.log[lkey(x.date, x.key)];
-      return [x.date, x.week, x.day, x.wo.title, x.wo.sport, x.wo.dur, L.status, L.dur, L.w, L.np, L.hr, L.cad, L.vol, L.rpe, L.feel, L.note];
+      return [x.date, x.week, x.day, x.wo.title, x.wo.sport, x.wo.dur, L.status, L.dur, L.w, L.np, L.hr, L.cad, L.km, L.dp, L.vol, L.rpe, L.feel, L.note];
     });
     return [head].concat(rows).map((r) => r.map((c) => { const s = c == null ? "" : String(c); return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(";")).join("\n");
   }
