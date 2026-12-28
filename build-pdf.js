@@ -75,7 +75,7 @@ html += `<section class="page cover">
   <p class="lead">${esc(P.meta.cover.lead)}</p>
   <div class="stats">
     <div><b>13</b><span>SEMAINES</span></div><div><b>1 + 4</b><span>TESTS FTP + CP</span></div><div><b>3</b><span>BLOCS</span></div>
-    <div><b>${vMin}–${vMax} h</b><span>VÉLO / SEMAINE</span></div><div><b>3</b><span>ÉVEILS / SEMAINE</span></div><div><b>1</b><span>SEMAINE DE SKI</span></div>
+    <div><b>${vMin}–${vMax} h</b><span>VÉLO / SEMAINE</span></div><div><b>5</b><span>RENFOS / SEMAINE</span></div><div><b>1</b><span>SEMAINE DE SKI</span></div>
   </div>
   <div class="goals"><div><span class="lbl">FTP</span><b>${P.meta.ftpDefault} → &gt; ${P.meta.ftpGoal} W</b></div><div><span class="lbl">POIDS</span><b>${P.meta.weightStart} → ${P.meta.weightGoal} kg</b></div><div><span class="lbl">W/KG</span><b>${(P.meta.ftpDefault / P.meta.weightStart).toFixed(2)} → ${(P.meta.ftpGoal / P.meta.weightGoal).toFixed(2)}</b></div><div><span class="lbl">OBJECTIF</span><b>Volcanique · juin 2027</b></div></div>
   <h2>Le cadre</h2><p class="sub">Cinq chantiers, une hiérarchie. Quand deux choses entrent en conflit, celle du haut gagne.</p>
@@ -85,7 +85,7 @@ html += `<section class="page cover">
 // 2. Semaine type + plages
 html += `<section class="page p2">
   <h2>La semaine type</h2>
-  <p class="sub wide">Deux séances de qualité le lundi et le mercredi soir, séparées par un mardi calme. Le renforcement passe le matin, ce qui laisse une douzaine d'heures avant toute séance du soir. Le vrai enjeu n'est pas la journée mais le lendemain : les courbatures du travail lourd culminent entre 24 et 48 heures. C'est pourquoi le renfo A tombe le jeudi, sans vélo, et que ses courbatures sont résorbées pour la sortie longue du dimanche.</p>
+  <p class="sub wide">Deux séances de qualité le lundi et le mercredi soir, séparées par un mardi calme. Le renforcement passe le matin, ce qui laisse une douzaine d'heures avant toute séance du soir. Le vrai enjeu n'est pas la journée mais le lendemain : les courbatures du travail lourd culminent entre 24 et 48 heures. C'est pourquoi la musculation du bas du corps (séance D) tombe le jeudi, sans vélo, et que ses courbatures sont résorbées pour la sortie longue du dimanche.</p>
   <table class="tt"><thead><tr><th>JOUR</th><th>MATIN</th><th>SOIR</th><th>POURQUOI LÀ</th></tr></thead><tbody>
   ${P.semaineType.map((r) => `<tr><td class="day">${esc(r.j)}</td><td>${esc(r.m)}</td><td>${esc(r.s)}</td><td class="why">${esc(r.why)}</td></tr>`).join("")}</tbody></table>
   <h2>Les plages</h2>
@@ -151,11 +151,18 @@ P.blocks.forEach((b) => {
 
 // 3b. Bibliothèque hors vélo
 html += `<section class="page"><h2>Les séances hors vélo, en détail</h2>
-  <p class="sub wide">Les pages semaine résument ; voici le contenu exact des éveils, du renforcement et de la natation.</p>
-  ${["eveil", "renfo", "natation"].map((sp) => `<h3>${{ eveil: "Éveils & assouplissement", renfo: "Renforcement", natation: "Natation · jeudi soir" }[sp]}</h3>` +
+  <p class="sub wide">Les pages semaine résument ; voici le contenu exact de la natation et du renfo du matin, avec les doses semaine par semaine.</p>
+  ${["natation"].map((sp) => `<h3>${{ eveil: "Éveils & assouplissement", renfo: "Renforcement", natation: "Natation · jeudi soir" }[sp]}</h3>` +
     Object.entries(P.workouts).filter(([, w]) => w.sport === sp && w.dur >= 15).map(([, w]) => `<div class="libw" style="border-color:${TAGC[sp]}"><div class="sth"><b>${esc(w.title)}</b><span class="mono dim">${hm(w.dur)}</span></div>
       <div class="libs">${w.steps.map((s) => `<span><b>${esc(s.t)}</b>${s.d ? ` <span class="mono dim">${s.d} min</span>` : ""}${s.n ? ` — ${esc(s.n)}` : ""}</span>`).join("")}</div></div>`).join("")).join("")}
 </section>`;
+P.renfoTables().forEach(({ ph, sessions }) => {
+  html += `<section class="page"><h2>Renfo du matin · phase ${ph.n} — ${esc(ph.nom)}</h2><p class="sub wide">${esc(ph.resume)} <b>Charge :</b> ${esc(ph.charge)}</p>
+  ${sessions.map((x) => `<div class="rf"><h3>${x.k} · ${esc(x.s.nom)}</h3><table class="tt rft"><thead><tr><th>EXERCICE</th>${x.weeks.map((n) => `<th>S${n}</th>`).join("")}<th>CONSIGNE (DÉBUT DE PHASE)</th></tr></thead><tbody>${x.rows.map((r) => `<tr><td><b>${esc(r.t)}</b></td>${r.q.map((q) => `<td class="mono">${esc(q)}</td>`).join("")}<td>${esc(r.n)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+  ${ph.n === 1 ? `<div class="rf"><h3>Les tests · lundi 4 janvier et vendredi 23 avril</h3>${P.renfo.tests.map((t) => `<div class="rule"><b>${esc(t.t)}</b> (${esc(t.u)}) — ${esc(t.n)}</div>`).join("")}</div>` : ""}
+  ${ph.n === 2 ? `<div class="rf"><h3>Mobilité après le ski · semaine 8, 15 min le soir</h3><p>${P.workouts.r8A.steps.map((s) => `${esc(s.t)} ${esc(s.q)}`).join(" · ")}.</p></div>` : ""}
+</section>`;
+});
 
 // 4. Protocole de test
 const T = P.workouts.test_ftp;
@@ -271,7 +278,7 @@ h3{font-size:11pt;text-transform:uppercase;margin:6mm 0 2mm}
 .wbar .chg{font-size:10pt;letter-spacing:.08em}.wbar .sq i{background:#56605b}.wbar .sq i.on{background:#e07a1f}
 .wdesc{background:#f3f3ef;padding:2.3mm 4mm;font-size:8.2pt;border-bottom:1px solid #e1e1db}
 .days{width:100%;border-collapse:collapse}
-.days td{padding:1.7mm 2mm;vertical-align:top;border-bottom:1px solid #ecece6}
+.days td{padding:1.45mm 2mm;vertical-align:top;border-bottom:1px solid #ecece6}
 .days tr.first td{border-top:1px solid #dcdcd5}
 .dcol{width:25mm;background:#f6f6f2;border-right:1px solid #e1e1db}.dcol b{font-size:10pt;display:block}
 .slot{width:12mm;font-size:6.4pt;letter-spacing:.14em;color:#9aa09c;padding-top:3mm!important}
@@ -290,6 +297,7 @@ h3{font-size:11pt;text-transform:uppercase;margin:6mm 0 2mm}
 .rule{border-left:3px solid #c23b2b;padding:1.6mm 0 1.6mm 4mm;margin-bottom:2mm}
 .libw{border-left:3px solid;background:#fbfbf8;border-top:1px solid #ecece6;padding:1.8mm 3.5mm;margin-bottom:1.6mm;break-inside:avoid}.libw .sth b{font-size:9.5pt}.libs{display:flex;flex-direction:column;font-size:7.5pt;line-height:1.35}
 .p2{font-size:8.1pt}.p2 .tt td{padding:1.3mm 2.5mm}.p2 h2{margin-top:4mm}.p2 .sub{margin-bottom:2.5mm}
+.rf{break-inside:avoid}.rft{font-size:7.4pt}.rft td{padding:.8mm 2mm}.rft th{padding:1.2mm 2mm}.rft td.mono{white-space:nowrap;font-size:6.8pt}.rft h3{margin-top:3mm}
 .endnote{margin-top:10mm;font-size:6.8pt;color:#8b918d;border-top:1px solid #d8d8d2;padding-top:2mm}
 `;
 fs.mkdirSync("pdf", { recursive: true });

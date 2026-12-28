@@ -9,7 +9,7 @@
     test: { label: "Test", color: "var(--test)" },
     natation: { label: "Natation", color: "var(--natation)" },
     renfo: { label: "Renfo", color: "var(--ppg)" },
-    eveil: { label: "Éveil / souplesse", color: "var(--mobilite)" },
+    eveil: { label: "Renfo · éveil / souplesse", color: "var(--mobilite)" },
     ski: { label: "Ski", color: "var(--ski)" },
     repos: { label: "Repos", color: "var(--repos)" }
   };
@@ -314,12 +314,12 @@
     const isBike = wo.sport === "velo" || wo.sport === "test";
     const track = wo.sport !== "repos";
     const ve = volEst({ week: weekOfDate(date), key });
-    const rows = (wo.steps || []).map((s) => `<tr><td>${esc(s.t)}${s.n ? `<div class="n">${esc(s.n)}</div>` : ""}</td>
-      <td>${s.d ? hm(s.d) : ""}</td>${isBike ? `<td class="w">${s.z ? watts(s) : ""}<div class="n">${s.z ? pctTxt(s) : ""}</div></td><td>${esc(s.c || "")}</td>` : ""}</tr>`).join("");
+    const rows = (wo.steps || []).map((s) => `<tr><td>${esc(s.t)}${s.n ? `<div class="n">${esc(s.n)}</div>` : ""}${s.how ? `<details class="how"><summary>Comment faire</summary>${esc(s.how)}<br><b>À éviter :</b> ${esc(s.err)}</details>` : ""}</td>
+      <td>${s.q ? esc(s.q) : s.d ? hm(s.d) : ""}</td>${isBike ? `<td class="w">${s.z ? watts(s) : ""}<div class="n">${s.z ? pctTxt(s) : ""}</div></td><td>${esc(s.c || "")}</td>` : ""}</tr>`).join("");
     let html = `<div class="small">${esc(fmt(date, { weekday: "long", day: "numeric", month: "long" }))} · ${(SPORT[wo.sport] || {}).label || ""}</div>
       <h2>${esc(wo.title)}</h2>
       <p class="small">${wo.dur ? "Durée " + hm(wo.dur) : ""}${wo.tss ? " · charge ~" + wo.tss + " TSS" : ""}${wo.outdoor ? " · extérieur si possible" : ""}${ve ? ` · ~${ve[0]} km / ${nf(ve[1])} m D+` : ""}${(VOL.col[weekOfDate(date)] || {})[key] ? " · <b>parcours de col</b>" : ""}</p>
-      <table class="steps"><thead><tr><th>Étape</th><th>Durée</th>${isBike ? "<th>Cible</th><th>rpm</th>" : ""}</tr></thead><tbody>${rows}</tbody></table>${wo.tip ? `<p class="small" style="border-left:3px solid var(--accent);padding-left:8px;font-style:italic">${esc(wo.tip)}</p>` : ""}`;
+      ${wo.but ? `<p class="small">${esc(wo.but)}</p>` : ""}<table class="steps"><thead><tr><th>${wo.renfo ? "Exercice" : "Étape"}</th><th>${wo.renfo ? "Dose" : "Durée"}</th>${isBike ? "<th>Cible</th><th>rpm</th>" : ""}</tr></thead><tbody>${rows}</tbody></table>${wo.tip ? `<p class="small" style="border-left:3px solid var(--accent);padding-left:8px;font-style:italic">${esc(wo.tip)}</p>` : ""}`;
     if (track) {
       html += `<div class="sep"></div><h3>Mon ressenti</h3>
       <div class="seg" id="f-status">${Object.entries(STATUS).map(([k, l]) => `<button type="button" data-v="${k}" class="${L.status === k ? "on" : ""}">${l}</button>`).join("")}</div>
@@ -610,11 +610,16 @@
       h += `</table></section>`;
     });
     h += `<h2 class="lib">Bibliothèque des séances</h2>`;
-    const order = ["velo", "test", "natation", "renfo", "eveil"];
+    const order = ["velo", "test", "natation"];
     order.forEach((sp) => Object.entries(P.workouts).filter(([, w]) => w.sport === sp).forEach(([, w]) => {
       const bike = sp === "velo" || sp === "test";
       h += `<h3>${esc(w.title)} <small>(${hm(w.dur)})</small></h3><ul>${w.steps.map((s) => `<li>${esc(s.t)}${s.d ? " — " + hm(s.d) : ""}${bike && s.z ? ` — <b>${watts(s)}</b> (${pctTxt(s)})` : ""}${s.c ? ` — ${esc(s.c)} rpm` : ""}${s.n ? `<br><small>${esc(s.n)}</small>` : ""}</li>`).join("")}</ul>`;
     }));
+    h += `<h2 class="lib">Renfo du matin</h2><p>Cinq séances de 30 min, du lundi au vendredi. Lundi 4 janvier : tests à la place de la séance A. Semaine de ski : ${esc(P.renfo.sessions.K.nom.toLowerCase())}, 15 min le soir.</p>`;
+    P.renfoTables().forEach(({ ph, sessions }) => {
+      h += `<h3>Phase ${ph.n} — ${esc(ph.nom)}</h3><p>${esc(ph.resume)}<br><b>Charge :</b> ${esc(ph.charge)}</p>`;
+      sessions.forEach((x) => { h += `<h3>${x.k} — ${esc(x.s.nom)}</h3><table><tr><th>Exercice</th>${x.weeks.map((n) => `<th>S${n}</th>`).join("")}</tr>${x.rows.map((r) => `<tr><td>${esc(r.t)}${r.n ? `<br><small>${esc(r.n)}</small>` : ""}</td>${r.q.map((q) => `<td>${esc(q)}</td>`).join("")}</tr>`).join("")}</table>`; });
+    });
     return h;
   }
 
@@ -644,7 +649,7 @@
         <div class="btn-row"><button class="btn" id="g-push">Archiver sur GitHub</button><button class="btn ghost" id="g-pull">Restaurer depuis GitHub</button></div>
         <p class="small" id="g-msg"></p></div>
       <div class="card"><h2>Réinitialiser</h2><p class="small">Efface toutes les saisies de cet appareil (pense à exporter avant).</p><button class="btn danger" id="r-all">Tout effacer</button></div>
-      <p class="small muted" style="text-align:center">Plan T1-2027 · v3 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
+      <p class="small muted" style="text-align:center">Plan T1-2027 · v4 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
 
     $("#s-save").addEventListener("click", () => {
       const f = Number($("#s-ftp").value); if (f > 100) S.settings.ftp = f;

@@ -149,6 +149,8 @@ small, .small { font-size: .82rem; color: var(--text-2); }
 .steps th, .steps td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .steps th { font-size: .75rem; color: var(--text-2); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
 .steps td.w { font-weight: 700; white-space: nowrap; }
+.steps .how { margin-top: 4px; font-size: .84rem; }
+.steps .how summary { cursor: pointer; padding: 6px 0; color: var(--text-2); }
 .steps .n { color: var(--text-2); font-size: .8rem; margin-top: 2px; }
 
 label { display: block; font-size: .8rem; color: var(--text-2); margin-bottom: 3px; }

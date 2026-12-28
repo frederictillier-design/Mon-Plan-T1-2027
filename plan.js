@@ -1,8 +1,10 @@
 /* Plan d'entraînement T1-2027 — Frédéric Tillier
-   Source unique du plan : utilisée par l'application (index.html), par build-doc.js (PLAN.md)
+   Source unique du plan (avec renfo.js pour les séances du matin) : utilisée par l'application (index.html), par build-doc.js (PLAN.md)
    et par build-pdf.js (PDF au format du « Plan FTP sept.-déc. 2026 »).
    Les cibles de puissance sont exprimées en % de FTP : l'app les convertit en watts
    avec la FTP réglée dans « Réglages » (288 W par défaut, à mettre à jour après le test du 31/12/2026, puis CP / W′ à partir du test du 13/01/2027). */
+
+const RF = typeof module !== "undefined" ? require("./renfo.js") : window.RENFO;
 
 const PLAN = {
   meta: {
@@ -19,7 +21,7 @@ const PLAN = {
     reference2026: "Volcanique 2026 : 10h55 au total, 9h20 en mouvement, 168 W moyens, −14 % de puissance en 2e moitié, 1h35 d'arrêts.",
     cover: {
       lines: ["TREIZE", "SEMAINES", "VERS", "LA VOLCANIQUE"], accentFrom: 3,
-      lead: "Du 4 janvier au 4 avril 2027. Un test FTP de départ, quatre tests CP, trois blocs, une semaine de ski. Vélo le lundi et le mercredi soir, renforcement et éveils le matin, sortie longue le dimanche — en solo puis avec Pol."
+      lead: "Du 4 janvier au 4 avril 2027. Un test FTP de départ, quatre tests CP, trois blocs, une semaine de ski. Vélo le lundi et le mercredi soir, 30 min de renfo chaque matin du lundi au vendredi, sortie longue le dimanche — en solo puis avec Pol."
     }
   },
 
@@ -75,20 +77,20 @@ const PLAN = {
   cadre: [
     { t: "FTP", d: "la priorité. Plus de 300 W en juin. Deux séances de qualité par semaine, non négociables." },
     { t: "Endurance Volcanique", d: "la sortie longue du dimanche, en solo puis 1h45 à 2h avec Pol. Elle construit la durabilité qui a manqué en 2026 (−14 % de puissance en seconde moitié)." },
-    { t: "Renforcement", d: "deux séances le matin, plus trois éveils. Ischios, stabilité du bassin et du genou, haut du corps pour le crawl." },
+    { t: "Renforcement", d: "cinq séances de 30 min le matin, du lundi au vendredi : éveil, assouplissement, gainage, bas du corps, haut du corps. Départ niveau 0, charges progressives." },
     { t: "Poids", d: "90 → 85 kg en juin, soit environ −0,7 kg par mois. Déficit modéré les jours faciles, jamais les jours de qualité. Environ 1,6 à 2 g de protéines par kg." },
     { t: "Natation", d: "jeudi soir, 1h30. Technique et battement de jambes : ni performance ni récupération." }
   ],
 
   /* Semaine type : jour, matin, soir, pourquoi là */
   semaineType: [
-    { j: "Lundi", m: "Éveil 1 · 18 min", s: "Vélo qualité 1 · ≤ 1h30", why: "La séance la plus dure de la semaine, sur les jambes les plus fraîches : la partie avec Pol du dimanche est en bas de Z2." },
-    { j: "Mardi", m: "Éveil 3 · 25 min", s: "—", why: "Le seul jour totalement calme. C'est pour ça qu'il porte la séance d'assouplissement la plus longue." },
-    { j: "Mercredi", m: "Éveil 2 · 15 min", s: "Vélo qualité 2 · ≤ 1h30", why: "48 h après Q1 : de quoi encaisser une seconde séance de qualité sans cumul." },
-    { j: "Jeudi", m: "Renfo A · bas du corps", s: "Natation 1h30", why: "Pas de vélo ce jour : c'est la seule fenêtre où le travail lourd des jambes ne pénalise rien de prioritaire. Les courbatures (24-48 h) tombent sur le vendredi et le samedi, jours sans vélo." },
-    { j: "Vendredi", m: "Renfo B · haut du corps", s: "—", why: "Le haut du corps ne coûte rien aux jambes. La natation étant passée la veille, les épaules sont libres." },
+    { j: "Lundi", m: "A · Éveil musculaire · 30 min", s: "Vélo qualité 1 · ≤ 1h30", why: "La séance la plus dure de la semaine, sur les jambes les plus fraîches : la partie avec Pol du dimanche est en bas de Z2." },
+    { j: "Mardi", m: "B · Assouplissement · 30 min", s: "—", why: "Le seul jour totalement calme, entre deux séances de qualité : étirements tenus, sans charge." },
+    { j: "Mercredi", m: "C · Renforcement nageur · 30 min", s: "Vélo qualité 2 · ≤ 1h30", why: "48 h après Q1 : de quoi encaisser une seconde séance de qualité. Le matin : gainage et épaules, sans jambes lourdes." },
+    { j: "Jeudi", m: "D · Musculation bas du corps · 30 min", s: "Natation 1h30", why: "Pas de vélo ce jour : c'est la seule fenêtre où le travail lourd des jambes ne pénalise rien de prioritaire. Les courbatures (24-48 h) tombent sur le vendredi et le samedi, jours sans vélo." },
+    { j: "Vendredi", m: "E · Musculation haut du corps · 30 min", s: "—", why: "Le haut du corps ne coûte rien aux jambes. La natation étant passée la veille, les épaules sont libres." },
     { j: "Samedi", m: "Repos · 1 fois par mois : Z2 2 h", s: "—", why: "Repos par défaut. Une fois par mois (16/01, 13/02, 13/03), une sortie Z2 pour apprendre à enchaîner deux jours de vélo." },
-    { j: "Dimanche", m: "Sortie longue solo + Pol", s: "—", why: "72 h après le renfo A : les courbatures sont résorbées. Toute l'intensité est dans la partie solo ; les 1h45 à 2h avec Pol prolongent l'endurance sur jambes fatiguées." }
+    { j: "Dimanche", m: "Sortie longue solo + Pol", s: "—", why: "72 h après la séance D : les courbatures sont résorbées. Toute l'intensité est dans la partie solo ; les 1h45 à 2h avec Pol prolongent l'endurance sur jambes fatiguées." }
   ],
 
   zones: [
@@ -103,8 +105,9 @@ const PLAN = {
 
   principles: [
     "Lundi et mercredi soir : séances de qualité sur home trainer (Rouvy), 1h30 maximum.",
-    "Renforcement et éveils le matin, vélo le soir. Jamais de travail lourd des jambes la veille d'une séance de qualité.",
-    "Jeudi : renfo A (bas du corps) le matin, piscine 1h30 le soir. Vendredi : renfo B (haut du corps). Mardi : éveil 3, assouplissement long.",
+    "Renfo le matin (30 min, du lundi au vendredi), vélo le soir. Jamais de travail lourd des jambes la veille d'une séance de qualité.",
+    "Séances du matin : lundi A éveil musculaire, mardi B assouplissement, mercredi C renforcement nageur, jeudi D bas du corps, vendredi E haut du corps. Piscine 1h30 le jeudi soir.",
+    "Progression du renfo : +1 à 2 répétitions ou +5 s par semaine. À partir de la phase 3 (S9), les répétitions de musculation restent fixes : +1 à 2 kg quand toutes les séries passent en gardant 3 répétitions de réserve. Tests lundi 4 janvier, puis vendredi 23 avril : le programme dure 16 semaines et continue 3 semaines après ce plan.",
     "Dimanche : sortie longue en 2 parties. D'abord une partie solo, qui contient toute l'intensité. Puis 1h45 à 2h avec Pol en bas de Z2 (56-62 % de la FTP). Si la météo est mauvaise : partie solo sur home trainer (2 h maximum), partie avec Pol dehors si possible.",
     "Un samedi par mois (16/01, 13/02, 13/03) : sortie Z2 en plus, pour enchaîner deux jours de vélo.",
     "Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.",
@@ -119,16 +122,16 @@ const PLAN = {
   blocks: [
     { id: 1, letter: "A", name: "Bloc A — Base & sweet spot", short: "Base & sweet spot", weeks: [1, 2, 3, 4], dates: "4 – 31 janvier",
       goal: "Reconstruire le volume après les fêtes et installer le sweet spot long.",
-      why: "Le sweet spot, entre 88 et 94 % de la FTP, offre le meilleur rapport entre stimulus et fatigue pour relancer une base aérobie. En parallèle, la force-vélocité s'attaque à la cadence en montée, point faible mesuré sur l'EDT et sur le Rouvey (56-72 rpm). Le renfo travaille l'endurance de force (3 × 12) avant de charger lourd.",
-      focus: "Volume aérobie, sweet spot, force-vélocité, renforcement en endurance de force (3 × 12)." },
+      why: "Le sweet spot, entre 88 et 94 % de la FTP, offre le meilleur rapport entre stimulus et fatigue pour relancer une base aérobie. En parallèle, la force-vélocité s'attaque à la cadence en montée, point faible mesuré sur l'EDT et sur le Rouvey (56-72 rpm). Le renfo démarre au niveau 0 : poids du corps, 2 séries, priorité à la technique.",
+      focus: "Volume aérobie, sweet spot, force-vélocité. Renfo phase 1 (apprentissage) : poids du corps, technique." },
     { id: 2, letter: "B", name: "Bloc B — Seuil & VO₂max", short: "Seuil & VO₂max", weeks: [5, 6, 7, 8], dates: "1er – 28 février",
       goal: "Relever le plafond aérobie et rapprocher la FTP de 300 W.",
-      why: "Ta FTP stagne entre 270 et 290 W depuis 2023. Pour la faire monter, il faut relever le plafond (VO₂max, 5 × 3 à 5 × 4 min) et travailler directement au seuil (4 × 8, 3 × 12, over-unders). Le renfo passe en force (4 × 6, charges lourdes). La semaine de ski sert de coupure : pas de vélo, mais une vraie charge croisée.",
-      focus: "Seuil et VO2max (le levier pour dépasser 300 W), renforcement en force (4 × 6). Semaine de ski en récupération active." },
+      why: "Ta FTP stagne entre 270 et 290 W depuis 2023. Pour la faire monter, il faut relever le plafond (VO₂max, 5 × 3 à 5 × 4 min) et travailler directement au seuil (4 × 8, 3 × 12, over-unders). Le renfo passe en consolidation : 3 séries sur les exercices clés, premières charges de 6 à 8 kg. La semaine de ski sert de coupure : pas de vélo, mais une vraie charge croisée.",
+      focus: "Seuil et VO2max (le levier pour dépasser 300 W), renfo phase 2 (consolidation) avec premières charges. Semaine de ski en récupération active." },
     { id: 3, letter: "C", name: "Bloc C — Spécifique Volcanique", short: "Spécifique Volcanique", weeks: [9, 10, 11, 12, 13], dates: "1er mars – 4 avril",
       goal: "Tenir la puissance en fin de sortie longue et en montée, cadence au moins 75 rpm.",
       why: "En 2026, tu as perdu 14 % de puissance en seconde moitié, avec quatre arrêts dans le Rouvey. Ce bloc combine du seuil long (2 × 20 min), des over-unders qui reproduisent les variations de pente, et des sorties longues avec qualité en fin de partie solo, suivies de 2 h avec Pol. La sortie de 5 h en S12 est la répétition générale : ravitaillement, sodium, zéro arrêt subi.",
-      focus: "Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cadence en montée. Renforcement en force explosive / maintien." }
+      focus: "Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cadence en montée. Renfo phase 3 (développement) : exercices sur une jambe, Nordic assisté, charges modérées." }
   ],
 
   workouts: {
@@ -298,65 +301,11 @@ const PLAN = {
         { t: "Éducatifs + jambes avec palmes", d: 30, n: "Rien d'intense, uniquement la qualité du geste" },
         { t: "Retour au calme", d: 15 } ] },
 
-    /* ---------- ÉVEILS (matin) ---------- */
-    eveil1: { sport: "eveil", slot: "matin", title: "Éveil 1 — Mobilité & activation", dur: 18,
-      steps: [
-        { t: "Réveil articulaire", d: 5, n: "Chevilles, genoux, hanches, épaules en cercles" },
-        { t: "Activation des fessiers", d: 6, n: "Pont fessier 15, clamshell 12/côté, marche latérale à l'élastique" },
-        { t: "Gainage court", d: 5, n: "Planche 30 s, dead bug 10, bird dog 8/côté" },
-        { t: "Respiration", d: 2, n: "Respiration abdominale, 6 cycles lents" } ] },
-    eveil2: { sport: "eveil", slot: "matin", title: "Éveil 2 — Mobilité douce & thoracique", dur: 15,
-      steps: [
-        { t: "Colonne", d: 5, n: "Chat-vache, open book 8/côté" },
-        { t: "Épaules (crawl)", d: 6, n: "Rotations au bâton, étirement des grands dorsaux, Y-T-W sans charge" },
-        { t: "Hanches", d: 4, n: "90/90 lent, fente basse avec rotation" } ] },
-    eveil3: { sport: "eveil", slot: "matin", title: "Éveil 3 — Étirements longs (assouplissement)", dur: 25,
-      steps: [
-        { t: "Rouleau de massage", d: 5, n: "Quadriceps, fessiers, mollets, dos" },
-        { t: "Psoas & quadriceps", d: 6, n: "Fente basse 45 s/côté, quadriceps allongé 45 s/côté" },
-        { t: "Ischios & fessiers", d: 6, n: "Ischios à l'élastique, pigeon 60 s/côté" },
-        { t: "Adducteurs & mollets", d: 4 },
-        { t: "Dos & épaules", d: 4, n: "Posture de l'enfant, étirement pectoraux au mur" } ] },
-
-    /* ---------- RENFORCEMENT (matin) ---------- */
-    renfoA_1: { sport: "renfo", slot: "matin", title: "Renfo A — Bas du corps · endurance de force", dur: 45,
-      steps: [
-        { t: "Activation", d: 6, n: "Corde à sauter ou vélo souple, mobilité des hanches" },
-        { t: "Bas du corps 3 × 12", d: 18, n: "Squat gobelet · Fentes arrière · Hip thrust · Mollets sur une jambe" },
-        { t: "Ischios : Nordic 2 × 5", d: 6, n: "Descente contrôlée, amplitude progressive" },
-        { t: "Gainage lombo-pelvien 3 tours", d: 15, n: "Dead bug 10 · Bird dog 10/côté · Planche latérale 30 s/côté · Pallof press 10/côté" } ] },
-    renfoA_2: { sport: "renfo", slot: "matin", title: "Renfo A — Bas du corps · force", dur: 45,
-      steps: [
-        { t: "Activation", d: 6, n: "Mobilité + 2 séries légères" },
-        { t: "Force 4 × 6, charge lourde", d: 22, n: "Squat ou soulevé de terre jambes tendues · Fentes bulgares · Step-up chargé. Récup 2 min" },
-        { t: "Ischios : Nordic 3 × 5", d: 7 },
-        { t: "Gainage anti-rotation 3 tours", d: 10, n: "Pallof press · Planche latérale avec élévation de jambe · Pont fessier unilatéral 10/côté" } ] },
-    renfoA_3: { sport: "renfo", slot: "matin", title: "Renfo A — Bas du corps · force explosive", dur: 45,
-      steps: [
-        { t: "Activation", d: 6 },
-        { t: "Force 3 × 5 + pliométrie", d: 20, n: "Squat lourd 3 × 5 en contraste avec 6 squats sautés · Fentes bulgares 3 × 6 · Step-up explosif" },
-        { t: "Ischios : Nordic 3 × 5", d: 7 },
-        { t: "Gainage 3 tours", d: 12, n: "Dead bug · Bird dog · Planche latérale 40 s" } ] },
-    renfoA_light: { sport: "renfo", slot: "matin", title: "Renfo A — version allégée", dur: 30,
-      steps: [
-        { t: "Activation", d: 6 },
-        { t: "Bas du corps au poids du corps 2 × 10", d: 12, n: "Squat · Fentes · Pont fessier" },
-        { t: "Gainage 2 tours", d: 12, n: "Dead bug · Bird dog · Planche latérale" } ] },
-    renfoB: { sport: "renfo", slot: "matin", title: "Renfo B — Haut du corps & gainage", dur: 30,
-      steps: [
-        { t: "Haut du corps 3 tours", d: 18, n: "Tirage élastique ou rowing · Pompes · Rotation externe d'épaule · Y-T-W" },
-        { t: "Gainage des épaules", d: 8, n: "Planche avec touchers d'épaule · Planche latérale" },
-        { t: "Mobilité des épaules", d: 4 } ] },
-    renfoB_light: { sport: "renfo", slot: "matin", title: "Renfo B — version allégée", dur: 20,
-      steps: [
-        { t: "Haut du corps 2 tours", d: 12, n: "Tirage élastique · Rotation externe · Y-T-W" },
-        { t: "Gainage", d: 8 } ] },
-    mob_10: { sport: "eveil", slot: "soir", title: "Mobilité 10 min (après ski)", dur: 10,
-      steps: [ { t: "Hanches, dos, mollets", d: 10, n: "Psoas, quadriceps, mollets, dos" } ] },
+    /* ---------- RENFO DU MATIN : séances r1A … r13E créées en fin de fichier depuis renfo.js ---------- */
 
     /* ---------- AUTRES ---------- */
     ski: { sport: "ski", slot: "journée", title: "Ski — charge croisée", dur: 0,
-      steps: [ { t: "Journée de ski", n: "Pas de vélo structuré. S'hydrater, bien dormir, mobilité de 10 min le soir" } ] },
+      steps: [ { t: "Journée de ski", n: "Pas de vélo structuré. S'hydrater, bien dormir, mobilité de 15 min le soir" } ] },
     voyage: { sport: "repos", slot: "—", title: "Voyage / repos", dur: 0, steps: [ { t: "Repos" } ] },
     repos: { sport: "repos", slot: "—", title: "Repos", dur: 0, steps: [ { t: "Repos complet ou marche" } ] }
   },
@@ -364,44 +313,44 @@ const PLAN = {
   /* charge : 1 coupure · 2 décharge · 3 modérée · 4 forte · 5 très forte */
   weeks: [
     { n: 1,  block: 1, type: "charge", charge: 3, theme: "Reprise structurée",
-      desc: "Première semaine au format définitif. On réinstalle le sweet spot et le geste de cadence, sans chercher la fatigue.",
-      days: { lun: ["eveil1", "ss_3x12"], mar: ["eveil3"], mer: ["eveil2", "force_cad"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["repos"], dim: ["long_2h30"] } },
+      desc: "Première semaine au format définitif. Lundi matin : tests de renfo à la place de la séance A. On réinstalle le sweet spot et le geste de cadence, sans chercher la fatigue.",
+      days: { lun: ["ss_3x12"], mar: [], mer: ["force_cad"], jeu: ["nat_tech"], ven: [], sam: ["repos"], dim: ["long_2h30"] } },
     { n: 2,  block: 1, type: "charge", charge: 4, theme: "Test CP (mer. 13/01) + premier doublé",
       desc: "Premier test CP 3 + 12 min mercredi, avec un lundi allégé pour arriver frais. Premier week-end en doublé : samedi Z2, dimanche solo tempo puis Pol.",
-      days: { lun: ["eveil1", "z2_cad"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_3h_tempo"] } },
+      days: { lun: ["z2_cad"], mar: [], mer: ["test_cp"], jeu: ["nat_tech"], ven: [], sam: ["sat_z2"], dim: ["long_3h_tempo"] } },
     { n: 3,  block: 1, type: "charge", charge: 4, theme: "Pic du bloc A",
       desc: "Cibles recalculées sur CP et W′ si le test du 13/01 est valide. Le sweet spot passe à 2 × 20 min. La sortie longue atteint 3h30 avec 3 × 20 min de tempo en solo. Parcours de col sur Rouvy lundi (environ 1 000 m).",
-      days: { lun: ["eveil1", "ss_2x20"], mar: ["eveil3"], mer: ["eveil2", "force_cad"], jeu: ["renfoA_1", "nat_tech"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h30_tempo"] } },
+      days: { lun: ["ss_2x20"], mar: [], mer: ["force_cad"], jeu: ["nat_tech"], ven: [], sam: ["repos"], dim: ["long_3h30_tempo"] } },
     { n: 4,  block: 1, type: "recup", charge: 2, theme: "Décharge + test CP (mer. 27/01)",
       desc: "Semaine de décharge, avec le deuxième test CP mercredi. Lundi souple, renfo allégé, aucune intensité en dehors du test.",
-      days: { lun: ["eveil1", "z2_easy"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_light", "nat_souple"], ven: ["renfoB_light"], sam: ["repos"], dim: ["long_2h_easy"] } },
+      days: { lun: ["z2_easy"], mar: [], mer: ["test_cp"], jeu: ["nat_souple"], ven: [], sam: ["repos"], dim: ["long_2h_easy"] } },
     { n: 5,  block: 2, type: "charge", charge: 3, theme: "Entrée en seuil",
-      desc: "Nouvelles zones issues du test du 27/01. Premier seuil en 4 × 8 min et premiers 5 × 3 min de VO₂max. Le renfo passe en force.",
-      days: { lun: ["eveil1", "th_4x8"], mar: ["eveil3"], mer: ["eveil2", "vo2_5x3"], jeu: ["renfoA_2", "nat_end"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h30_tempo"] } },
+      desc: "Nouvelles zones issues du test du 27/01. Premier seuil en 4 × 8 min et premiers 5 × 3 min de VO₂max. Le renfo passe en phase 2, avec les premières charges légères.",
+      days: { lun: ["th_4x8"], mar: [], mer: ["vo2_5x3"], jeu: ["nat_end"], ven: [], sam: ["repos"], dim: ["long_3h30_tempo"] } },
     { n: 6,  block: 2, type: "charge", charge: 4, theme: "Seuil + VO₂max + doublé",
       desc: "Seuil 3 × 12, VO₂max 5 × 4 et doublé du week-end : la semaine la plus chargée du bloc B. Parcours de col sur Rouvy lundi (environ 1 000 m).",
-      days: { lun: ["eveil1", "th_3x12"], mar: ["eveil3"], mer: ["eveil2", "vo2_5x4"], jeu: ["renfoA_2", "nat_end"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_4h_tempo"] } },
+      days: { lun: ["th_3x12"], mar: [], mer: ["vo2_5x4"], jeu: ["nat_end"], ven: [], sam: ["sat_z2"], dim: ["long_4h_tempo"] } },
     { n: 7,  block: 2, type: "charge", charge: 4, theme: "Pic du bloc B · départ au ski samedi",
       desc: "Over-unders lundi, VO₂max mercredi, puis départ au ski. Pas de sortie longue ce dimanche : la journée de ski la remplace.",
-      days: { lun: ["eveil1", "ou_3x12"], mar: ["eveil3"], mer: ["eveil2", "vo2_5x4"], jeu: ["renfoA_2", "nat_end"], ven: ["renfoB"], sam: ["voyage"], dim: ["ski"] } },
+      days: { lun: ["ou_3x12"], mar: [], mer: ["vo2_5x4"], jeu: ["nat_end"], ven: [], sam: ["voyage"], dim: ["ski"] } },
     { n: 8,  block: 2, type: "ski", charge: 1, theme: "Semaine de ski — coupure vélo",
-      desc: "Coupure vélo. Le ski est une vraie charge pour les jambes : mobilité 10 min chaque soir, sommeil et hydratation. Reprise dimanche avec Pol.",
-      days: { lun: ["ski", "mob_10"], mar: ["ski", "mob_10"], mer: ["ski", "mob_10"], jeu: ["ski", "mob_10"], ven: ["ski", "mob_10"], sam: ["voyage"], dim: ["long_2h_easy"] } },
+      desc: "Coupure vélo. Le ski est une vraie charge pour les jambes : mobilité 15 min chaque soir, du lundi au vendredi, sommeil et hydratation. Reprise dimanche avec Pol.",
+      days: { lun: ["ski"], mar: ["ski"], mer: ["ski"], jeu: ["ski"], ven: ["ski"], sam: ["voyage"], dim: ["long_2h_easy"] } },
     { n: 9,  block: 3, type: "test", charge: 2, theme: "Reprise + test CP (mer. 03/03)",
-      desc: "Retour du ski : lundi d'endurance avec vélocité, troisième test CP mercredi, renfo allégé. Les zones du bloc C partent de ce test.",
-      days: { lun: ["eveil1", "z2_cad"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_light", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_3h_reprise"] } },
+      desc: "Retour du ski : lundi d'endurance avec vélocité, troisième test CP mercredi. Le renfo entre en phase 3, aux doses de départ. Les zones du bloc C partent de ce test.",
+      days: { lun: ["z2_cad"], mar: [], mer: ["test_cp"], jeu: ["nat_allure"], ven: [], sam: ["repos"], dim: ["long_3h_reprise"] } },
     { n: 10, block: 3, type: "charge", charge: 4, theme: "Seuil long + fatigue + doublé",
       desc: "Seuil continu 2 × 20 min, VO₂max 6 × 4 min, et le dernier doublé du trimestre avec une sortie de 4 h. Parcours de col sur Rouvy lundi (environ 1 000 m).",
-      days: { lun: ["eveil1", "th_2x20"], mar: ["eveil3"], mer: ["eveil2", "vo2_6x4"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["sat_z2"], dim: ["long_4h_fr"] } },
+      days: { lun: ["th_2x20"], mar: [], mer: ["vo2_6x4"], jeu: ["nat_allure"], ven: [], sam: ["sat_z2"], dim: ["long_4h_fr"] } },
     { n: 11, block: 3, type: "charge", charge: 4, theme: "Spécifique montée",
       desc: "Force-endurance à 65-70 rpm (la cadence du Rouvey, mais tenue), puis 4h30 dont 2 × 15 min au seuil bas avant de retrouver Pol. Parcours de col sur Rouvy mercredi (environ 1 000 m).",
-      days: { lun: ["eveil1", "ou_3x12"], mar: ["eveil3"], mer: ["eveil2", "force_cad2"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_4h30_fr"] } },
+      days: { lun: ["ou_3x12"], mar: [], mer: ["force_cad2"], jeu: ["nat_allure"], ven: [], sam: ["repos"], dim: ["long_4h30_fr"] } },
     { n: 12, block: 3, type: "charge", charge: 5, theme: "Pic du trimestre — répétition Volcanique",
       desc: "La semaine la plus dure du plan. Dimanche, 5 h avec au moins 1 500 m de dénivelé et le dernier col au sweet spot : on teste le ravitaillement et l'objectif zéro arrêt. Parcours de col sur Rouvy lundi (environ 1 000 m).",
-      days: { lun: ["eveil1", "th_2x20"], mar: ["eveil3"], mer: ["eveil2", "vo2_6x4"], jeu: ["renfoA_3", "nat_allure"], ven: ["renfoB"], sam: ["repos"], dim: ["long_5h_fr"] } },
+      days: { lun: ["th_2x20"], mar: [], mer: ["vo2_6x4"], jeu: ["nat_allure"], ven: [], sam: ["repos"], dim: ["long_5h_fr"] } },
     { n: 13, block: 3, type: "recup", charge: 2, theme: "Décharge + test CP (mer. 31/03)",
       desc: "Décharge et quatrième test CP, le bilan du trimestre. Comparer CP et W′ avec le 13/01 : objectif W′ +20 à 25 %, et CP en hausse vers les 300 W de FTP de juin.",
-      days: { lun: ["eveil1", "z2_easy"], mar: ["eveil3"], mer: ["eveil2", "test_cp"], jeu: ["renfoA_light", "nat_souple"], ven: ["renfoB_light"], sam: ["repos"], dim: ["long_2h30"] } }
+      days: { lun: ["z2_easy"], mar: [], mer: ["test_cp"], jeu: ["nat_souple"], ven: [], sam: ["repos"], dim: ["long_2h30"] } }
   ],
 
   /* Pages finales du document */
@@ -417,7 +366,7 @@ const PLAN = {
   ],
   combine: [
     { t: "La règle du 80/20", d: "Environ 80 % du temps en Z1-Z2 et 20 % au-dessus. La partie avec Pol et les échauffements font l'essentiel du volume facile ; lundi, mercredi et la partie solo font l'intensité." },
-    { t: "Jamais deux jours durs consécutifs", d: "D'où lundi et mercredi, séparés par un mardi d'assouplissement, et le renfo lourd le jeudi, sans vélo." },
+    { t: "Jamais deux jours durs consécutifs", d: "D'où lundi et mercredi, séparés par un mardi d'assouplissement, et la musculation du bas du corps le jeudi, sans vélo." },
     { t: "L'ordre des blocs n'est pas arbitraire", d: "Sweet spot pour reconstruire la base, seuil et VO₂max pour relever le plafond et la FTP, puis spécifique Volcanique pour tenir cette puissance en fin de sortie longue." },
     { t: "Trois semaines de charge, une de décharge", d: "Les décharges tombent en S4, S8 (ski), S9 (reprise) et S13. C'est pendant celles-là que les adaptations se matérialisent." },
     { t: "La sortie longue ne se remplace jamais par de l'intensité", d: "Deux heures de sweet spot ne remplacent pas quatre heures de selle. Ce sont deux adaptations différentes." }
@@ -426,7 +375,7 @@ const PLAN = {
     { t: "Mode Slope ou Level, jamais ERG", d: "pour tous les tests, sans exception. Pour les séances de VO₂max courtes, l'ERG est acceptable." },
     { t: "Le renfo passe le matin, le vélo le soir", d: "jamais l'inverse, et jamais de travail lourd des jambes la veille d'une séance de qualité." },
     { t: "Home trainer : 2 h maximum", d: "même le dimanche. Dehors, on cherche la durée ; dedans, on cherche la densité." },
-    { t: "Une séance ratée ne se rattrape pas", d: "on la saute et on reprend le fil. Les séances sacrifiables, dans l'ordre : le renfo B, l'éveil, puis la séance vélo du mercredi." },
+    { t: "Une séance ratée ne se rattrape pas", d: "on la saute et on reprend le fil. Les séances sacrifiables, dans l'ordre : la séance E (haut du corps), l'éveil du lundi, puis la séance vélo du mercredi." },
     { t: "Les zones se recalent après chaque test", d: "travailler sur des plages périmées est la première cause de plateau. L'application recalcule les watts dès qu'un test est enregistré." },
     { t: "Trois signaux d'alerte", d: "FC de repos élevée trois matins de suite, sommeil dégradé, ou puissance en chute sur une séance facile. Un seul suffit pour transformer la semaine en décharge." }
   ],
@@ -441,11 +390,39 @@ const PLAN = {
 /* Km et D+ estimés par semaine et par mois */
 PLAN.volumeOf = (n) => { const V = PLAN.volume, r = [0, 0]; Object.values(PLAN.weeks[n - 1].days).flat().forEach((k) => { const e = (V.col[n] || {})[k] || V.est[k]; if (e) { r[0] += e[0]; r[1] += e[1]; } }); return r; };
 
+/* Tableaux du renfo pour les documents : une séance × une phase, doses semaine par semaine */
+PLAN.renfo = RF;
+PLAN.renfoTables = () => RF.phases.map((ph) => ({
+  ph, sessions: ["A", "B", "C", "D", "E"].map((k) => {
+    const wks = RF.weeks.filter((w) => w.phase === ph.n && w.days.some((x) => x.k === k));
+    const ids = [...new Set(wks.flatMap((w) => w.days.find((x) => x.k === k).items.map((i) => i[0])))];
+    return { k, s: RF.sessions[k], weeks: wks.map((w) => w.n), rows: ids.map((id) => {
+      const its = wks.map((w) => w.days.find((x) => x.k === k).items.find((i) => i[0] === id));
+      return { t: RF.exos[id].t, q: its.map((i) => (i ? i[1] : "—")), n: (its.find((i) => i && i[2]) || [])[2] || "" };
+    }) };
+  })
+}));
+
 /* Créneau par défaut quand la séance ne le précise pas */
 (function () {
   for (const w of Object.values(PLAN.workouts)) {
     if (!w.slot) w.slot = (w.outdoor ? "matin" : (w.sport === "velo" || w.sport === "test" || w.sport === "natation") ? "soir" : "matin");
   }
+  /* Séances du matin (renfo.js) : une par jour du lundi au vendredi, 30 min (15 min après le ski, environ 20 min en semaine allégée) */
+  RF.weeks.forEach((rw) => rw.days.forEach((x, i) => {
+    const s = RF.sessions[x.k], ski = x.k === "K", key = `r${rw.n}${"ABCDE"[i]}`;
+    const main = x.items.filter(([id]) => !["e1", "e2", "e4", "e10"].includes(id));
+    PLAN.workouts[key] = {
+      sport: s.sport, renfo: x.k, slot: ski ? "soir" : "matin", dur: ski ? 15 : rw.type === "Allégée" ? 20 : 30,
+      title: `${ski ? "" : x.k === "T" ? "Renfo — " : x.k + " — "}${s.nom}${rw.type === "Allégée" ? " (allégée)" : ""}`, but: s.but,
+      brief: x.k === "T" ? "Échauffement, puis 7 tests : " + RF.tests.map((t) => t.t.toLowerCase()).join(", ") + "." : main.slice(0, 5).map(([id, q]) => `${RF.exos[id].t} ${q}`).join(" · ") + (main.length > 5 ? " · et la suite." : "."),
+      steps: x.items.map(([id, q, n]) => ({ t: RF.exos[id].t, q, n, how: RF.exos[id].mvt, err: RF.exos[id].err }))
+        .concat(x.k === "T" ? RF.tests.map((t) => ({ t: "Test : " + t.t, q: t.u, n: t.n })) : [])
+    };
+    const day = PLAN.weeks[rw.n - 1].days[["lun", "mar", "mer", "jeu", "ven"][i]];
+    if (ski) day.push(key); else day.unshift(key);
+  }));
+
   const tips = {
     ss_3x12: "Cadence 85-95 rpm sur les blocs. Si la FC dérive de plus de 5 bpm entre le 1er et le 3e bloc, rester à 88 % la semaine suivante.",
     force_cad: "Les blocs à 55-60 rpm se font assis, sans à-coups. Si les genoux tirent, remonter la cadence immédiatement.",
@@ -460,7 +437,7 @@ PLAN.volumeOf = (n) => { const V = PLAN.volume, r = [0, 0]; Object.values(PLAN.w
   };
   for (const [k, v] of Object.entries(tips)) if (PLAN.workouts[k]) PLAN.workouts[k].tip = v;
 
-  const briefs = {"eveil1": "Réveil articulaire, activation des fessiers, gainage court. Prépare la séance vélo du soir.", "eveil2": "Colonne et épaules (open book, rotations au bâton), hanches. Prépare la natation du lendemain.", "eveil3": "La séance d'assouplissement la plus complète : rouleau, psoas, quadriceps, ischios, fessiers, adducteurs, dos.", "renfoA_1": "Squat gobelet, fentes, hip thrust, mollets en 3 × 12 · Nordic 2 × 5 · gainage lombo-pelvien.", "renfoA_2": "Force 4 × 6 lourd : squat ou SDT jambes tendues, fentes bulgares, step-up · Nordic 3 × 5 · gainage anti-rotation.", "renfoA_3": "Squat lourd 3 × 5 en contraste avec des squats sautés, fentes bulgares, step-up explosif · Nordic · gainage.", "renfoA_light": "Poids du corps 2 × 10 et gainage. Aucune charge lourde cette semaine.", "renfoB": "Tirage, pompes, rotation externe d'épaule, Y-T-W · gainage des épaules. Aucun coût pour les jambes.", "renfoB_light": "Tirage, rotation externe, Y-T-W en 2 tours · gainage.", "mob_10": "Psoas, quadriceps, mollets, dos après la journée de ski.", "nat_tech": "Éducatifs crawl, 8 × 50 m jambes à la planche, 6 × 100 m avec palmes puis 4 × 100 m sans. Focus battement depuis la hanche.", "nat_end": "Jambes avec palmes, 4 × 200 m crawl régulier, 2 × 300 m pull-buoy. Endurance de nage.", "nat_allure": "Éducatifs, 10 × 100 m allure soutenue (noter les temps), 400 m continu sans palmes.", "nat_souple": "Nage libre souple, éducatifs et jambes avec palmes. Rien d'intense.", "ski": "Pas de vélo structuré. Hydratation, sommeil, mobilité le soir.", "voyage": "Repos.", "repos": "Repos complet ou marche."};
+  const briefs = {"nat_tech": "Éducatifs crawl, 8 × 50 m jambes à la planche, 6 × 100 m avec palmes puis 4 × 100 m sans. Focus battement depuis la hanche.", "nat_end": "Jambes avec palmes, 4 × 200 m crawl régulier, 2 × 300 m pull-buoy. Endurance de nage.", "nat_allure": "Éducatifs, 10 × 100 m allure soutenue (noter les temps), 400 m continu sans palmes.", "nat_souple": "Nage libre souple, éducatifs et jambes avec palmes. Rien d'intense.", "ski": "Pas de vélo structuré. Hydratation, sommeil, mobilité le soir.", "voyage": "Repos.", "repos": "Repos complet ou marche."};
   for (const [k, v] of Object.entries(briefs)) if (PLAN.workouts[k]) PLAN.workouts[k].brief = v;
 })();
 

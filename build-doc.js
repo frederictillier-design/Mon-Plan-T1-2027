@@ -51,7 +51,7 @@ P.blocks.forEach((b) => {
 });
 
 md += `## Bibliothèque des séances\n\n`;
-["velo", "test", "natation", "renfo", "eveil"].forEach((sp) => {
+["velo", "test", "natation"].forEach((sp) => {
   md += `### ${SP[sp]}\n\n`;
   Object.entries(P.workouts).filter(([, w]) => w.sport === sp).forEach(([, w]) => {
     const bike = sp === "velo" || sp === "test";
@@ -62,6 +62,13 @@ md += `## Bibliothèque des séances\n\n`;
     md += "\n";
   });
 });
-md += `---\n_Document généré depuis \`plan.js\` (node build-doc.js). Application de suivi : index.html._\n`;
+md += `## Renfo du matin (programme nage & vélo)\n\nCinq séances de 30 min, du lundi au vendredi. Lundi 4 janvier : tests à la place de la séance A. Semaines allégées (S4, S13) : environ 20 min. Semaine de ski (S8) : mobilité 15 min le soir. Le programme complet dure 16 semaines, jusqu'au 23 avril ; ce plan couvre les semaines 1 à 13.\n\n`;
+P.renfoTables().forEach(({ ph, sessions }) => {
+  md += `### Phase ${ph.n} — ${ph.nom}\n\n${ph.resume}\n\n**Charge :** ${ph.charge}\n\n`;
+  sessions.forEach((x) => { md += `**${x.k} — ${x.s.nom}** · _${x.s.but}_\n\n| Exercice | ${x.weeks.map((n) => "S" + n).join(" | ")} | Consigne (début de phase) |\n|---|${x.weeks.map(() => "---").join("|")}|---|\n` + x.rows.map((r) => `| ${r.t} | ${r.q.join(" | ")} | ${r.n} |`).join("\n") + "\n\n"; });
+});
+md += `### Mobilité après le ski (S8)\n\n` + P.workouts.r8A.steps.map((s) => `- ${s.t} — ${s.q}${s.n ? ` · _${s.n}_` : ""}`).join("\n") + "\n\n";
+md += `### Tests de renfo (lundi 4 janvier et vendredi 23 avril)\n\n` + P.renfo.tests.map((t) => `- **${t.t}** (${t.u}) : ${t.n}`).join("\n") + "\n\n";
+md += `---\n_Document généré depuis \`plan.js\` et \`renfo.js\` (node build-doc.js). Application de suivi : index.html._\n`;
 fs.writeFileSync("PLAN.md", md);
 console.log("PLAN.md écrit —", md.length, "caractères");

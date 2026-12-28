@@ -10,8 +10,9 @@
 ## Principes
 
 - Lundi et mercredi soir : séances de qualité sur home trainer (Rouvy), 1h30 maximum.
-- Renforcement et éveils le matin, vélo le soir. Jamais de travail lourd des jambes la veille d'une séance de qualité.
-- Jeudi : renfo A (bas du corps) le matin, piscine 1h30 le soir. Vendredi : renfo B (haut du corps). Mardi : éveil 3, assouplissement long.
+- Renfo le matin (30 min, du lundi au vendredi), vélo le soir. Jamais de travail lourd des jambes la veille d'une séance de qualité.
+- Séances du matin : lundi A éveil musculaire, mardi B assouplissement, mercredi C renforcement nageur, jeudi D bas du corps, vendredi E haut du corps. Piscine 1h30 le jeudi soir.
+- Progression du renfo : +1 à 2 répétitions ou +5 s par semaine. À partir de la phase 3 (S9), les répétitions de musculation restent fixes : +1 à 2 kg quand toutes les séries passent en gardant 3 répétitions de réserve. Tests lundi 4 janvier, puis vendredi 23 avril : le programme dure 16 semaines et continue 3 semaines après ce plan.
 - Dimanche : sortie longue en 2 parties. D'abord une partie solo, qui contient toute l'intensité. Puis 1h45 à 2h avec Pol en bas de Z2 (56-62 % de la FTP). Si la météo est mauvaise : partie solo sur home trainer (2 h maximum), partie avec Pol dehors si possible.
 - Un samedi par mois (16/01, 13/02, 13/03) : sortie Z2 en plus, pour enchaîner deux jours de vélo.
 - Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.
@@ -97,53 +98,53 @@ _Estimation d'après tes séances 2026 sur Rouvy et tes sorties dehors ; le rée
 
 | Sem. | Dates | Type | Thème | Vélo | Total | Km | D+ (m) |
 |---|---|---|---|---|---|---|---|
-| S1 | 4 janv. → 10 janv. | Charge | Reprise structurée | 5h10 | 8h53 | ~129 | ~1 540 |
-| S2 | 11 janv. → 17 janv. | Charge | Test CP (mer. 13/01) + premier doublé | 7h35 | 11h18 | ~190 | ~1 960 |
-| S3 | 18 janv. → 24 janv. | Charge | Pic du bloc A | 6h15 | 9h58 | ~136 | ~2 450 |
-| S4 | 25 janv. → 31 janv. | Allégée | Décharge + test CP (mer. 27/01) | 4h20 | 7h23 | ~111 | ~1 000 |
-| S5 | 1 févr. → 7 févr. | Charge | Entrée en seuil | 5h55 | 9h38 | ~144 | ~1 800 |
-| S6 | 8 févr. → 14 févr. | Charge | Seuil + VO₂max + doublé | 8h35 | 12h18 | ~191 | ~3 090 |
-| S7 | 15 févr. → 21 févr. | Charge | Pic du bloc B · départ au ski samedi | 2h35 | 6h18 | ~67 | ~910 |
-| S8 | 22 févr. → 28 févr. | Ski | Semaine de ski — coupure vélo | 2h | 2h50 | ~48 | ~350 |
-| S9 | 1 mars → 7 mars | Reprise + test | Reprise + test CP (mer. 03/03) | 5h35 | 9h03 | ~142 | ~1 410 |
-| S10 | 8 mars → 14 mars | Charge | Seuil long + fatigue + doublé | 8h50 | 12h33 | ~197 | ~3 210 |
-| S11 | 15 mars → 21 mars | Charge | Spécifique montée | 7h15 | 10h58 | ~153 | ~2 930 |
-| S12 | 22 mars → 28 mars | Charge | Pic du trimestre — répétition Volcanique | 7h50 | 11h33 | ~163 | ~3 360 |
-| S13 | 29 mars → 4 avr. | Allégée | Décharge + test CP (mer. 31/03) | 4h50 | 7h53 | ~123 | ~1 250 |
+| S1 | 4 janv. → 10 janv. | Charge | Reprise structurée | 5h10 | 9h10 | ~129 | ~1 540 |
+| S2 | 11 janv. → 17 janv. | Charge | Test CP (mer. 13/01) + premier doublé | 7h35 | 11h35 | ~190 | ~1 960 |
+| S3 | 18 janv. → 24 janv. | Charge | Pic du bloc A | 6h15 | 10h15 | ~136 | ~2 450 |
+| S4 | 25 janv. → 31 janv. | Allégée | Décharge + test CP (mer. 27/01) | 4h20 | 7h15 | ~111 | ~1 000 |
+| S5 | 1 févr. → 7 févr. | Charge | Entrée en seuil | 5h55 | 9h55 | ~144 | ~1 800 |
+| S6 | 8 févr. → 14 févr. | Charge | Seuil + VO₂max + doublé | 8h35 | 12h35 | ~191 | ~3 090 |
+| S7 | 15 févr. → 21 févr. | Charge | Pic du bloc B · départ au ski samedi | 2h35 | 6h35 | ~67 | ~910 |
+| S8 | 22 févr. → 28 févr. | Ski | Semaine de ski — coupure vélo | 2h | 3h15 | ~48 | ~350 |
+| S9 | 1 mars → 7 mars | Reprise + test | Reprise + test CP (mer. 03/03) | 5h35 | 9h35 | ~142 | ~1 410 |
+| S10 | 8 mars → 14 mars | Charge | Seuil long + fatigue + doublé | 8h50 | 12h50 | ~197 | ~3 210 |
+| S11 | 15 mars → 21 mars | Charge | Spécifique montée | 7h15 | 11h15 | ~153 | ~2 930 |
+| S12 | 22 mars → 28 mars | Charge | Pic du trimestre — répétition Volcanique | 7h50 | 11h50 | ~163 | ~3 360 |
+| S13 | 29 mars → 4 avr. | Allégée | Décharge + test CP (mer. 31/03) | 4h50 | 7h45 | ~123 | ~1 250 |
 
 ## Bloc A — Base & sweet spot
 
-Volume aérobie, sweet spot, force-vélocité, renforcement en endurance de force (3 × 12).
+Volume aérobie, sweet spot, force-vélocité. Renfo phase 1 (apprentissage) : poids du corps, technique.
 
 | Sem. | Lun | Mar | Mer | Jeu | Ven | Sam | Dim |
 |---|---|---|---|---|---|---|---|
-| **S1** (4 janv.) | Éveil 1 — Mobilité & activation + Sweet spot 3 × 12 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Force-vélocité | Renfo A — Bas du corps · endurance de force + Natation — technique & battement | Renfo B — Haut du corps & gainage | Repos | Sortie longue 2h30 (solo + Pol) |
-| **S2** (11 janv.) | Éveil 1 — Mobilité & activation + Endurance + vélocité | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — Bas du corps · endurance de force + Natation — technique & battement | Renfo B — Haut du corps & gainage | Samedi : sortie Z2 2 h (doublé) | Sortie longue 3 h — solo tempo + Pol |
-| **S3** (18 janv.) | Éveil 1 — Mobilité & activation + Sweet spot 2 × 20 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Force-vélocité | Renfo A — Bas du corps · endurance de force + Natation — technique & battement | Renfo B — Haut du corps & gainage | Repos | Sortie longue 3h30 — solo tempo + Pol |
-| **S4** (25 janv.) | Éveil 1 — Mobilité & activation + Récupération active | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — semaine allégée | Renfo B — version allégée | Repos | Sortie souple 2 h (avec Pol) |
+| **S1** (4 janv.) | Renfo — Tests + Sweet spot 3 × 12 min | B — Assouplissement | C — Renforcement nageur + Force-vélocité | D — Musculation bas du corps + Natation — technique & battement | E — Musculation haut du corps | Repos | Sortie longue 2h30 (solo + Pol) |
+| **S2** (11 janv.) | A — Éveil musculaire + Endurance + vélocité | B — Assouplissement | C — Renforcement nageur + Test CP 3 + 12 min (Rouvy, mode Slope) | D — Musculation bas du corps + Natation — technique & battement | E — Musculation haut du corps | Samedi : sortie Z2 2 h (doublé) | Sortie longue 3 h — solo tempo + Pol |
+| **S3** (18 janv.) | A — Éveil musculaire + Sweet spot 2 × 20 min | B — Assouplissement | C — Renforcement nageur + Force-vélocité | D — Musculation bas du corps + Natation — technique & battement | E — Musculation haut du corps | Repos | Sortie longue 3h30 — solo tempo + Pol |
+| **S4** (25 janv.) | A — Éveil musculaire (allégée) + Récupération active | B — Assouplissement (allégée) | C — Renforcement nageur (allégée) + Test CP 3 + 12 min (Rouvy, mode Slope) | D — Musculation bas du corps (allégée) + Natation — semaine allégée | E — Musculation haut du corps (allégée) | Repos | Sortie souple 2 h (avec Pol) |
 
 ## Bloc B — Seuil & VO₂max
 
-Seuil et VO2max (le levier pour dépasser 300 W), renforcement en force (4 × 6). Semaine de ski en récupération active.
+Seuil et VO2max (le levier pour dépasser 300 W), renfo phase 2 (consolidation) avec premières charges. Semaine de ski en récupération active.
 
 | Sem. | Lun | Mar | Mer | Jeu | Ven | Sam | Dim |
 |---|---|---|---|---|---|---|---|
-| **S5** (1 févr.) | Éveil 1 — Mobilité & activation + Seuil 4 × 8 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 5 × 3 min | Renfo A — Bas du corps · force + Natation — endurance crawl | Renfo B — Haut du corps & gainage | Repos | Sortie longue 3h30 — solo tempo + Pol |
-| **S6** (8 févr.) | Éveil 1 — Mobilité & activation + Seuil 3 × 12 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 5 × 4 min | Renfo A — Bas du corps · force + Natation — endurance crawl | Renfo B — Haut du corps & gainage | Samedi : sortie Z2 2 h (doublé) | Sortie longue 4 h — solo tempo + Pol |
-| **S7** (15 févr.) | Éveil 1 — Mobilité & activation + Over-unders 3 × 12 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 5 × 4 min | Renfo A — Bas du corps · force + Natation — endurance crawl | Renfo B — Haut du corps & gainage | Voyage / repos | Ski — charge croisée |
-| **S8** (22 févr.) | Ski — charge croisée + Mobilité 10 min (après ski) | Ski — charge croisée + Mobilité 10 min (après ski) | Ski — charge croisée + Mobilité 10 min (après ski) | Ski — charge croisée + Mobilité 10 min (après ski) | Ski — charge croisée + Mobilité 10 min (après ski) | Voyage / repos | Sortie souple 2 h (avec Pol) |
+| **S5** (1 févr.) | A — Éveil musculaire + Seuil 4 × 8 min | B — Assouplissement | C — Renforcement nageur + VO2max 5 × 3 min | D — Musculation bas du corps + Natation — endurance crawl | E — Musculation haut du corps | Repos | Sortie longue 3h30 — solo tempo + Pol |
+| **S6** (8 févr.) | A — Éveil musculaire + Seuil 3 × 12 min | B — Assouplissement | C — Renforcement nageur + VO2max 5 × 4 min | D — Musculation bas du corps + Natation — endurance crawl | E — Musculation haut du corps | Samedi : sortie Z2 2 h (doublé) | Sortie longue 4 h — solo tempo + Pol |
+| **S7** (15 févr.) | A — Éveil musculaire + Over-unders 3 × 12 min | B — Assouplissement | C — Renforcement nageur + VO2max 5 × 4 min | D — Musculation bas du corps + Natation — endurance crawl | E — Musculation haut du corps | Voyage / repos | Ski — charge croisée |
+| **S8** (22 févr.) | Ski — charge croisée + Mobilité après le ski | Ski — charge croisée + Mobilité après le ski | Ski — charge croisée + Mobilité après le ski | Ski — charge croisée + Mobilité après le ski | Ski — charge croisée + Mobilité après le ski | Voyage / repos | Sortie souple 2 h (avec Pol) |
 
 ## Bloc C — Spécifique Volcanique
 
-Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cadence en montée. Renforcement en force explosive / maintien.
+Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cadence en montée. Renfo phase 3 (développement) : exercices sur une jambe, Nordic assisté, charges modérées.
 
 | Sem. | Lun | Mar | Mer | Jeu | Ven | Sam | Dim |
 |---|---|---|---|---|---|---|---|
-| **S9** (1 mars) | Éveil 1 — Mobilité & activation + Endurance + vélocité | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Repos | Sortie longue 3 h — reprise post-ski (solo + Pol) |
-| **S10** (8 mars) | Éveil 1 — Mobilité & activation + Seuil continu 2 × 20 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 6 × 4 min | Renfo A — Bas du corps · force explosive + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Samedi : sortie Z2 2 h (doublé) | Sortie longue 4 h — solo spécifique + Pol |
-| **S11** (15 mars) | Éveil 1 — Mobilité & activation + Over-unders 3 × 12 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Force-endurance en montée + vélocité | Renfo A — Bas du corps · force explosive + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Repos | Sortie longue 4h30 — solo spécifique + Pol |
-| **S12** (22 mars) | Éveil 1 — Mobilité & activation + Seuil continu 2 × 20 min | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + VO2max 6 × 4 min | Renfo A — Bas du corps · force explosive + Natation — allure & seuil | Renfo B — Haut du corps & gainage | Repos | Sortie longue 5 h — répétition Volcanique (solo + Pol) |
-| **S13** (29 mars) | Éveil 1 — Mobilité & activation + Récupération active | Éveil 3 — Étirements longs (assouplissement) | Éveil 2 — Mobilité douce & thoracique + Test CP 3 + 12 min (Rouvy, mode Slope) | Renfo A — version allégée + Natation — semaine allégée | Renfo B — version allégée | Repos | Sortie longue 2h30 (solo + Pol) |
+| **S9** (1 mars) | A — Éveil musculaire + Endurance + vélocité | B — Assouplissement | C — Renforcement nageur + Test CP 3 + 12 min (Rouvy, mode Slope) | D — Musculation bas du corps + Natation — allure & seuil | E — Musculation haut du corps | Repos | Sortie longue 3 h — reprise post-ski (solo + Pol) |
+| **S10** (8 mars) | A — Éveil musculaire + Seuil continu 2 × 20 min | B — Assouplissement | C — Renforcement nageur + VO2max 6 × 4 min | D — Musculation bas du corps + Natation — allure & seuil | E — Musculation haut du corps | Samedi : sortie Z2 2 h (doublé) | Sortie longue 4 h — solo spécifique + Pol |
+| **S11** (15 mars) | A — Éveil musculaire + Over-unders 3 × 12 min | B — Assouplissement | C — Renforcement nageur + Force-endurance en montée + vélocité | D — Musculation bas du corps + Natation — allure & seuil | E — Musculation haut du corps | Repos | Sortie longue 4h30 — solo spécifique + Pol |
+| **S12** (22 mars) | A — Éveil musculaire + Seuil continu 2 × 20 min | B — Assouplissement | C — Renforcement nageur + VO2max 6 × 4 min | D — Musculation bas du corps + Natation — allure & seuil | E — Musculation haut du corps | Repos | Sortie longue 5 h — répétition Volcanique (solo + Pol) |
+| **S13** (29 mars) | A — Éveil musculaire (allégée) + Récupération active | B — Assouplissement (allégée) | C — Renforcement nageur (allégée) + Test CP 3 + 12 min (Rouvy, mode Slope) | D — Musculation bas du corps (allégée) + Natation — semaine allégée | E — Musculation haut du corps (allégée) | Repos | Sortie longue 2h30 (solo + Pol) |
 
 ## Bibliothèque des séances
 
@@ -346,72 +347,290 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - Éducatifs + jambes avec palmes — 30 min · _Rien d'intense, uniquement la qualité du geste_
 - Retour au calme — 15 min
 
-### Renforcement
+## Renfo du matin (programme nage & vélo)
 
-**Renfo A — Bas du corps · endurance de force** — 45 min
+Cinq séances de 30 min, du lundi au vendredi. Lundi 4 janvier : tests à la place de la séance A. Semaines allégées (S4, S13) : environ 20 min. Semaine de ski (S8) : mobilité 15 min le soir. Le programme complet dure 16 semaines, jusqu'au 23 avril ; ce plan couvre les semaines 1 à 13.
 
-- Activation — 6 min · _Corde à sauter ou vélo souple, mobilité des hanches_
-- Bas du corps 3 × 12 — 18 min · _Squat gobelet · Fentes arrière · Hip thrust · Mollets sur une jambe_
-- Ischios : Nordic 2 × 5 — 6 min · _Descente contrôlée, amplitude progressive_
-- Gainage lombo-pelvien 3 tours — 15 min · _Dead bug 10 · Bird dog 10/côté · Planche latérale 30 s/côté · Pallof press 10/côté_
+### Phase 1 — Apprentissage
 
-**Renfo A — Bas du corps · force** — 45 min
+Poids du corps, 2 séries, tempo lent (3 s à la descente). Tu termines chaque série en pouvant en faire encore 4 (RIR 4). Priorité absolue : la technique. Étirements tenus 20-30 s.
 
-- Activation — 6 min · _Mobilité + 2 séries légères_
-- Force 4 × 6, charge lourde — 22 min · _Squat ou soulevé de terre jambes tendues · Fentes bulgares · Step-up chargé. Récup 2 min_
-- Ischios : Nordic 3 × 5 — 7 min
-- Gainage anti-rotation 3 tours — 10 min · _Pallof press · Planche latérale avec élévation de jambe · Pont fessier unilatéral 10/côté_
+**Charge :** Aucune ou très légère (bouteille d'eau, élastique léger).
 
-**Renfo A — Bas du corps · force explosive** — 45 min
+**A — Éveil musculaire** · _Réveiller les fessiers et le tronc, mobiliser les articulations. Léger : séance de qualité vélo le soir._
 
-- Activation — 6 min
-- Force 3 × 5 + pliométrie — 20 min · _Squat lourd 3 × 5 en contraste avec 6 squats sautés · Fentes bulgares 3 × 6 · Step-up explosif_
-- Ischios : Nordic 3 × 5 — 7 min
-- Gainage 3 tours — 12 min · _Dead bug · Bird dog · Planche latérale 40 s_
+| Exercice | S2 | S3 | S4 | Consigne (début de phase) |
+|---|---|---|---|---|
+| Réveil articulaire | 3 min | 3 min | 3 min |  |
+| Chat-vache | 8 rép. | 8 rép. | 8 rép. |  |
+| Balanciers de jambes | 10/côté | 10/côté | 10/côté | avant-arrière puis latéral |
+| Moulinets de bras | 20 rép. | 20 rép. | 20 rép. | 10 avant + 10 arrière |
+| Pont fessier | 2 × 12 | 2 × 14 | 10 rép. |  |
+| Coquillage à l'élastique | 2 × 11/côté | 2 × 12/côté | 10/côté | bande légère si facile |
+| Marche latérale à l'élastique | 2 × 10 pas/côté | 2 × 12 pas/côté | 8 pas/côté | bande légère au-dessus des genoux |
+| Squat au poids du corps | 2 × 10 | 2 × 12 | 8 rép. | descente 3 s |
+| Planche ventrale | 2 × 25 s | 2 × 30 s | 20 s | genoux au sol si besoin |
+| Bird dog | 2 × 7/côté | 2 × 8/côté | 6/côté |  |
+| Respiration abdominale | 2 min | 2 min | 2 min |  |
 
-**Renfo A — version allégée** — 30 min
+**B — Assouplissement** · _Étirements tenus, au calme. Rendre de l'amplitude aux hanches, aux épaules et aux chevilles._
 
-- Activation — 6 min
-- Bas du corps au poids du corps 2 × 10 — 12 min · _Squat · Fentes · Pont fessier_
-- Gainage 2 tours — 12 min · _Dead bug · Bird dog · Planche latérale_
+| Exercice | S1 | S2 | S3 | S4 | Consigne (début de phase) |
+|---|---|---|---|---|---|
+| Rouleau de massage | 5 min | 5 min | 5 min | 5 min |  |
+| Fente basse (psoas) | 2 × 25 s/côté | 2 × 30 s/côté | 2 × 35 s/côté | 25 s/côté |  |
+| Quadriceps allongé | 2 × 25 s/côté | 2 × 30 s/côté | 2 × 35 s/côté | 25 s/côté |  |
+| Ischios à la sangle | 2 × 25 s/côté | 2 × 30 s/côté | 2 × 35 s/côté | 25 s/côté |  |
+| Pigeon | 30 s/côté | 35 s/côté | 40 s/côté | 30 s/côté | version allongée sur le dos |
+| Papillon | 30 s | 35 s | 40 s | 30 s |  |
+| Mollets au mur | 25 s/côté | 30 s/côté | 35 s/côté | 25 s/côté | chaque position |
+| Posture de l'enfant bras allongés | 2 × 30 s | 2 × 35 s | 2 × 40 s | 30 s |  |
+| Pectoraux à la porte | 30 s/côté | 35 s/côté | 40 s/côté | 30 s/côté |  |
+| Torsion allongée | 30 s/côté | 35 s/côté | 40 s/côté | 30 s/côté |  |
+| Assis sur les talons (chevilles) | 2 × 20 s | 2 × 25 s | 2 × 30 s | 20 s | coussin entre fesses et talons |
+| Respiration abdominale | 2 min | 2 min | 2 min | 2 min |  |
 
-**Renfo B — Haut du corps & gainage** — 30 min
+**C — Renforcement nageur** · _Gainage, épaules et mobilité du haut du dos. Pas de jambes lourdes : séance de qualité vélo le soir._
 
-- Haut du corps 3 tours — 18 min · _Tirage élastique ou rowing · Pompes · Rotation externe d'épaule · Y-T-W_
-- Gainage des épaules — 8 min · _Planche avec touchers d'épaule · Planche latérale_
-- Mobilité des épaules — 4 min
+| Exercice | S1 | S2 | S3 | S4 | Consigne (début de phase) |
+|---|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min | 2 min |  |
+| Chat-vache | 8 rép. | 8 rép. | 8 rép. | 8 rép. |  |
+| Livre ouvert (open book) | 2 × 6/côté | 2 × 7/côté | 2 × 8/côté | 6/côté |  |
+| Passages d'épaules au bâton | 2 × 8 | 2 × 9 | 2 × 10 | 8 rép. | mains très écartées |
+| Y-T-W | 2 × 4 | 2 × 5 | 2 × 6 | 4 rép. | sans charge |
+| Rotation externe à l'élastique | 2 × 10/côté | 2 × 12/côté | 2 × 14/côté | 10/côté | élastique très léger |
+| Dead bug | 2 × 6/côté | 2 × 7/côté | 2 × 8/côté | 6/côté | version jambes seules si besoin |
+| Planche latérale | 2 × 15 s/côté | 2 × 20 s/côté | 2 × 25 s/côté | 15 s/côté | genoux au sol |
+| Battements de jambes au sol | 2 × 15 s | 2 × 20 s | 2 × 25 s | 15 s |  |
+| Respiration abdominale | 2 min | 2 min | 2 min | 2 min |  |
 
-**Renfo B — version allégée** — 20 min
+**D — Musculation bas du corps** · _Force des jambes et de la chaîne arrière. Les exercices sont enchaînés par paires pour tenir en 30 min._
 
-- Haut du corps 2 tours — 12 min · _Tirage élastique · Rotation externe · Y-T-W_
-- Gainage — 8 min
+| Exercice | S1 | S2 | S3 | S4 | Consigne (début de phase) |
+|---|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min | 2 min |  |
+| Pont fessier | 10 rép. | 10 rép. | 10 rép. | 10 rép. |  |
+| Squat au poids du corps | 10 rép. | 10 rép. | 10 rép. | 10 rép. |  |
+| Squat gobelet | 2 × 10 | 2 × 11 | 2 × 12 | 10 rép. | sans charge, bras devant |
+| Fente arrière | 2 × 6/côté | 2 × 7/côté | 2 × 8/côté | 6/côté | sans charge, main au mur |
+| Hip thrust | 2 × 10 | 2 × 12 | 2 × 14 | 10 rép. | sans charge |
+| Soulevé de terre roumain | 2 × 8 | 2 × 9 | 2 × 10 | 8 rép. | bâton le long des cuisses |
+| Mollets debout | 2 × 12 | 2 × 14 | 2 × 16 | 12 rép. | deux pieds, au sol |
+| Pont ischios sur talons | 2 × 6 | 2 × 7 | 2 × 8 | 6 rép. | deux jambes |
+| Fente basse (psoas) | 30 s/côté | 30 s/côté | 30 s/côté | 30 s/côté | retour au calme |
 
-### Éveils & assouplissement
+**E — Musculation haut du corps** · _Dos, épaules et tirage spécifique au crawl, plus gainage._
 
-**Éveil 1 — Mobilité & activation** — 18 min
+| Exercice | S1 | S2 | S3 | S4 | Consigne (début de phase) |
+|---|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min | 2 min |  |
+| Moulinets de bras | 20 rép. | 20 rép. | 20 rép. | 20 rép. | 10 avant + 10 arrière |
+| Passages d'épaules au bâton | 8 rép. | 8 rép. | 8 rép. | 8 rép. |  |
+| Rowing un bras | 2 × 10/côté | 2 × 11/côté | 2 × 12/côté | 10/côté | bouteille 1,5 L ou haltère 4 kg |
+| Pompes | 2 × 6 | 2 × 7 | 2 × 8 | 6 rép. | inclinées sur une table |
+| Tirage bras tendus à l'élastique | 2 × 10 | 2 × 12 | 2 × 14 | 10 rép. | élastique léger |
+| Face pull à l'élastique | 2 × 10 | 2 × 12 | 2 × 14 | 10 rép. | élastique léger |
+| Planche ventrale | 2 × 20 s | 2 × 25 s | 2 × 30 s | 20 s | genoux au sol si besoin |
+| Planche latérale | 15 s/côté | 20 s/côté | 25 s/côté | 15 s/côté | genoux au sol |
+| Pectoraux à la porte | 30 s/côté | 30 s/côté | 30 s/côté | 30 s/côté |  |
+| Posture de l'enfant bras allongés | 40 s | 40 s | 40 s | 40 s |  |
 
-- Réveil articulaire — 5 min · _Chevilles, genoux, hanches, épaules en cercles_
-- Activation des fessiers — 6 min · _Pont fessier 15, clamshell 12/côté, marche latérale à l'élastique_
-- Gainage court — 5 min · _Planche 30 s, dead bug 10, bird dog 8/côté_
-- Respiration — 2 min · _Respiration abdominale, 6 cycles lents_
+### Phase 2 — Consolidation
 
-**Éveil 2 — Mobilité douce & thoracique** — 15 min
+Passage à 3 séries sur les exercices clés, premières charges légères et élastiques. RIR 3. Étirements 30-45 s. S8 = semaine de ski : mobilité seulement.
 
-- Colonne — 5 min · _Chat-vache, open book 8/côté_
-- Épaules (crawl) — 6 min · _Rotations au bâton, étirement des grands dorsaux, Y-T-W sans charge_
-- Hanches — 4 min · _90/90 lent, fente basse avec rotation_
+**Charge :** Haltère 6-8 kg, mini-bande légère, élastique léger à moyen.
 
-**Éveil 3 — Étirements longs (assouplissement)** — 25 min
+**A — Éveil musculaire** · _Réveiller les fessiers et le tronc, mobiliser les articulations. Léger : séance de qualité vélo le soir._
 
-- Rouleau de massage — 5 min · _Quadriceps, fessiers, mollets, dos_
-- Psoas & quadriceps — 6 min · _Fente basse 45 s/côté, quadriceps allongé 45 s/côté_
-- Ischios & fessiers — 6 min · _Ischios à l'élastique, pigeon 60 s/côté_
-- Adducteurs & mollets — 4 min
-- Dos & épaules — 4 min · _Posture de l'enfant, étirement pectoraux au mur_
+| Exercice | S5 | S6 | S7 | Consigne (début de phase) |
+|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min |  |
+| Chat-vache | 8 rép. | 8 rép. | 8 rép. |  |
+| Balanciers de jambes | 10/côté | 10/côté | 10/côté |  |
+| Moulinets de bras | 20 rép. | 20 rép. | 20 rép. |  |
+| Ver de terre (inchworm) | 2 × 3 | 2 × 4 | 2 × 5 |  |
+| Pont fessier | 2 × 12 | 2 × 14 | 2 × 16 | pause 2 s en haut |
+| Coquillage à l'élastique | 2 × 12/côté | 2 × 13/côté | 2 × 14/côté | bande légère |
+| Marche latérale à l'élastique | 2 × 10 pas/côté | 2 × 12 pas/côté | 2 × 14 pas/côté | bande au-dessus des genoux |
+| Squat au poids du corps | 2 × 10 | 2 × 12 | 2 × 14 | descente 3 s |
+| Planche ventrale | 2 × 30 s | 2 × 35 s | 2 × 40 s | pieds au sol |
+| Bird dog | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté |  |
+| Respiration abdominale | 2 min | 2 min | 2 min |  |
 
-**Mobilité 10 min (après ski)** — 10 min
+**B — Assouplissement** · _Étirements tenus, au calme. Rendre de l'amplitude aux hanches, aux épaules et aux chevilles._
 
-- Hanches, dos, mollets — 10 min · _Psoas, quadriceps, mollets, dos_
+| Exercice | S5 | S6 | S7 | Consigne (début de phase) |
+|---|---|---|---|---|
+| Rouleau de massage | 4 min | 4 min | 4 min |  |
+| Fente basse (psoas) | 2 × 35 s/côté | 2 × 40 s/côté | 2 × 45 s/côté |  |
+| Quadriceps allongé | 2 × 35 s/côté | 2 × 40 s/côté | 2 × 45 s/côté |  |
+| Ischios à la sangle | 2 × 35 s/côté | 2 × 40 s/côté | 2 × 45 s/côté |  |
+| Pigeon | 40 s/côté | 45 s/côté | 50 s/côté | pigeon au sol si possible |
+| Papillon | 40 s | 45 s | 50 s |  |
+| Mollets au mur | 30 s/côté | 35 s/côté | 40 s/côté | chaque position |
+| Posture de l'enfant bras allongés | 2 × 35 s | 2 × 40 s | 2 × 45 s |  |
+| Pectoraux à la porte | 40 s/côté | 45 s/côté | 50 s/côté |  |
+| Torsion allongée | 35 s/côté | 40 s/côté | 45 s/côté |  |
+| Assis sur les talons (chevilles) | 2 × 30 s | 2 × 35 s | 2 × 40 s |  |
+| Respiration abdominale | 1 min | 1 min | 1 min |  |
+
+**C — Renforcement nageur** · _Gainage, épaules et mobilité du haut du dos. Pas de jambes lourdes : séance de qualité vélo le soir._
+
+| Exercice | S5 | S6 | S7 | Consigne (début de phase) |
+|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min |  |
+| Livre ouvert (open book) | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté |  |
+| Passages d'épaules au bâton | 2 × 10 | 2 × 10 | 2 × 10 | mains un peu moins écartées |
+| Y-T-W | 2 × 5 | 2 × 6 | 2 × 7 | sans charge |
+| Rotation externe à l'élastique | 2 × 12/côté | 2 × 14/côté | 2 × 16/côté | élastique léger |
+| Dead bug | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté |  |
+| Planche latérale | 2 × 20 s/côté | 2 × 25 s/côté | 2 × 30 s/côté | pieds superposés si possible |
+| Position banane (hollow hold) | 2 × 15 s | 2 × 20 s | 2 × 25 s | genoux fléchis |
+| Battements de jambes au sol | 2 × 20 s | 2 × 25 s | 2 × 30 s |  |
+| Nageur au sol | 2 × 6 | 2 × 7 | 2 × 8 |  |
+| Respiration abdominale | 1 min | 1 min | 1 min |  |
+
+**D — Musculation bas du corps** · _Force des jambes et de la chaîne arrière. Les exercices sont enchaînés par paires pour tenir en 30 min._
+
+| Exercice | S5 | S6 | S7 | Consigne (début de phase) |
+|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min |  |
+| Pont fessier | 10 rép. | 10 rép. | 10 rép. |  |
+| Squat au poids du corps | 10 rép. | 10 rép. | 10 rép. |  |
+| Squat gobelet | 3 × 10 | 3 × 11 | 3 × 12 | 6-8 kg |
+| Fente arrière | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté | 2 × 4 kg |
+| Hip thrust | 3 × 10 | 3 × 12 | 3 × 14 | 6-8 kg |
+| Soulevé de terre roumain | 2 × 10 | 2 × 11 | 2 × 12 | 2 × 6 kg |
+| Mollets debout | 2 × 10/côté | 2 × 11/côté | 2 × 12/côté | une jambe, sur marche |
+| Pont ischios sur talons | 2 × 8 | 2 × 9 | 2 × 10 | deux jambes, pause 2 s |
+| Fente basse (psoas) | 30 s/côté | 30 s/côté | 30 s/côté | retour au calme |
+
+**E — Musculation haut du corps** · _Dos, épaules et tirage spécifique au crawl, plus gainage._
+
+| Exercice | S5 | S6 | S7 | Consigne (début de phase) |
+|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min |  |
+| Moulinets de bras | 20 rép. | 20 rép. | 20 rép. | 10 avant + 10 arrière |
+| Passages d'épaules au bâton | 8 rép. | 8 rép. | 8 rép. |  |
+| Rowing un bras | 3 × 10/côté | 3 × 11/côté | 3 × 12/côté | 6-8 kg |
+| Pompes | 3 × 6 | 3 × 7 | 3 × 8 | inclinées sur banc (~45 cm) |
+| Tirage bras tendus à l'élastique | 2 × 12 | 2 × 14 | 2 × 16 | élastique léger |
+| Traction crawl à l'élastique | 2 × 16 | 2 × 20 | 2 × 24 | élastique léger, bras alternés |
+| Face pull à l'élastique | 2 × 12 | 2 × 14 | 2 × 16 | élastique léger |
+| Planche avec touchers d'épaule | 2 × 6/côté | 2 × 7/côté | 2 × 8/côté | pieds écartés, genoux au sol si besoin |
+| Planche latérale | 25 s/côté | 30 s/côté | 35 s/côté |  |
+| Pectoraux à la porte | 30 s/côté | 30 s/côté | 30 s/côté |  |
+| Posture de l'enfant bras allongés | 30 s | 30 s | 30 s |  |
+
+### Phase 3 — Développement
+
+Exercices sur une jambe (bulgare, step-up), Nordic assisté, charges modérées. RIR 2-3. En musculation, les répétitions restent fixes : on augmente la charge (+1 à 2 kg) dès que toutes les séries passent avec RIR 3. Étirements 45-60 s avec contracter-relâcher. S13 allégée.
+
+**Charge :** Haltère 10-14 kg (squat), 2 × 8-10 kg (soulevé de terre), élastique moyen.
+
+**A — Éveil musculaire** · _Réveiller les fessiers et le tronc, mobiliser les articulations. Léger : séance de qualité vélo le soir._
+
+| Exercice | S9 | S10 | S11 | S12 | S13 | Consigne (début de phase) |
+|---|---|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min | 2 min | 2 min |  |
+| Chat-vache | 8 rép. | 8 rép. | 8 rép. | 8 rép. | 8 rép. |  |
+| Balanciers de jambes | 12/côté | 12/côté | 12/côté | 12/côté | 12/côté |  |
+| Moulinets de bras | 20 rép. | 20 rép. | 20 rép. | 20 rép. | 20 rép. |  |
+| Ver de terre (inchworm) | 2 × 4 | 2 × 4 | 2 × 4 | 2 × 4 | 4 rép. |  |
+| Pont fessier | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté | 2 × 11/côté | 8/côté | pont sur une jambe |
+| Coquillage à l'élastique | 2 × 15/côté | 2 × 16/côté | 2 × 17/côté | 2 × 18/côté | 15/côté | bande moyenne |
+| Marche latérale à l'élastique | 2 × 10 pas/côté | 2 × 12 pas/côté | 2 × 14 pas/côté | 2 × 16 pas/côté | 10 pas/côté | bande aux chevilles |
+| Squat au poids du corps | 2 × 10 | 2 × 11 | 2 × 12 | 2 × 13 | 10 rép. | pause 2 s en bas |
+| Planche ventrale | 2 × 40 s | 2 × 45 s | 2 × 50 s | 2 × 55 s | 40 s |  |
+| Bird dog | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté | 2 × 11/côté | 8/côté | tenue 3 s |
+| Respiration abdominale | 1 min | 1 min | 1 min | 1 min | 1 min |  |
+
+**B — Assouplissement** · _Étirements tenus, au calme. Rendre de l'amplitude aux hanches, aux épaules et aux chevilles._
+
+| Exercice | S9 | S10 | S11 | S12 | S13 | Consigne (début de phase) |
+|---|---|---|---|---|---|---|
+| Rouleau de massage | 3 min | 3 min | 3 min | 3 min | 3 min |  |
+| Fente basse (psoas) | 2 × 45 s/côté | 2 × 50 s/côté | 2 × 55 s/côté | 2 × 60 s/côté | 45 s/côté | bras levé + inclinaison |
+| Quadriceps allongé | 2 × 40 s/côté | 2 × 45 s/côté | 2 × 50 s/côté | 2 × 55 s/côté | 40 s/côté | contracter 5 s, relâcher, gagner |
+| Ischios à la sangle | 2 × 40 s/côté | 2 × 45 s/côté | 2 × 50 s/côté | 2 × 55 s/côté | 40 s/côté | contracter 5 s, relâcher, gagner |
+| Pigeon | 50 s/côté | 55 s/côté | 60 s/côté | 65 s/côté | 50 s/côté | pigeon au sol |
+| Papillon | 50 s | 55 s | 60 s | 65 s | 50 s |  |
+| Mollets au mur | 35 s/côté | 40 s/côté | 45 s/côté | 50 s/côté | 35 s/côté | chaque position |
+| Posture de l'enfant bras allongés | 2 × 40 s | 2 × 45 s | 2 × 50 s | 2 × 55 s | 40 s |  |
+| Pectoraux à la porte | 45 s/côté | 50 s/côté | 55 s/côté | 60 s/côté | 45 s/côté |  |
+| Torsion allongée | 40 s/côté | 45 s/côté | 50 s/côté | 55 s/côté | 40 s/côté |  |
+| Assis sur les talons (chevilles) | 2 × 35 s | 2 × 40 s | 2 × 45 s | 2 × 50 s | 35 s | genoux légèrement soulevés |
+| Respiration abdominale | 1 min | 1 min | 1 min | 1 min | 1 min |  |
+
+**C — Renforcement nageur** · _Gainage, épaules et mobilité du haut du dos. Pas de jambes lourdes : séance de qualité vélo le soir._
+
+| Exercice | S9 | S10 | S11 | S12 | S13 | Consigne (début de phase) |
+|---|---|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min | 2 min | 2 min |  |
+| Livre ouvert (open book) | 2 × 8/côté | 2 × 8/côté | 2 × 8/côté | 2 × 8/côté | 8/côté | tenue 3 s |
+| Passages d'épaules au bâton | 2 × 10 | 2 × 10 | 2 × 10 | 2 × 10 | 10 rép. | mains plus serrées |
+| Y-T-W | 2 × 5 | 2 × 6 | 2 × 7 | 2 × 8 | 5 rép. | haltères 0,5-1 kg |
+| Rotation externe à l'élastique | 2 × 12/côté | 2 × 13/côté | 2 × 14/côté | 2 × 15/côté | 12/côté | élastique moyen |
+| Dead bug | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté | 2 × 11/côté | 8/côté | jambe à 10 cm du sol |
+| Planche latérale | 2 × 30 s/côté | 2 × 35 s/côté | 2 × 40 s/côté | 2 × 45 s/côté | 30 s/côté | pieds superposés |
+| Pallof press | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté | 2 × 11/côté | 8/côté | tenue 2 s |
+| Position banane (hollow hold) | 2 × 20 s | 2 × 25 s | 2 × 30 s | 2 × 35 s | 20 s | une jambe tendue |
+| Battements de jambes au sol | 2 × 25 s | 2 × 30 s | 2 × 35 s | 2 × 40 s | 25 s | battements plus rapides |
+| Respiration abdominale | 1 min | 1 min | 1 min | 1 min | 1 min |  |
+
+**D — Musculation bas du corps** · _Force des jambes et de la chaîne arrière. Les exercices sont enchaînés par paires pour tenir en 30 min._
+
+| Exercice | S9 | S10 | S11 | S12 | S13 | Consigne (début de phase) |
+|---|---|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min | 2 min | 2 min |  |
+| Pont fessier | 10 rép. | 10 rép. | 10 rép. | 10 rép. | 10 rép. |  |
+| Squat au poids du corps | 10 rép. | 10 rép. | 10 rép. | 10 rép. | 10 rép. |  |
+| Squat gobelet | 3 × 10 | 3 × 10 | 3 × 10 | 3 × 10 | 2 × 10 | 10-14 kg, RIR 2-3 |
+| Squat bulgare | 3 × 8/côté | 3 × 8/côté | 3 × 8/côté | 3 × 8/côté | 2 × 8/côté | poids du corps puis 2 × 4 kg |
+| Hip thrust | 3 × 10 | 3 × 10 | 3 × 10 | 3 × 10 | 2 × 10 | 12-16 kg |
+| Soulevé de terre roumain | 3 × 10 | 3 × 10 | 3 × 10 | 3 × 10 | 2 × 10 | 2 × 8-10 kg |
+| Nordic assisté | 2 × 3 | 2 × 4 | 2 × 5 | 2 × 6 | 3 rép. | amplitude partielle |
+| Mollets debout | 2 × 12/côté | 2 × 12/côté | 2 × 12/côté | 2 × 12/côté | 12/côté | une jambe, haltère 6-8 kg |
+| Fente basse (psoas) | 30 s/côté | 30 s/côté | 30 s/côté | 30 s/côté | 30 s/côté | retour au calme |
+
+**E — Musculation haut du corps** · _Dos, épaules et tirage spécifique au crawl, plus gainage._
+
+| Exercice | S9 | S10 | S11 | S12 | S13 | Consigne (début de phase) |
+|---|---|---|---|---|---|---|
+| Réveil articulaire | 2 min | 2 min | 2 min | 2 min | 2 min |  |
+| Moulinets de bras | 20 rép. | 20 rép. | 20 rép. | 20 rép. | 20 rép. | 10 avant + 10 arrière |
+| Passages d'épaules au bâton | 8 rép. | 8 rép. | 8 rép. | 8 rép. | 8 rép. |  |
+| Rowing un bras | 3 × 10/côté | 3 × 10/côté | 3 × 10/côté | 3 × 10/côté | 2 × 10/côté | 10-12 kg |
+| Pompes | 3 × 8 | 3 × 9 | 3 × 10 | 3 × 11 | 2 × 8 | banc bas, puis sol |
+| Tirage bras tendus à l'élastique | 3 × 12 | 3 × 13 | 3 × 14 | 3 × 15 | 2 × 12 | élastique moyen |
+| Traction crawl à l'élastique | 3 × 20 | 3 × 22 | 3 × 24 | 3 × 26 | 2 × 20 | élastique moyen, coude haut |
+| Face pull à l'élastique | 2 × 12 | 2 × 13 | 2 × 14 | 2 × 15 | 12 rép. | élastique moyen |
+| Planche avec touchers d'épaule | 2 × 8/côté | 2 × 9/côté | 2 × 10/côté | 2 × 11/côté | 8/côté |  |
+| Pectoraux à la porte | 30 s/côté | 30 s/côté | 30 s/côté | 30 s/côté | 30 s/côté |  |
+| Posture de l'enfant bras allongés | 30 s | 30 s | 30 s | 30 s | 30 s |  |
+
+### Mobilité après le ski (S8)
+
+- Fente basse (psoas) — 40 s/côté
+- Quadriceps allongé — 40 s/côté
+- Ischios à la sangle — 40 s/côté
+- Mollets au mur — 30 s/côté · _chaque position_
+- Pigeon — 40 s/côté · _version allongée_
+- Posture de l'enfant bras allongés — 45 s
+- Torsion allongée — 30 s/côté
+- Respiration abdominale — 2 min
+
+### Tests de renfo (lundi 4 janvier et vendredi 23 avril)
+
+- **Planche ventrale** (s) : Sur les avant-bras, pieds au sol. Chronométrer jusqu'à la perte de l'alignement (bassin qui tombe ou monte).
+- **Planche latérale (G / D)** (s) : Pieds superposés (ou genoux au sol au départ : le noter). Arrêt quand la hanche descend.
+- **Pompes** (répétitions) : Nombre de pompes propres d'affilée. Noter le support (mur, table, banc, sol) pour refaire le test au même niveau.
+- **Chaise contre le mur** (s) : Dos au mur, cuisses horizontales, genoux à 90°. Arrêt quand l'angle n'est plus tenu.
+- **Flexion avant assis** (cm) : Assis jambes tendues, pieds contre une boîte. Distance entre le bout des doigts et les orteils (négatif si les doigts n'atteignent pas les orteils). Après échauffement.
+- **Passage d'épaules au bâton** (cm) : Écartement minimal des mains (entre les index) permettant de passer le bâton devant-derrière bras tendus.
+- **Genou-mur (cheville G / D)** (cm) : Face au mur, en fente, le genou touche le mur talon au sol. Distance maximale orteil-mur.
 
 ---
-_Document généré depuis `plan.js` (node build-doc.js). Application de suivi : index.html._
+_Document généré depuis `plan.js` et `renfo.js` (node build-doc.js). Application de suivi : index.html._

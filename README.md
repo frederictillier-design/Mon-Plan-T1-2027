@@ -3,6 +3,7 @@
 Application web statique (GitHub Pages) pour :
 
 - **présenter le plan** : 13 semaines, du 4 janvier au 4 avril 2027, avec les cibles en watts calculées à partir de la FTP, puis de la puissance critique (CP / W′) après le test du 13/01 ;
+- **faire le renfo du matin** : programme nage & vélo, 5 séances de 30 min par semaine, avec doses et consignes par exercice ;
 - **suivre les séances** : statut, durée, watts moyens/NP, FC, cadence, RPE, sensations, commentaire ;
 - **suivre le volume 2027** : km et D+ par séance ou par relevé mensuel Strava, comparés aux objectifs (7 500 km, 110 000 m) ;
 - **suivre la dépense active** : minimum 800 kcal par jour, moyenne de janvier au-delà de 1 000 kcal ;
@@ -17,6 +18,7 @@ Installable sur iPhone et PC : Partager → « Sur l'écran d'accueil », ou ic�
 | Fichier | Rôle |
 |---|---|
 | `plan.js` | **Source unique du plan** (séances, semaines, blocs) |
+| `renfo.js` | Séances de renfo du matin, semaines 1 à 13, lues par `plan.js` |
 | `index.html`, `app.js`, `app.css` | Application |
 | `build-doc.js` | Génère `PLAN.md` à partir de `plan.js` (`node build-doc.js 288`) |
 | `sw.js`, `manifest.webmanifest`, `icon*` | Mode hors ligne et installation |
