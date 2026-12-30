@@ -46,14 +46,32 @@ Au moins 800 kcal actives chaque jour, en plus de la dépense au repos, et une m
 
 | Période | Moyenne estimée |
 |---|---|
-| 1-3 janv. | ~830 kcal/j |
-| S1 | ~1020 kcal/j |
-| S2 | ~1125 kcal/j |
-| S3 | ~1110 kcal/j |
-| S4 (allégée) | ~870 kcal/j |
-| Janvier | ~1010 kcal/j |
+| 1-3 janv. | ~800 kcal/j |
+| S1 | ~1130 kcal/j |
+| S2 | ~1280 kcal/j |
+| S3 | ~1260 kcal/j |
+| S4 (allégée) | ~990 kcal/j |
+| Janvier | ~1130 kcal/j |
 
-_Estimation avec les séances prévues, chaque jour creux étant complété jusqu'à 800 kcal. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier._
+Objectif du jour = séances prévues + environ 300 kcal d'activité courante, avec un minimum de 800 kcal.
+
+| Sem. | Lun | Mar | Mer | Jeu | Ven | Sam | Dim | Total kcal |
+|---|---|---|---|---|---|---|---|---|
+| S1 | 1320 | 800 | 1360 | 1050 | 800 | 800 | 1810 | 7940 |
+| S2 | 1190 | 800 | 1250 | 1050 | 800 | 1610 | 2230 | 8930 |
+| S3 | 1410 | 800 | 1360 | 1050 | 800 | 800 | 2600 | 8820 |
+| S4 | 940 | 800 | 1220 | 900 | 800 | 800 | 1470 | 6930 |
+| S5 | 1340 | 800 | 1210 | 1050 | 800 | 800 | 2600 | 8600 |
+| S6 | 1410 | 800 | 1290 | 1050 | 800 | 1610 | 2940 | 9900 |
+| S7 | 1420 | 800 | 1290 | 1050 | 800 | 800 | 1050 | 7210 |
+| S8 | 1080 | 1080 | 1080 | 1080 | 1080 | 800 | 1470 | 7670 |
+| S9 | 1190 | 800 | 1250 | 1050 | 800 | 800 | 2170 | 8060 |
+| S10 | 1490 | 800 | 1410 | 1050 | 800 | 1610 | 2900 | 10060 |
+| S11 | 1420 | 800 | 1400 | 1050 | 800 | 800 | 3260 | 9530 |
+| S12 | 1490 | 800 | 1410 | 1050 | 800 | 800 | 3630 | 9980 |
+| S13 | 940 | 800 | 1220 | 900 | 800 | 800 | 1810 | 7270 |
+
+_Séances vélo : watts cibles × durée, avec le même rapport kcal/travail que tes séances Rouvy sur Strava. Natation, renfo et ski : moyennes de tes séances 2026. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier avec ta montre._
 
 ## Volume 2027
 
@@ -150,142 +168,142 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 
 ### Vélo
 
-**Sweet spot 3 × 12 min** — 1h15
+**Sweet spot 3 × 12 min** — 1h15 · ~910 kcal · 32 km · 440 m D+
 
 - Échauffement progressif — 15 min — **144–202 W** (50–70 %) — 85-95 rpm · _3 accélérations de 10 s à 110 rpm_
 - 3 × 12 min sweet spot — 46 min — **253–265 W** (88–92 %) — 85-95 rpm · _Récup 5 min à 55 % entre les blocs_
 - Z2 + retour au calme — 14 min — **144–187 W** (50–65 %) — 90 rpm
 
-**Sweet spot 2 × 20 min** — 1h20
+**Sweet spot 2 × 20 min** — 1h20 · ~1000 kcal · 35 km · 470 m D+
 
 - Échauffement progressif — 15 min — **144–202 W** (50–70 %) — 85-95 rpm · _2 × 1 min à 100 %_
 - 2 × 20 min sweet spot — 46 min — **253–271 W** (88–94 %) — 85-95 rpm · _Récup 6 min à 55 %_
 - Z2 + retour au calme — 19 min — **158–196 W** (55–68 %) — 90 rpm
 
-**Seuil 4 × 8 min** — 1h15
+**Seuil 4 × 8 min** — 1h15 · ~930 kcal · 32 km · 440 m D+
 
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _3 accélérations de 10 s_
 - 4 × 8 min au seuil — 44 min — **276–294 W** (96–102 %) — 88-95 rpm · _Récup 4 min à 55 %_
 - Retour au calme — 16 min — **144–173 W** (50–60 %) — 90 rpm
 
-**Seuil 3 × 12 min** — 1h20
+**Seuil 3 × 12 min** — 1h20 · ~1000 kcal · 35 km · 470 m D+
 
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _2 × 1 min à 105 %_
 - 3 × 12 min au seuil — 48 min — **274–288 W** (95–100 %) — 88-95 rpm · _Récup 6 min à 55 %_
 - Retour au calme — 17 min — **144–173 W** (50–60 %) — 90 rpm
 
-**Seuil continu 2 × 20 min** — 1h25
+**Seuil continu 2 × 20 min** — 1h25 · ~1080 kcal · 37 km · 500 m D+
 
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _2 × 1 min à 105 %_
 - 2 × 20 min au seuil — 48 min — **274–288 W** (95–100 %) — 85-92 rpm · _Récup 8 min à 55 %. Position de grimpeur, buste stable_
 - Z2 + retour au calme — 22 min — **144–187 W** (50–65 %) — 90 rpm
 
-**Over-unders 3 × 12 min** — 1h20
+**Over-unders 3 × 12 min** — 1h20 · ~1010 kcal · 35 km · 470 m D+
 
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _3 accélérations de 10 s_
 - 3 × 12 min : (2 min à 95 % + 1 min à 105 %) × 4 — 48 min — **274–302 W** (95–105 %) — 85-95 rpm · _Récup 6 min à 55 %. Simule les relances en col_
 - Retour au calme — 17 min — **144–173 W** (50–60 %) — 90 rpm
 
-**VO2max 5 × 3 min** — 1h10
+**VO2max 5 × 3 min** — 1h10 · ~800 kcal · 30 km · 410 m D+
 
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _2 × 1 min à 105 %_
 - 5 × 3 min VO2max — 30 min — **317–331 W** (110–115 %) — 95-105 rpm · _Récup 3 min à 50 %_
 - Z2 — 15 min — **173–202 W** (60–70 %) — 90 rpm
 - Retour au calme — 10 min — **130–158 W** (45–55 %) — 90 rpm
 
-**VO2max 5 × 4 min** — 1h15
+**VO2max 5 × 4 min** — 1h15 · ~880 kcal · 32 km · 440 m D+
 
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _2 × 1 min à 105 %_
 - 5 × 4 min VO2max — 40 min — **311–331 W** (108–115 %) — 95-105 rpm · _Récup 4 min à 50 %_
 - Z2 + retour au calme — 20 min — **144–187 W** (50–65 %) — 90 rpm
 
-**VO2max 6 × 4 min** — 1h25
+**VO2max 6 × 4 min** — 1h25 · ~1000 kcal · 37 km · 500 m D+
 
 - Échauffement progressif — 15 min — **144–216 W** (50–75 %) — 85-95 rpm · _2 × 1 min à 105 %_
 - 6 × 4 min VO2max — 48 min — **311–331 W** (108–115 %) — 95-105 rpm · _Récup 4 min à 50 %_
 - Z2 + retour au calme — 22 min — **144–187 W** (50–65 %) — 90 rpm
 
-**Force-vélocité** — 1h25
+**Force-vélocité** — 1h25 · ~950 kcal · 37 km · 500 m D+
 
 - Échauffement progressif — 15 min — **144–202 W** (50–70 %) — 85-95 rpm
 - 5 × 5 min force à 55-60 rpm — 37 min — **230–245 W** (80–85 %) — 55-60 rpm · _Récup 3 min à 55 %. Buste immobile, pas de déhanchement_
 - 4 × 3 min tempo à 100 rpm — 20 min — **219–236 W** (76–82 %) — 100 rpm · _Récup 2 min. Bassin stable à haute cadence_
 - Retour au calme — 13 min — **144–173 W** (50–60 %) — 90 rpm
 
-**Force-endurance en montée + vélocité** — 1h25
+**Force-endurance en montée + vélocité** — 1h25 · ~990 kcal · 37 km · 500 m D+
 
 - Échauffement progressif — 15 min — **144–202 W** (50–70 %) — 85-95 rpm
 - 4 × 8 min à 88-92 % à 65-70 rpm — 44 min — **253–265 W** (88–92 %) — 65-70 rpm · _Récup 4 min. Cadence type « Rouvey » mais tenue au-dessus de 65_
 - 6 × 1 min à 110 rpm — 12 min — **202–230 W** (70–80 %) — 110 rpm · _Récup 1 min_
 - Retour au calme — 14 min — **144–173 W** (50–60 %) — 90 rpm
 
-**Endurance + vélocité** — 1h15
+**Endurance + vélocité** — 1h15 · ~780 kcal · 35 km · 310 m D+
 
 - Z2 continu — 1h — **173–207 W** (60–72 %) — 88-95 rpm · _6 × 1 min à 110 rpm, une toutes les 8 min_
 - Retour au calme — 15 min — **130–158 W** (45–55 %) — 90 rpm
 
-**Récupération active** — 1h
+**Récupération active** — 1h · ~570 kcal · 28 km · 250 m D+
 
 - Z1-Z2 souple — 1h — **144–187 W** (50–65 %) — 90-95 rpm · _Aucune intensité_
 
-**Vélo tranquille Z1** — 1h
+**Vélo tranquille Z1** — 1h · ~500 kcal · 28 km · 250 m D+
 
 - Z1 continu — 1h — **130–158 W** (45–55 %) — 85-95 rpm · _Aucune intensité. Compléter par de la marche pour atteindre 800 kcal actives_
 
-**Samedi : sortie Z2 2 h (doublé)** — 2h (extérieur si possible)
+**Samedi : sortie Z2 2 h (doublé)** — 2h · ~1310 kcal · 50 km · 450 m D+ (extérieur si possible)
 
 - Z2 régulier — 2h — **173–207 W** (60–72 %) — 85-95 rpm · _La veille de la sortie longue : apprendre à enchaîner. Home trainer : 1h30_
 
-**Sortie souple 2 h (avec Pol)** — 2h (extérieur si possible)
+**Sortie souple 2 h (avec Pol)** — 2h · ~1170 kcal · 48 km · 350 m D+ (extérieur si possible)
 
 - Solo — mise en route — 15 min — **158–187 W** (55–65 %) — 90 rpm · _Semaine allégée : aucune intensité_
 - Avec Pol — bas de Z2 — 1h45 — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 2h30 (solo + Pol)** — 2h30 (extérieur si possible)
+**Sortie longue 2h30 (solo + Pol)** — 2h30 · ~1510 kcal · 60 km · 600 m D+ (extérieur si possible)
 
 - Solo — Z2 — 40 min — **179–207 W** (62–72 %) — 85-95 rpm · _Home trainer si météo (2 h maximum)_
 - Avec Pol — bas de Z2 — 1h50 — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 3 h — solo tempo + Pol** — 3h (extérieur si possible)
+**Sortie longue 3 h — solo tempo + Pol** — 3h · ~1930 kcal · 70 km · 800 m D+ (extérieur si possible)
 
 - Solo — échauffement Z2 — 15 min — **173–207 W** (60–72 %) — 85-95 rpm
 - Solo — 2 × 20 min tempo — 50 min — **225–245 W** (78–85 %) — 80-90 rpm · _10 min Z2 entre les blocs. En côte si possible_
 - Avec Pol — bas de Z2 — 1h55 — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 3h30 — solo tempo + Pol** — 3h30 (extérieur si possible)
+**Sortie longue 3h30 — solo tempo + Pol** — 3h30 · ~2300 kcal · 82 km · 950 m D+ (extérieur si possible)
 
 - Solo — échauffement Z2 — 15 min — **173–207 W** (60–72 %) — 85-95 rpm
 - Solo — 3 × 20 min tempo — 1h10 — **225–245 W** (78–85 %) — 80-90 rpm · _5 min Z2 entre les blocs_
 - Solo — Z2 jusqu'au rendez-vous — 5 min — **173–202 W** (60–70 %) — 90 rpm
 - Avec Pol — bas de Z2 — 2h — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 4 h — solo tempo + Pol** — 4h (extérieur si possible)
+**Sortie longue 4 h — solo tempo + Pol** — 4h · ~2640 kcal · 92 km · 1200 m D+ (extérieur si possible)
 
 - Solo — Z2 — 30 min — **173–207 W** (60–72 %) — 85-95 rpm
 - Solo — 3 × 20 min tempo — 1h10 — **225–251 W** (78–87 %) — 80-90 rpm · _Montées des Monts d'Or si possible, cadence ≥ 75_
 - Solo — Z2 jusqu'au rendez-vous — 20 min — **173–207 W** (60–72 %) — 85-95 rpm · _S'alimenter toutes les 30 min, boire 500-750 ml/h_
 - Avec Pol — bas de Z2 — 2h — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 3 h — reprise post-ski (solo + Pol)** — 3h (extérieur si possible)
+**Sortie longue 3 h — reprise post-ski (solo + Pol)** — 3h · ~1870 kcal · 72 km · 700 m D+ (extérieur si possible)
 
 - Solo — Z2 — 30 min — **173–207 W** (60–72 %) — 85-95 rpm
 - Solo — 2 × 10 min tempo — 25 min — **225–245 W** (78–85 %) — 85-90 rpm
 - Solo — Z2 souple — 10 min — **158–187 W** (55–65 %) — 90 rpm
 - Avec Pol — bas de Z2 — 1h55 — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 4 h — solo spécifique + Pol** — 4h (extérieur si possible)
+**Sortie longue 4 h — solo spécifique + Pol** — 4h · ~2600 kcal · 92 km · 1200 m D+ (extérieur si possible)
 
 - Solo — Z2 avec montées à cadence ≥ 75 — 1h15 — **173–216 W** (60–75 %) — ≥ 75 en montée rpm · _Plafond 80 % de FTP en côte : on apprend le départ « Volcanique »_
 - Solo — 3 × 10 min sweet spot — 45 min — **253–265 W** (88–92 %) — ≥ 75 rpm · _Récup 5 min. Simule Saint-Agrève / Rochepaule / Rouvey_
 - Avec Pol — bas de Z2 — 2h — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 4h30 — solo spécifique + Pol** — 4h30 (extérieur si possible)
+**Sortie longue 4h30 — solo spécifique + Pol** — 4h30 · ~2960 kcal · 100 km · 1400 m D+ (extérieur si possible)
 
 - Solo — Z2 avec montées à cadence ≥ 75 — 1h45 — **173–216 W** (60–75 %) — ≥ 75 en montée rpm
 - Solo — 2 × 15 min seuil bas — 45 min — **259–274 W** (90–95 %) — ≥ 75 rpm · _Récup 15 min entre les blocs. Sans s'arrêter : objectif zéro arrêt subi_
 - Avec Pol — bas de Z2 — 2h — **161–179 W** (56–62 %) — 85-95 rpm · _Rythme de Pol : rester en bas de Z2, aucune intensité. Bonne occasion de travailler la cadence et l'alimentation_
 
-**Sortie longue 5 h — répétition Volcanique (solo + Pol)** — 5h (extérieur si possible)
+**Sortie longue 5 h — répétition Volcanique (solo + Pol)** — 5h · ~3330 kcal · 108 km · 1800 m D+ (extérieur si possible)
 
 - Solo — Z2 avec gros dénivelé (≥ 1 500 m D+) — 2h30 — **173–225 W** (60–78 %) — ≥ 75 en montée rpm · _Tester la stratégie de ravitaillement : 60-80 g de glucides/h, sodium 500-700 mg/h_
 - Solo — dernier col : 20-30 min à 88-92 % — 30 min — **253–265 W** (88–92 %) — ≥ 75 rpm
@@ -293,7 +311,7 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 
 ### Test
 
-**Test CP 3 + 12 min (Rouvy, mode Slope)** — 1h20
+**Test CP 3 + 12 min (Rouvy, mode Slope)** — 1h20 · ~840 kcal · 35 km · 400 m D+
 
 - Échauffement progressif — 20 min — **158–216 W** (55–75 %) — 85-95 rpm · _Avec 3 × 1 min à environ 100 %, récup 1 min_
 - Souple — 5 min — **115–158 W** (40–55 %) — 90 rpm
@@ -302,7 +320,7 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - EFFORT 2 — 12 min à fond — 12 min — **300–317 W** (104–110 %) — 85-95 rpm · _Régulier, comme un test 20 min. Noter P12_
 - Retour au calme — 10 min — **115–158 W** (40–55 %) — 90 rpm
 
-**Test FTP 20 min (Rouvy, mode Slope)** — 1h06
+**Test FTP 20 min (Rouvy, mode Slope)** — 1h06 · ~800 kcal · 29 km · 330 m D+
 
 - Échauffement progressif — 10 min — **158–202 W** (55–70 %) — 90 rpm
 - 3 × 1 min d'accélération — 6 min — **202–230 W** (70–80 %) — 100-105 rpm · _Puissance modérée, récup 1 min entre chaque_
@@ -314,7 +332,7 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 
 ### Natation
 
-**Natation — technique & battement** — 1h30
+**Natation — technique & battement** — 1h30 · ~610 kcal
 
 - Échauffement 400 m — 12 min · _200 m crawl souple + 4 × 50 m jambes avec palmes_
 - Éducatifs 8 × 50 m — 15 min · _Rattrapé, 3 temps, poing fermé, sculling. Récup 20 s_
@@ -323,7 +341,7 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - 4 × 100 m crawl sans palmes — 15 min · _Garder les sensations de jambes_
 - Retour au calme 200 m — 10 min · _Dos / brasse souple_
 
-**Natation — endurance crawl** — 1h30
+**Natation — endurance crawl** — 1h30 · ~610 kcal
 
 - Échauffement 400 m — 12 min · _Crawl souple + 4 × 25 m éducatifs_
 - Jambes 6 × 50 m (palmes) — 12 min · _Récup 15 s_
@@ -332,7 +350,7 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - 8 × 25 m jambes sans palmes — 10 min
 - Retour au calme 200 m — 8 min
 
-**Natation — allure & seuil** — 1h30
+**Natation — allure & seuil** — 1h30 · ~610 kcal
 
 - Échauffement 400 m — 12 min · _Crawl + jambes avec palmes_
 - Éducatifs 6 × 50 m — 10 min
@@ -341,7 +359,7 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 - 400 m continu crawl — 14 min · _Sans palmes, rythme confortable_
 - Retour au calme 200 m + étirements — 12 min
 
-**Natation — semaine allégée** — 1h15
+**Natation — semaine allégée** — 1h15 · ~510 kcal
 
 - Nage libre souple — 30 min · _Alterner crawl, dos, brasse_
 - Éducatifs + jambes avec palmes — 30 min · _Rien d'intense, uniquement la qualité du geste_

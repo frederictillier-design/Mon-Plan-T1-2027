@@ -127,6 +127,10 @@ small, .small { font-size: .82rem; color: var(--text-2); }
 .session .body { flex: 1; min-width: 0; }
 .session .title { font-weight: 600; }
 .session .meta { font-size: .8rem; color: var(--text-2); }
+.session .goals { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 5px 0 3px; font-size: .78rem; }
+.session .goals b { font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); white-space: nowrap; }
+.goals-grid { margin: 10px 0 14px; }
+.day .d .kg { display: block; margin-top: 4px; font-weight: 600; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .status { font-size: .75rem; font-weight: 700; white-space: nowrap; }
 .status.fait { color: var(--good); }
 .status.partiel { color: var(--warn); }

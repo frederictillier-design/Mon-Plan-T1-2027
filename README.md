@@ -6,7 +6,8 @@ Application web statique (GitHub Pages) pour :
 - **faire le renfo du matin** : programme nage & vélo, 5 séances de 30 min par semaine, avec doses et consignes par exercice ;
 - **suivre les séances** : statut, durée, watts moyens/NP, FC, cadence, RPE, sensations, commentaire ;
 - **suivre le volume 2027** : km et D+ par séance ou par relevé mensuel Strava, comparés aux objectifs (7 500 km, 110 000 m) ;
-- **suivre la dépense active** : minimum 800 kcal par jour, moyenne de janvier au-delà de 1 000 kcal ;
+- **voir les objectifs de chaque séance** : kcal estimées, km, D+ et cumul visé depuis le 1er janvier ;
+- **suivre la dépense active** : objectif du jour calculé sur les séances (minimum 800 kcal), moyenne de janvier au-delà de 1 000 kcal ;
 - **suivre le poids et les tests FTP et CP**, avec des graphiques (trajectoire vers 85 kg, objectif > 300 W) ;
 - **archiver les données** : stockage local, export JSON/CSV et archivage optionnel dans ce dépôt (`data/journal.json`) via un jeton GitHub ;
 - **consulter le document du plan** (onglet Document, imprimable ; version Markdown dans [`PLAN.md`](PLAN.md)).

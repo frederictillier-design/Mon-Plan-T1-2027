@@ -22,7 +22,7 @@ md += `> Les watts ci-dessous sont calculés sur une FTP de **${FTP} W**, à rem
 md += `## Principes\n\n` + P.principles.map((x) => `- ${x}`).join("\n") + "\n\n";
 
 md += `## ${P.prelude.title}\n\n${P.prelude.desc}\n\n| Date | Séance |\n|---|---|\n` + P.prelude.days.map((x) => `| ${new Date(x.date + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })} | ${x.keys.map((k) => P.workouts[k].title).join(" + ")} |`).join("\n") + "\n\n";
-md += `## Dépense active\n\n${P.energy.goal}\n\n` + P.energy.rules.map((x) => `- ${x}`).join("\n") + `\n\n| Période | Moyenne estimée |\n|---|---|\n` + P.energy.estimate.map(([a, b]) => `| ${a} | ~${b} kcal/j |`).join("\n") + `\n\n_${P.energy.estimateNote}_\n\n`;
+md += `## Dépense active\n\n${P.energy.goal}\n\n` + P.energy.rules.map((x) => `- ${x}`).join("\n") + `\n\n| Période | Moyenne estimée |\n|---|---|\n` + P.energy.estimate.map(([a, b]) => `| ${a} | ~${b} kcal/j |`).join("\n") + `\n\n${P.energy.dayGoal}\n\n| Sem. | ${DAYS.map((d) => LBL[d]).join(" | ")} | Total kcal |\n|---|${DAYS.map(() => "---").join("|")}|---|\n` + P.weeks.map((w) => `| S${w.n} | ${DAYS.map((d) => P.kcalDay(w.days[d], FTP).goal).join(" | ")} | ${P.kcalWeek(w.n, FTP)} |`).join("\n") + `\n\n_${P.energy.estimateNote}_\n\n`;
 
 const nf = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, " ");
 const VO = P.volume;
@@ -53,9 +53,9 @@ P.blocks.forEach((b) => {
 md += `## Bibliothèque des séances\n\n`;
 ["velo", "test", "natation"].forEach((sp) => {
   md += `### ${SP[sp]}\n\n`;
-  Object.entries(P.workouts).filter(([, w]) => w.sport === sp).forEach(([, w]) => {
+  Object.entries(P.workouts).filter(([, w]) => w.sport === sp).forEach(([key, w]) => {
     const bike = sp === "velo" || sp === "test";
-    md += `**${w.title}** — ${hm(w.dur)}${w.outdoor ? " (extérieur si possible)" : ""}\n\n`;
+    md += `**${w.title}** — ${hm(w.dur)} · ~${P.kcalOf(key, FTP)} kcal${VO.est[key] ? ` · ${VO.est[key][0]} km · ${VO.est[key][1]} m D+` : ""}${w.outdoor ? " (extérieur si possible)" : ""}\n\n`;
     w.steps.forEach((s) => {
       md += `- ${s.t}${s.d ? " — " + hm(s.d) : ""}${bike && s.z ? ` — **${watts(s.z)}** (${s.z[0]}–${s.z[1]} %)` : ""}${s.c ? ` — ${s.c} rpm` : ""}${s.n ? ` · _${s.n}_` : ""}\n`;
     });

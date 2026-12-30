@@ -103,15 +103,22 @@
   }
   document.querySelectorAll(".tabbar button").forEach((b) => b.addEventListener("click", () => { TAB = b.dataset.tab; render(); window.scrollTo(0, 0); }));
 
+  const kcalOf = (key) => P.kcalOf(key, refW());
+  const dayKeys = (date) => ALL.filter((x) => x.date === date).map((x) => x.key);
+  const dayGoal = (date) => P.kcalDay(dayKeys(date), refW());
+  const dayKcal = (date) => (date >= P.energy.start ? `<span class="kg">${nf(dayGoal(date).goal)} kcal</span>` : "");
   function sessionBtn(it, opts = {}) {
     const wo = it.wo, sp = SPORT[wo.sport] || SPORT.repos;
     const L = S.log[lkey(it.date, it.key)];
     const st = !isTrackable(it) ? "" : L ? `<span class="status ${L.status}">${STATUS[L.status] || ""}</span>` : (it.date < today() ? `<span class="status afaire">à saisir</span>` : "");
+    const kc = kcalOf(it.key), ve = volEst({ week: weekOfDate(it.date), key: it.key }), cg = ve && cumGoal(it.date);
     const target = (wo.sport === "velo" || wo.sport === "test") ? mainTarget(wo) : "";
     return `<button class="session" data-date="${it.date}" data-key="${it.key}">
       <span class="stripe" style="background:${sp.color}"></span>
       <span class="body"><span class="title">${esc(wo.title)}</span>
-        <div class="meta">${opts.showDate ? esc(fmt(it.date)) + " · " : ""}${wo.slot && wo.slot !== "—" ? wo.slot.toUpperCase() + " · " : ""}${sp.label}${wo.dur ? " · " + hm(wo.dur) : ""}${target ? " · " + target : ""}${wo.outdoor ? " · extérieur" : ""}</div></span>${st}</button>`;
+        <div class="meta">${opts.showDate ? esc(fmt(it.date)) + " · " : ""}${wo.slot && wo.slot !== "—" ? wo.slot.toUpperCase() + " · " : ""}${sp.label}${wo.dur ? " · " + hm(wo.dur) : ""}${target ? " · " + target : ""}${wo.outdoor ? " · extérieur" : ""}</div>
+        ${kc || ve ? `<div class="goals">${[kc ? `~${nf(kc)} kcal` : "", ve ? `${ve[0]} km` : "", ve ? `${nf(ve[1])} m D+` : ""].filter(Boolean).map((x) => `<b>${x}</b>`).join("")}</div>` : ""}
+        ${cg ? `<div class="meta">Cumul 2027 visé : ${nf(cg[0])} km · ${nf(cg[1])} m D+</div>` : ""}</span>${st}</button>`;
   }
   function mainTarget(wo) {
     // l'étape la plus intense, pour l'aperçu
@@ -169,7 +176,7 @@
   }
   function preludeCard() {
     return `<div class="card"><h2>${esc(P.prelude.title)}</h2><p class="small">${esc(P.prelude.desc)}</p>
-      ${P.prelude.days.map((x) => `<div class="day ${x.date === today() ? "today" : ""}"><div class="d"><b>${DAY_LABELS[DAYS[(parse(x.date).getDay() + 6) % 7]]}</b>${fmt(x.date, { day: "numeric", month: "short" })}</div>
+      ${P.prelude.days.map((x) => `<div class="day ${x.date === today() ? "today" : ""}"><div class="d"><b>${DAY_LABELS[DAYS[(parse(x.date).getDay() + 6) % 7]]}</b>${fmt(x.date, { day: "numeric", month: "short" })}${dayKcal(x.date)}</div>
       <div>${x.keys.map((k) => sessionBtn({ date: x.date, key: k, wo: P.workouts[k] })).join("")}</div></div>`).join("")}</div>`;
   }
 
@@ -180,12 +187,13 @@
     return { r, sum, n: r.length, avg: r.length ? sum / r.length : 0, ok: r.filter((x) => x.kcal >= P.energy.min).length };
   }
   function kcalToday(t) {
-    const cur = (S.kcal.find((x) => x.date === t) || {}).kcal, E = P.energy, left = E.min - (cur || 0);
+    const cur = (S.kcal.find((x) => x.date === t) || {}).kcal, E = P.energy, g = dayGoal(t), left = g.goal - (cur || 0);
     const st = kcalStats(t.slice(0, 7));
     return `<div class="card"><h2>Dépense active du jour</h2>
-      <div class="row"><b>${cur ? nf(cur) : "—"} / ${E.min} kcal</b><span class="small">${st.n ? "moyenne du mois : " + nf(st.avg) + " kcal" : ""}</span></div>
-      <div class="bar"><span style="width:${Math.min(100, (cur || 0) / E.min * 100)}%"></span></div>
-      <p class="small">${!cur ? "Calories actives de ta montre, en plus de la dépense au repos." : left > 0 ? `Encore ${nf(left)} kcal : marche ou Z1, sans intensité.` : "Minimum atteint ✓"}</p>
+      <div class="row"><b>${cur ? nf(cur) : "—"} / ${nf(g.goal)} kcal</b><span class="small">${st.n ? "moyenne du mois : " + nf(st.avg) + " kcal" : ""}</span></div>
+      <div class="bar"><span style="width:${Math.min(100, (cur || 0) / g.goal * 100)}%"></span></div>
+      <p class="small" style="margin-bottom:0">${g.sess ? `Séances ~${nf(g.sess)} kcal + ` : ""}${g.extra > E.base ? `marche et activité courante ~${nf(g.extra)} kcal` : `activité courante ~${nf(g.extra)} kcal`}.</p>
+      <p class="small">${!cur ? "Calories actives de ta montre, en plus de la dépense au repos." : left > 0 ? `Encore ${nf(left)} kcal, séances comprises. Compléter par de la marche ou du Z1, sans intensité.` : "Objectif atteint ✓"}</p>
       <div class="form-grid"><div><label for="kt-val">Calories actives (kcal)</label><input id="kt-val" type="number" inputmode="numeric" value="${cur ?? ""}"></div>
       <div style="align-self:end"><button class="btn" id="kt-add" style="width:100%">Enregistrer</button></div></div></div>`;
   }
@@ -221,6 +229,17 @@
     const its = ALL.filter((x) => x.date.startsWith(m) && volEst(x));
     const sum = (l, j) => l.reduce((a, x) => a + volEst(x)[j], 0), past = its.filter((x) => x.date < t);
     return [0, 1].map((j) => sum(past, j) / sum(its, j));
+  }
+  // Cumul visé depuis le 1er janvier, séances du jour comprises (mêmes objectifs mensuels que la carte Volume)
+  function cumGoal(date) {
+    if (!date.startsWith(VY)) return null;
+    const i = Number(date.slice(5, 7)) - 1, its = ALL.filter((x) => x.date.startsWith(date.slice(0, 7)) && volEst(x));
+    const sum = (l, j) => l.reduce((a, x) => a + volEst(x)[j], 0), done = its.filter((x) => x.date <= date);
+    return [0, 1].map((j) => {
+      const prev = VOL.months.slice(0, i).reduce((a, m) => a + m[j + 1], 0);
+      const c = prev + (i > 2 ? sum(done, j) : VOL.months[i][j + 1] * sum(done, j) / sum(its, j)); // avril : seulement les séances du plan
+      return j ? Math.round(c / 10) * 10 : Math.round(c);
+    });
   }
   function volStats(t) {
     const months = VOL.months.map(([name, km, dp], i) => ({ name, km, dp, real: volMonth(i), sh: volShare(i, t) }));
@@ -274,13 +293,13 @@
     const tagCls = wk.type;
     const tagTxt = { charge: "Charge", recup: "Allégée", ski: "Ski", test: "Test" }[wk.type];
     return `<div class="card"><div class="row"><h2>${esc(title)}</h2><span class="tag ${tagCls}">${tagTxt}</span></div>
-      <p class="small">${esc(wk.theme)} · ${fmt(dateOf(wk.n, 0), { day: "numeric", month: "short" })} → ${fmt(dateOf(wk.n, 6), { day: "numeric", month: "short" })} · ${hm(st.planned)} prévues · ${st.logged}/${st.total} séances saisies</p>
+      <p class="small">${esc(wk.theme)} · ${fmt(dateOf(wk.n, 0), { day: "numeric", month: "short" })} → ${fmt(dateOf(wk.n, 6), { day: "numeric", month: "short" })} · ${hm(st.planned)} prévues · objectif ${nf(P.kcalWeek(wk.n, refW()))} kcal, ${nf(P.volumeOf(wk.n)[0])} km, ${nf(P.volumeOf(wk.n)[1])} m D+ · ${st.logged}/${st.total} séances saisies</p>
       ${DAYS.map((d, i) => dayRow(wk, d, i)).join("")}</div>`;
   }
   function dayRow(wk, d, i) {
     const date = dateOf(wk.n, i);
     const items = (wk.days[d] || []).map((k) => ({ week: wk.n, day: d, idx: i, date, key: k, wo: P.workouts[k] }));
-    return `<div class="day ${date === today() ? "today" : ""}"><div class="d"><b>${DAY_LABELS[d]}</b>${fmt(date, { day: "numeric", month: "short" })}</div>
+    return `<div class="day ${date === today() ? "today" : ""}"><div class="d"><b>${DAY_LABELS[d]}</b>${fmt(date, { day: "numeric", month: "short" })}${dayKcal(date)}</div>
       <div>${items.map((x) => sessionBtn(x)).join("")}</div></div>`;
   }
 
@@ -298,7 +317,7 @@
         const tagTxt = { charge: "Charge", recup: "Allégée", ski: "Ski", test: "Test" }[wk.type];
         html += `<details class="card week ${n === wn ? "current" : ""}" ${open ? "open" : ""}>
           <summary><div class="week-head"><div><div class="t">S${n} · ${esc(wk.theme)}</div>
-          <div class="small">${fmt(dateOf(n, 0), { day: "numeric", month: "short" })} → ${fmt(dateOf(n, 6), { day: "numeric", month: "short" })} · ${hm(st.planned)} · ${st.logged}/${st.total} saisies</div></div>
+          <div class="small">${fmt(dateOf(n, 0), { day: "numeric", month: "short" })} → ${fmt(dateOf(n, 6), { day: "numeric", month: "short" })} · ${hm(st.planned)} · ${nf(P.kcalWeek(n, refW()))} kcal · ${nf(P.volumeOf(n)[0])} km · ${nf(P.volumeOf(n)[1])} m D+ · ${st.logged}/${st.total} saisies</div></div>
           <span class="tag ${wk.type}">${tagTxt}</span></div></summary>
           ${DAYS.map((d, i) => dayRow(wk, d, i)).join("")}</details>`;
       });
@@ -313,12 +332,17 @@
     const L = S.log[lkey(date, key)] || {};
     const isBike = wo.sport === "velo" || wo.sport === "test";
     const track = wo.sport !== "repos";
-    const ve = volEst({ week: weekOfDate(date), key });
+    const ve = volEst({ week: weekOfDate(date), key }), kc = kcalOf(key), cg = ve && cumGoal(date), vs = cg && volStats(today());
+    const goals = [kc ? ["Dépense estimée", `~${nf(kc)} kcal`, date >= P.energy.start ? `objectif du jour : ${nf(dayGoal(date).goal)} kcal` : "calories actives"] : null,
+      ve ? ["Objectif séance", `${ve[0]} km`, `${nf(ve[1])} m D+`] : null,
+      cg ? ["Cumul 2027 visé", `${nf(cg[0])} km`, `${nf(cg[1])} m D+ après la séance`] : null,
+      cg ? ["Réalisé en 2027", `${nf(vs.km)} km`, `${nf(vs.dp)} m D+ à ce jour`] : null].filter(Boolean);
     const rows = (wo.steps || []).map((s) => `<tr><td>${esc(s.t)}${s.n ? `<div class="n">${esc(s.n)}</div>` : ""}${s.how ? `<details class="how"><summary>Comment faire</summary>${esc(s.how)}<br><b>À éviter :</b> ${esc(s.err)}</details>` : ""}</td>
       <td>${s.q ? esc(s.q) : s.d ? hm(s.d) : ""}</td>${isBike ? `<td class="w">${s.z ? watts(s) : ""}<div class="n">${s.z ? pctTxt(s) : ""}</div></td><td>${esc(s.c || "")}</td>` : ""}</tr>`).join("");
     let html = `<div class="small">${esc(fmt(date, { weekday: "long", day: "numeric", month: "long" }))} · ${(SPORT[wo.sport] || {}).label || ""}</div>
       <h2>${esc(wo.title)}</h2>
-      <p class="small">${wo.dur ? "Durée " + hm(wo.dur) : ""}${wo.tss ? " · charge ~" + wo.tss + " TSS" : ""}${wo.outdoor ? " · extérieur si possible" : ""}${ve ? ` · ~${ve[0]} km / ${nf(ve[1])} m D+` : ""}${(VOL.col[weekOfDate(date)] || {})[key] ? " · <b>parcours de col</b>" : ""}</p>
+      <p class="small">${wo.dur ? "Durée " + hm(wo.dur) : ""}${wo.tss ? " · charge ~" + wo.tss + " TSS" : ""}${wo.outdoor ? " · extérieur si possible" : ""}${(VOL.col[weekOfDate(date)] || {})[key] ? " · <b>parcours de col</b>" : ""}</p>
+      ${goals.length ? `<div class="grid k2 goals-grid">${goals.map(([l, a, b]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val">${a}</div><div class="sub">${b}</div></div>`).join("")}</div>` : ""}
       ${wo.but ? `<p class="small">${esc(wo.but)}</p>` : ""}<table class="steps"><thead><tr><th>${wo.renfo ? "Exercice" : "Étape"}</th><th>${wo.renfo ? "Dose" : "Durée"}</th>${isBike ? "<th>Cible</th><th>rpm</th>" : ""}</tr></thead><tbody>${rows}</tbody></table>${wo.tip ? `<p class="small" style="border-left:3px solid var(--accent);padding-left:8px;font-style:italic">${esc(wo.tip)}</p>` : ""}`;
     if (track) {
       html += `<div class="sep"></div><h3>Mon ressenti</h3>
@@ -387,7 +411,7 @@
     const kEnd = iso(new Date(+kMonth.slice(0, 4), +kMonth.slice(5), 0, 12)), kDays = Number(kEnd.slice(8));
     const kLeft = kDays - ks.n, kNeed = kLeft > 0 ? (E.avg * kDays - ks.sum) / kLeft : 0;
     html += `<div class="card"><h2>Dépense active · ${esc(fmt(kMonth + "-01", { month: "long", year: "numeric" }))}</h2>
-      <p class="small">Minimum ${E.min} kcal par jour en plus du repos${isAvg ? `, moyenne du mois au-delà de ${nf(E.avg)} kcal` : ""}.</p>
+      <p class="small">${esc(E.dayGoal)} Calories en plus du repos${isAvg ? `, moyenne du mois au-delà de ${nf(E.avg)} kcal` : ""}.</p>
       <div class="grid k3"><div class="kpi"><div class="lbl">Moyenne</div><div class="val">${ks.n ? nf(ks.avg) : "—"}</div><div class="sub">kcal/j sur ${ks.n} jour${ks.n > 1 ? "s" : ""}</div></div>
       <div class="kpi"><div class="lbl">Jours ≥ ${E.min}</div><div class="val">${ks.ok}/${ks.n}</div></div>
       ${isAvg ? `<div class="kpi"><div class="lbl">À tenir</div><div class="val">${kLeft > 0 ? nf(Math.max(E.min, kNeed)) : "—"}</div><div class="sub">kcal/j sur les jours restants</div></div>` : ""}</div>
@@ -396,7 +420,7 @@
       <div class="form-grid" style="margin-top:10px"><div><label for="k-date">Date</label><input id="k-date" type="date" value="${today()}"></div>
       <div><label for="k-val">Calories actives (kcal)</label><input id="k-val" type="number" inputmode="numeric"></div>
       <div style="align-self:end"><button class="btn" id="k-add" style="width:100%">Ajouter</button></div></div>
-      ${listTable([...S.kcal].sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8), ["Date", "kcal"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), nf(x.kcal)], "k")}</div>`;
+      ${listTable([...S.kcal].sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8), ["Date", "kcal", "Objectif"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), nf(x.kcal), nf(dayGoal(x.date).goal) + (x.kcal >= dayGoal(x.date).goal ? " ✓" : "")], "k")}</div>`;
 
     // Tests CP
     html += `<div class="card"><h2>Tests CP (3 + 12 min)</h2>
@@ -597,7 +621,8 @@
       <h2>Volume 2027</h2><p>${esc(P.volume.goal)}</p>
       <table><tr><th>Mois</th><th>Km</th><th>D+</th></tr>${P.volume.months.map(([m, k, d]) => `<tr><td>${esc(m)}</td><td>${nf(k)}</td><td>${nf(d)} m</td></tr>`).join("")}</table><ul>${P.volume.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <h2>Dépense active</h2><p>${esc(P.energy.goal)}</p><ul>${P.energy.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <table><tr><th>Période</th><th>Moyenne estimée</th></tr>${P.energy.estimate.map(([a, b]) => `<tr><td>${esc(a)}</td><td>~${nf(b)} kcal/j</td></tr>`).join("")}</table><p><small>${esc(P.energy.estimateNote)}</small></p>`;
+      <table><tr><th>Période</th><th>Moyenne estimée</th></tr>${P.energy.estimate.map(([a, b]) => `<tr><td>${esc(a)}</td><td>~${nf(b)} kcal/j</td></tr>`).join("")}</table>
+      <p>${esc(P.energy.dayGoal)}</p><table><tr><th>Sem.</th>${DAYS.map((d) => `<th>${DAY_LABELS[d]}</th>`).join("")}<th>Total kcal</th></tr>${P.weeks.map((wk) => `<tr><td><b>S${wk.n}</b></td>${DAYS.map((d) => `<td>${nf(P.kcalDay(wk.days[d], refW()).goal)}</td>`).join("")}<td>${nf(P.kcalWeek(wk.n, refW()))}</td></tr>`).join("")}</table><p><small>${esc(P.energy.estimateNote)}</small></p>`;
     h += `<section class="blk"><h2>Vue d'ensemble</h2><table><tr><th>Sem.</th><th>Dates</th><th>Type</th><th>Thème</th><th>Vélo</th><th>Total</th></tr>
       ${P.weeks.map((wk) => { let v = 0, t = 0; DAYS.forEach((d) => wk.days[d].forEach((k) => { const w = P.workouts[k]; t += w.dur; if (w.sport === "velo" || w.sport === "test") v += w.dur; }));
         return `<tr><td><b>S${wk.n}</b></td><td>${fmt(dateOf(wk.n, 0), { day: "numeric", month: "short" })} → ${fmt(dateOf(wk.n, 6), { day: "numeric", month: "short" })}</td><td>${{ charge: "Charge", recup: "Allégée", ski: "Ski", test: "Reprise + test" }[wk.type]}</td><td>${esc(wk.theme)}</td><td>${hm(v)}</td><td>${hm(t)}</td></tr>`; }).join("")}</table></section>`;
@@ -611,9 +636,9 @@
     });
     h += `<h2 class="lib">Bibliothèque des séances</h2>`;
     const order = ["velo", "test", "natation"];
-    order.forEach((sp) => Object.entries(P.workouts).filter(([, w]) => w.sport === sp).forEach(([, w]) => {
+    order.forEach((sp) => Object.entries(P.workouts).filter(([, w]) => w.sport === sp).forEach(([k, w]) => {
       const bike = sp === "velo" || sp === "test";
-      h += `<h3>${esc(w.title)} <small>(${hm(w.dur)})</small></h3><ul>${w.steps.map((s) => `<li>${esc(s.t)}${s.d ? " — " + hm(s.d) : ""}${bike && s.z ? ` — <b>${watts(s)}</b> (${pctTxt(s)})` : ""}${s.c ? ` — ${esc(s.c)} rpm` : ""}${s.n ? `<br><small>${esc(s.n)}</small>` : ""}</li>`).join("")}</ul>`;
+      h += `<h3>${esc(w.title)} <small>(${hm(w.dur)} · ~${nf(kcalOf(k))} kcal${VOL.est[k] ? ` · ${VOL.est[k][0]} km · ${nf(VOL.est[k][1])} m D+` : ""})</small></h3><ul>${w.steps.map((s) => `<li>${esc(s.t)}${s.d ? " — " + hm(s.d) : ""}${bike && s.z ? ` — <b>${watts(s)}</b> (${pctTxt(s)})` : ""}${s.c ? ` — ${esc(s.c)} rpm` : ""}${s.n ? `<br><small>${esc(s.n)}</small>` : ""}</li>`).join("")}</ul>`;
     }));
     h += `<h2 class="lib">Renfo du matin</h2><p>Cinq séances de 30 min, du lundi au vendredi. Lundi 4 janvier : tests à la place de la séance A. Semaine de ski : ${esc(P.renfo.sessions.K.nom.toLowerCase())}, 15 min le soir.</p>`;
     P.renfoTables().forEach(({ ph, sessions }) => {
@@ -649,7 +674,7 @@
         <div class="btn-row"><button class="btn" id="g-push">Archiver sur GitHub</button><button class="btn ghost" id="g-pull">Restaurer depuis GitHub</button></div>
         <p class="small" id="g-msg"></p></div>
       <div class="card"><h2>Réinitialiser</h2><p class="small">Efface toutes les saisies de cet appareil (pense à exporter avant).</p><button class="btn danger" id="r-all">Tout effacer</button></div>
-      <p class="small muted" style="text-align:center">Plan T1-2027 · v4 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
+      <p class="small muted" style="text-align:center">Plan T1-2027 · v5 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
 
     $("#s-save").addEventListener("click", () => {
       const f = Number($("#s-ftp").value); if (f > 100) S.settings.ftp = f;

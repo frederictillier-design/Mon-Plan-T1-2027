@@ -48,8 +48,17 @@ const PLAN = {
       "Ne pas creuser le déficit alimentaire en plus : la dépense supplémentaire compte dans les 300-400 kcal/j prévus.",
       "En cas de maladie ou de fatigue marquée, le minimum est suspendu."
     ],
-    estimate: [["1-3 janv.", 830], ["S1", 1020], ["S2", 1125], ["S3", 1110], ["S4 (allégée)", 870], ["Janvier", 1010]],
-    estimateNote: "Estimation avec les séances prévues, chaque jour creux étant complété jusqu'à 800 kcal. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier."
+    base: 300,          // activité courante (hypothèse)
+    perKJ: 0.956,       // kcal affichées par Strava par kJ de travail (constant sur 4 séances Rouvy nov.-déc. 2026)
+    /* séances à intervalles : étape → [min d'effort, % de FTP en récup] ; les autres étapes sont au milieu de leur cible */
+    work: { ss_3x12: { 1: [36, 55] }, ss_2x20: { 1: [40, 55] }, th_4x8: { 1: [32, 55] }, th_3x12: { 1: [36, 55] }, th_2x20: { 1: [40, 55] }, ou_3x12: { 1: [36, 55] },
+      vo2_5x3: { 1: [15, 50] }, vo2_5x4: { 1: [20, 50] }, vo2_6x4: { 1: [24, 50] }, force_cad: { 1: [25, 55], 2: [12, 55] }, force_cad2: { 1: [32, 55], 2: [6, 55] }, test_ftp: { 1: [3, 55] },
+      long_3h_tempo: { 1: [40, 66] }, long_3h30_tempo: { 1: [60, 66] }, long_4h_tempo: { 1: [60, 66] }, long_3h_reprise: { 1: [20, 66] }, long_4h_fr: { 1: [30, 60] }, long_4h30_fr: { 1: [30, 66] } },
+    /* hors vélo, d'après les séances Strava 2026 : kcal/min (natation ~7, renfo ~4,5) ou forfait (ski) */
+    perMin: { natation: 6.8, A: 3.5, B: 2.5, C: 3.8, D: 4.6, E: 4.3, T: 3.5, K: 2.3 },
+    ski: 750,
+    dayGoal: "Objectif du jour = séances prévues + environ 300 kcal d'activité courante, avec un minimum de 800 kcal.",
+    estimateNote: "Séances vélo : watts cibles × durée, avec le même rapport kcal/travail que tes séances Rouvy sur Strava. Natation, renfo et ski : moyennes de tes séances 2026. Hypothèse : environ 300 kcal/j d'activité courante, à vérifier avec ta montre."
   },
 
   /* Volume 2027 : objectif annuel, objectifs mensuels et estimation des séances du plan (sorties vélo, home trainer compris) */
@@ -66,7 +75,7 @@ const PLAN = {
       "En cas de retard en fin de mois : ajouter 30 min de Z2 au samedi en doublé ou au dimanche, jamais d'intensité et jamais en semaine allégée. Au-delà de 10 % de retard, reporter sur avril-juin."
     ],
     /* estimation par séance : [km, m D+] */
-    est: { z1_easy: [28, 250], ss_3x12: [32, 440], force_cad: [37, 500], z2_cad: [35, 310], test_cp: [35, 400], ss_2x20: [35, 470], z2_easy: [28, 250], th_4x8: [32, 440], vo2_5x3: [30, 410], th_3x12: [35, 470], vo2_5x4: [32, 440], ou_3x12: [35, 470], th_2x20: [37, 500], vo2_6x4: [37, 500], force_cad2: [37, 500],
+    est: { z1_easy: [28, 250], test_ftp: [29, 330], ss_3x12: [32, 440], force_cad: [37, 500], z2_cad: [35, 310], test_cp: [35, 400], ss_2x20: [35, 470], z2_easy: [28, 250], th_4x8: [32, 440], vo2_5x3: [30, 410], th_3x12: [35, 470], vo2_5x4: [32, 440], ou_3x12: [35, 470], th_2x20: [37, 500], vo2_6x4: [37, 500], force_cad2: [37, 500],
       sat_z2: [50, 450], long_2h_easy: [48, 350], long_2h30: [60, 600], long_3h_tempo: [70, 800], long_3h30_tempo: [82, 950], long_4h_tempo: [92, 1200], long_3h_reprise: [72, 700], long_4h_fr: [92, 1200], long_4h30_fr: [100, 1400], long_5h_fr: [108, 1800] },
     /* séances à faire sur un parcours de col : semaine → { séance: [km, m D+] } */
     col: { 3: { ss_2x20: [17, 1000] }, 6: { th_3x12: [17, 1000] }, 10: { th_2x20: [18, 1060] }, 11: { force_cad2: [18, 1060] }, 12: { th_2x20: [18, 1060] } },
@@ -390,6 +399,22 @@ const PLAN = {
 /* Km et D+ estimés par semaine et par mois */
 PLAN.volumeOf = (n) => { const V = PLAN.volume, r = [0, 0]; Object.values(PLAN.weeks[n - 1].days).flat().forEach((k) => { const e = (V.col[n] || {})[k] || V.est[k]; if (e) { r[0] += e[0]; r[1] += e[1]; } }); return r; };
 
+/* Calories actives estimées d'une séance (ref = FTP ou CP en watts), arrondies à 10 kcal */
+PLAN.kcalOf = (key, ref = PLAN.meta.ftpDefault) => {
+  const w = PLAN.workouts[key], E = PLAN.energy; let k = 0;
+  if (!w) return 0;
+  if (w.sport === "velo" || w.sport === "test") w.steps.forEach((s, i) => {
+    const mid = (s.z[0] + s.z[1]) / 2, x = (E.work[key] || {})[i];
+    k += (x ? x[0] * mid + (s.d - x[0]) * x[1] : s.d * mid) / 100 * ref * 0.06 * E.perKJ;
+  });
+  else if (w.sport === "ski") k = E.ski;
+  else k = (w.dur || 0) * (E.perMin[w.renfo || w.sport] || 0);
+  return Math.round(k / 10) * 10;
+};
+/* Objectif de dépense d'une journée : séances + activité courante, jamais sous le minimum */
+PLAN.kcalDay = (keys, ref) => { const E = PLAN.energy, sess = keys.reduce((a, k) => a + PLAN.kcalOf(k, ref), 0); return { sess, extra: Math.max(E.base, E.min - sess), goal: Math.max(E.min, E.base + sess) }; };
+PLAN.kcalWeek = (n, ref) => Object.values(PLAN.weeks[n - 1].days).reduce((a, d) => a + PLAN.kcalDay(d, ref).goal, 0);
+
 /* Tableaux du renfo pour les documents : une séance × une phase, doses semaine par semaine */
 PLAN.renfo = RF;
 PLAN.renfoTables = () => RF.phases.map((ph) => ({
@@ -422,6 +447,11 @@ PLAN.renfoTables = () => RF.phases.map((ph) => ({
     const day = PLAN.weeks[rw.n - 1].days[["lun", "mar", "mer", "jeu", "ven"][i]];
     if (ski) day.push(key); else day.unshift(key);
   }));
+
+  /* Moyennes de dépense par période, calculées sur les objectifs du jour */
+  const pre = PLAN.prelude.days.filter((x) => x.date >= PLAN.energy.start).map((x) => PLAN.kcalDay(x.keys).goal).reduce((a, x) => a + x, 0);
+  const wk = [1, 2, 3, 4].map((n) => PLAN.kcalWeek(n)), r10 = (x) => Math.round(x / 10) * 10;
+  PLAN.energy.estimate = [["1-3 janv.", r10(pre / 3)], ...wk.map((x, i) => [i === 3 ? "S4 (allégée)" : "S" + (i + 1), r10(x / 7)]), ["Janvier", r10((pre + wk.reduce((a, x) => a + x, 0)) / 31)]];
 
   const tips = {
     ss_3x12: "Cadence 85-95 rpm sur les blocs. Si la FC dérive de plus de 5 bpm entre le 1er et le 3e bloc, rester à 88 % la semaine suivante.",
