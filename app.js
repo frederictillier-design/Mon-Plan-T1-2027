@@ -150,7 +150,7 @@
 
     if (wn === 0) {
       const d0 = daysBetween(t, P.meta.start);
-      html += `<div class="card"><h2>Le plan démarre le lundi 4 janvier</h2><p class="small">Dans ${d0} jour${d0 > 1 ? "s" : ""}. Saisis le test FTP du 31 décembre dans <b>Suivi</b> : la FTP et toutes les cibles en watts seront mises à jour.</p></div>`;
+      html += `<div class="card"><h2>Le plan démarre le lundi 4 janvier</h2><p class="small">Dans ${d0} jour${d0 > 1 ? "s" : ""}. Il démarre sur ta FTP actuelle ; le test CP du 13 janvier mettra à jour toutes les cibles en watts.</p></div>`;
       if (t >= P.energy.start) html += kcalToday(t);
       html += volToday(t);
       html += preludeCard();
@@ -438,7 +438,7 @@
       <div class="form-grid" style="margin-top:10px"><div><label>Date</label><input id="t-date" type="date" value="${today()}"></div>
       <div><label>Moyenne 20 min (W)</label><input id="t-w20" type="number" inputmode="numeric"></div>
       <div><label>ou FTP directe (W)</label><input id="t-ftp" type="number" inputmode="numeric" placeholder="ex. test rampe"></div>
-      <div class="full"><button class="btn" id="t-add">Enregistrer le test</button> <span class="small">FTP = 95 % de la moyenne des 20 min. Repère : 31/12.</span></div></div>
+      <div class="full"><button class="btn" id="t-add">Enregistrer le test</button> <span class="small">FTP = 95 % de la moyenne des 20 min.</span></div></div>
       ${listTable(ts.slice().reverse(), ["Date", "20 min", "FTP", "W/kg"], (x) => [fmt(x.date, { day: "numeric", month: "short", year: "2-digit" }), x.w20 ? x.w20 + " W" : "—", x.ftp + " W", (x.ftp / weightAt(x.date)).toFixed(2)], "t")}</div>`;
 
     // Volume hebdo
@@ -674,7 +674,7 @@
         <div class="btn-row"><button class="btn" id="g-push">Archiver sur GitHub</button><button class="btn ghost" id="g-pull">Restaurer depuis GitHub</button></div>
         <p class="small" id="g-msg"></p></div>
       <div class="card"><h2>Réinitialiser</h2><p class="small">Efface toutes les saisies de cet appareil (pense à exporter avant).</p><button class="btn danger" id="r-all">Tout effacer</button></div>
-      <p class="small muted" style="text-align:center">Plan T1-2027 · v5 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
+      <p class="small muted" style="text-align:center">Plan T1-2027 · v6 · données : ${Object.keys(S.log).length} séances, ${S.weights.length} pesées, ${S.tests.length + S.testsCP.length} tests, ${S.kcal.length} jours de dépense</p>`;
 
     $("#s-save").addEventListener("click", () => {
       const f = Number($("#s-ftp").value); if (f > 100) S.settings.ftp = f;

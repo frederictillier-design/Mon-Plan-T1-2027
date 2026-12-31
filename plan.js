@@ -2,7 +2,7 @@
    Source unique du plan (avec renfo.js pour les séances du matin) : utilisée par l'application (index.html), par build-doc.js (PLAN.md)
    et par build-pdf.js (PDF au format du « Plan FTP sept.-déc. 2026 »).
    Les cibles de puissance sont exprimées en % de FTP : l'app les convertit en watts
-   avec la FTP réglée dans « Réglages » (288 W par défaut, à mettre à jour après le test du 31/12/2026, puis CP / W′ à partir du test du 13/01/2027). */
+   avec la FTP réglée dans « Réglages » (288 W par défaut, puis CP / W′ à partir du test du 13/01/2027). */
 
 const RF = typeof module !== "undefined" ? require("./renfo.js") : window.RENFO;
 
@@ -17,20 +17,19 @@ const PLAN = {
     weightStart: 90,
     weightGoal: 85,
     event: { name: "L'Ardéchoise — La Volcanique", date: "2027-06-19", note: "185 km · 3 300 m D+ · Saint-Félicien (date à confirmer)" },
-    baselineTest: "2026-12-31",
     reference2026: "Volcanique 2026 : 10h55 au total, 9h20 en mouvement, 168 W moyens, −14 % de puissance en 2e moitié, 1h35 d'arrêts.",
     cover: {
       lines: ["TREIZE", "SEMAINES", "VERS", "LA VOLCANIQUE"], accentFrom: 3,
-      lead: "Du 4 janvier au 4 avril 2027. Un test FTP de départ, quatre tests CP, trois blocs, une semaine de ski. Vélo le lundi et le mercredi soir, 30 min de renfo chaque matin du lundi au vendredi, sortie longue le dimanche — en solo puis avec Pol."
+      lead: "Du 4 janvier au 4 avril 2027. Quatre tests CP, trois blocs, une semaine de ski. Vélo le lundi et le mercredi soir, 30 min de renfo chaque matin du lundi au vendredi, sortie longue le dimanche — en solo puis avec Pol."
     }
   },
 
   /* Avant la semaine 1 */
   prelude: {
     title: "Mise en route — 31 décembre → 3 janvier",
-    desc: "Test FTP le 31/12 (à confirmer), puis deux jours tranquilles en Z1. Si le test n'a pas lieu, le plan démarre le 4 janvier sur la FTP de 288 W.",
+    desc: "1 h de Z2 le 31/12 à la place du test FTP, puis deux jours tranquilles en Z1. Le plan démarre le 4 janvier sur la FTP de 288 W.",
     days: [
-      { date: "2026-12-31", keys: ["test_ftp"] },
+      { date: "2026-12-31", keys: ["z2_1h"] },
       { date: "2027-01-01", keys: ["z1_easy"] },
       { date: "2027-01-02", keys: ["z1_easy"] },
       { date: "2027-01-03", keys: ["repos"] }
@@ -75,7 +74,7 @@ const PLAN = {
       "En cas de retard en fin de mois : ajouter 30 min de Z2 au samedi en doublé ou au dimanche, jamais d'intensité et jamais en semaine allégée. Au-delà de 10 % de retard, reporter sur avril-juin."
     ],
     /* estimation par séance : [km, m D+] */
-    est: { z1_easy: [28, 250], test_ftp: [29, 330], ss_3x12: [32, 440], force_cad: [37, 500], z2_cad: [35, 310], test_cp: [35, 400], ss_2x20: [35, 470], z2_easy: [28, 250], th_4x8: [32, 440], vo2_5x3: [30, 410], th_3x12: [35, 470], vo2_5x4: [32, 440], ou_3x12: [35, 470], th_2x20: [37, 500], vo2_6x4: [37, 500], force_cad2: [37, 500],
+    est: { z1_easy: [28, 250], z2_1h: [29, 260], test_ftp: [29, 330], ss_3x12: [32, 440], force_cad: [37, 500], z2_cad: [35, 310], test_cp: [35, 400], ss_2x20: [35, 470], z2_easy: [28, 250], th_4x8: [32, 440], vo2_5x3: [30, 410], th_3x12: [35, 470], vo2_5x4: [32, 440], ou_3x12: [35, 470], th_2x20: [37, 500], vo2_6x4: [37, 500], force_cad2: [37, 500],
       sat_z2: [50, 450], long_2h_easy: [48, 350], long_2h30: [60, 600], long_3h_tempo: [70, 800], long_3h30_tempo: [82, 950], long_4h_tempo: [92, 1200], long_3h_reprise: [72, 700], long_4h_fr: [92, 1200], long_4h30_fr: [100, 1400], long_5h_fr: [108, 1800] },
     /* séances à faire sur un parcours de col : semaine → { séance: [km, m D+] } */
     col: { 3: { ss_2x20: [17, 1000] }, 6: { th_3x12: [17, 1000] }, 10: { th_2x20: [18, 1060] }, 11: { force_cad2: [18, 1060] }, 12: { th_2x20: [18, 1060] } },
@@ -120,8 +119,8 @@ const PLAN = {
     "Dimanche : sortie longue en 2 parties. D'abord une partie solo, qui contient toute l'intensité. Puis 1h45 à 2h avec Pol en bas de Z2 (56-62 % de la FTP). Si la météo est mauvaise : partie solo sur home trainer (2 h maximum), partie avec Pol dehors si possible.",
     "Un samedi par mois (16/01, 13/02, 13/03) : sortie Z2 en plus, pour enchaîner deux jours de vélo.",
     "Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.",
-    "Tests : FTP 20 min le 31/12 (point de départ), puis CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent.",
-    "Du 4 au 17 janvier, les cibles sont calculées sur la FTP du 31/12. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).",
+    "Tests : CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent. Le test FTP 20 min du 31/12 n'a pas été fait ; son report reste à décider.",
+    "Du 4 au 17 janvier, les cibles sont calculées sur la FTP de 288 W. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).",
     "Volume 2027 : 7 500 km et 110 000 m de dénivelé, soit 620 km / 7 500 m en janvier, 450 km / 6 000 m en février et 730 km / 11 500 m en mars.",
     "Dépense active : au moins 800 kcal par jour en plus du repos, et plus de 1 000 kcal par jour en moyenne sur janvier.",
     "Cadence : 85-95 rpm en intérieur et au moins 75 rpm en montée. Une cadence sous 60 rpm doit alerter (leçon de l'EDT 2026).",
@@ -209,6 +208,11 @@ const PLAN = {
         { t: "Retour au calme", d: 15, z: [45, 55], c: "90" } ] },
     z2_easy: { sport: "velo", title: "Récupération active", dur: 60, tss: 35,
       steps: [ { t: "Z1-Z2 souple", d: 60, z: [50, 65], c: "90-95", n: "Aucune intensité" } ] },
+    z2_1h: { sport: "velo", title: "Endurance Z2 1 h", dur: 60, tss: 42,
+      steps: [
+        { t: "Échauffement progressif", d: 8, z: [50, 62], c: "85-90" },
+        { t: "Z2 régulier", d: 47, z: [62, 72], c: "85-95", n: "Aucune intensité. Si la FC dérive, baisser la puissance" },
+        { t: "Retour au calme", d: 5, z: [45, 55], c: "90" } ] },
     z1_easy: { sport: "velo", title: "Vélo tranquille Z1", dur: 60, tss: 25,
       steps: [ { t: "Z1 continu", d: 60, z: [45, 55], c: "85-95", n: "Aucune intensité. Compléter par de la marche pour atteindre 800 kcal actives" } ] },
     test_cp: { sport: "test", title: "Test CP 3 + 12 min (Rouvy, mode Slope)", dur: 80, tss: 85,
@@ -390,7 +394,7 @@ const PLAN = {
   ],
   aCaler: [
     { t: "Date de l'Ardéchoise 2027", d: "le 19 juin est une hypothèse (la Volcanique 2026 avait lieu le 13 juin). À confirmer dès l'ouverture des inscriptions." },
-    { t: "Test du 31 décembre", d: "à confirmer. Il fixe la FTP et la FC seuil de départ ; sans lui, le plan démarre sur 288 W. Saisir le résultat dans l'application : tous les watts du plan se recalculent." },
+    { t: "Test FTP 20 min", d: "remplacé par 1 h de Z2 le 31 décembre ; report éventuel à décider. Le plan démarre sur 288 W, puis le test CP du 13 janvier recale toutes les cibles." },
     { t: "Piscine pendant les vacances", d: "vérifier les horaires du jeudi soir pendant les vacances d'hiver. La semaine de ski (S8) n'a pas de natation." },
     { t: "Pol", d: "caler chaque semaine l'heure du rendez-vous du dimanche, pour que la partie solo soit faite avant de le retrouver." }
   ]

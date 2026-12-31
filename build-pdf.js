@@ -89,7 +89,7 @@ html += `<section class="page p2">
   <table class="tt"><thead><tr><th>JOUR</th><th>MATIN</th><th>SOIR</th><th>POURQUOI LÀ</th></tr></thead><tbody>
   ${P.semaineType.map((r) => `<tr><td class="day">${esc(r.j)}</td><td>${esc(r.m)}</td><td>${esc(r.s)}</td><td class="why">${esc(r.why)}</td></tr>`).join("")}</tbody></table>
   <h2>Les plages</h2>
-  <p class="sub wide">Toutes les séances sont écrites en pourcentage de FTP. Les watts indiqués sont calculés pour une FTP de <b>${FTP} W</b> : ils se recalent après le test FTP du 31/12, puis sur la puissance critique (CP) après chaque test CP (13/01, 27/01, 03/03, 31/03). Les plages cardiaques sont exprimées en pourcentage de la FC seuil, c'est-à-dire la FC moyenne des minutes 5 à 20 du test, et non de la FC max.</p>
+  <p class="sub wide">Toutes les séances sont écrites en pourcentage de FTP. Les watts indiqués sont calculés pour une FTP de <b>${FTP} W</b> : ils se recalent sur la puissance critique (CP) après chaque test CP (13/01, 27/01, 03/03, 31/03). Les plages cardiaques sont exprimées en pourcentage de la FC seuil, c'est-à-dire la FC moyenne des minutes 5 à 20 du test, et non de la FC max.</p>
   <table class="tt zones"><thead><tr><th>ZONE</th><th>% FTP</th><th>WATTS (${FTP} W)</th><th>% FC SEUIL</th><th>SENSATION</th></tr></thead><tbody>
   ${P.zones.filter((z) => z.z !== "Z6").map((z) => `<tr><td><span class="sw" style="background:${zoneColor(z.pct[0] + 1)}"></span><b>${z.z} · ${esc(z.name)}</b></td><td class="mono">${z.pct[0] === 0 ? "&lt; 55 %" : `${z.pct[0]} – ${z.pct[1]} %`}</td><td class="mono">${z.pct[0] === 0 ? `&lt; ${W(55)} W` : `${W(z.pct[0])} – ${W(z.pct[1])} W`}</td><td class="mono">${esc(z.fc)}</td><td>${esc(z.feel)}</td></tr>`).join("")}</tbody></table>
   <div class="legend">${[["Récupération", C.z1], ["Endurance", C.z2], ["Tempo", C.z3], ["Sweet spot", C.ss], ["Seuil", C.z4], ["VO₂max", C.z5], ["Éveil", C.eveil], ["Renfo", C.renfo], ["Natation", C.natation], ["Ski", C.ski], ["Repos", C.repos]].map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>
@@ -168,8 +168,8 @@ P.renfoTables().forEach(({ ph, sessions }) => {
 const T = P.workouts.test_ftp;
 html += `<section class="page">
   <div class="kicker">TESTS</div><h2 class="bt">FTP 20 MINUTES</h2>
-  <div class="mono dim">Jeudi 31 décembre (à confirmer)</div>
-  <p class="goal">Déterminer la FTP et la FC seuil, sur lesquelles sont construites les plages des semaines 1 et 2. Le protocole est identique aux tests précédents, pour rester comparable à l'historique.</p>
+  <div class="mono dim">En option · date à décider (non fait le 31 décembre)</div>
+  <p class="goal">Déterminer la FTP et la FC seuil. Sans ce test, les semaines 1 et 2 utilisent la FTP de 288 W. Le protocole est identique aux tests précédents, pour rester comparable à l'historique.</p>
   <div class="two"><div class="box"><div class="lbl">MATÉRIEL ET RÉGLAGES</div><p>Direto X en mode Slope ou Level, jamais ERG. Rouvy en simulation sur une montée régulière, ou parcours plat avec résistance réelle. Ventilateur obligatoire.</p></div>
   <div class="box"><div class="lbl">AVANT DE COMMENCER</div><ul><li>Calibrer le Direto X après 10 minutes de pédalage, jamais à froid.</li><li>Pas d'alcool la veille, nuit normale, aucune séance dure dans les 48 h.</li><li>Repas léger 2 à 3 h avant.</li><li>Choisir le braquet à l'échauffement pour tenir la cible entre 85 et 90 rpm, puis ne plus y toucher.</li></ul></div></div>
   <h3>Le protocole, bloc par bloc</h3>

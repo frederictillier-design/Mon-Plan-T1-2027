@@ -2,10 +2,10 @@
 
 **Objectif :** L'Ardéchoise — La Volcanique — 185 km · 3 300 m D+ · Saint-Félicien (date à confirmer).  
 **Cibles juin 2027 :** FTP > 300 W · poids 85 kg (départ : 90 kg, FTP 288 W, soit 3.20 → 3.53 W/kg).  
-**Période :** 4 janvier → 4 avril 2027 (13 semaines). Test FTP de départ le 31/12/2026 (à confirmer), premier test CP le 13/01/2027.  
+**Période :** 4 janvier → 4 avril 2027 (13 semaines). Premier test CP le 13/01/2027.  
 **Référence :** Volcanique 2026 : 10h55 au total, 9h20 en mouvement, 168 W moyens, −14 % de puissance en 2e moitié, 1h35 d'arrêts.
 
-> Les watts ci-dessous sont calculés sur une FTP de **288 W**, à remplacer par la valeur du 31/12, puis par CP / W′ après le 13/01. Dans l'application, ils se recalculent automatiquement après chaque test.
+> Les watts ci-dessous sont calculés sur une FTP de **288 W**, à remplacer par CP / W′ après le test du 13/01. Dans l'application, ils se recalculent automatiquement après chaque test.
 
 ## Principes
 
@@ -16,8 +16,8 @@
 - Dimanche : sortie longue en 2 parties. D'abord une partie solo, qui contient toute l'intensité. Puis 1h45 à 2h avec Pol en bas de Z2 (56-62 % de la FTP). Si la météo est mauvaise : partie solo sur home trainer (2 h maximum), partie avec Pol dehors si possible.
 - Un samedi par mois (16/01, 13/02, 13/03) : sortie Z2 en plus, pour enchaîner deux jours de vélo.
 - Cycles de 3 semaines de charge + 1 semaine allégée. La semaine de ski (20-27 février) sert de coupure vélo pour le bloc B.
-- Tests : FTP 20 min le 31/12 (point de départ), puis CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent.
-- Du 4 au 17 janvier, les cibles sont calculées sur la FTP du 31/12. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).
+- Tests : CP 3 + 12 min les 13/01, 27/01, 03/03 et 31/03, toujours avec le même protocole. Saisir chaque résultat dans Suivi : toutes les cibles en watts se recalculent. Le test FTP 20 min du 31/12 n'a pas été fait ; son report reste à décider.
+- Du 4 au 17 janvier, les cibles sont calculées sur la FTP de 288 W. Ensuite, sur la puissance critique (CP) ; le VO₂max se dose en part de la réserve W′ (60 à 80 % par répétition).
 - Volume 2027 : 7 500 km et 110 000 m de dénivelé, soit 620 km / 7 500 m en janvier, 450 km / 6 000 m en février et 730 km / 11 500 m en mars.
 - Dépense active : au moins 800 kcal par jour en plus du repos, et plus de 1 000 kcal par jour en moyenne sur janvier.
 - Cadence : 85-95 rpm en intérieur et au moins 75 rpm en montée. Une cadence sous 60 rpm doit alerter (leçon de l'EDT 2026).
@@ -25,11 +25,11 @@
 
 ## Mise en route — 31 décembre → 3 janvier
 
-Test FTP le 31/12 (à confirmer), puis deux jours tranquilles en Z1. Si le test n'a pas lieu, le plan démarre le 4 janvier sur la FTP de 288 W.
+1 h de Z2 le 31/12 à la place du test FTP, puis deux jours tranquilles en Z1. Le plan démarre le 4 janvier sur la FTP de 288 W.
 
 | Date | Séance |
 |---|---|
-| jeu. 31 déc. | Test FTP 20 min (Rouvy, mode Slope) |
+| jeu. 31 déc. | Endurance Z2 1 h |
 | ven. 1 janv. | Vélo tranquille Z1 |
 | sam. 2 janv. | Vélo tranquille Z1 |
 | dim. 3 janv. | Repos |
@@ -245,6 +245,12 @@ Seuil long, over-unders, résistance à la fatigue en fin de sortie longue, cade
 **Récupération active** — 1h · ~570 kcal · 28 km · 250 m D+
 
 - Z1-Z2 souple — 1h — **144–187 W** (50–65 %) — 90-95 rpm · _Aucune intensité_
+
+**Endurance Z2 1 h** — 1h · ~640 kcal · 29 km · 260 m D+
+
+- Échauffement progressif — 8 min — **144–179 W** (50–62 %) — 85-90 rpm
+- Z2 régulier — 47 min — **179–207 W** (62–72 %) — 85-95 rpm · _Aucune intensité. Si la FC dérive, baisser la puissance_
+- Retour au calme — 5 min — **130–158 W** (45–55 %) — 90 rpm
 
 **Vélo tranquille Z1** — 1h · ~500 kcal · 28 km · 250 m D+
 

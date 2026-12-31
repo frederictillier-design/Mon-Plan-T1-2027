@@ -15,9 +15,9 @@ const SP = { velo: "Vélo", test: "Test", natation: "Natation", renfo: "Renforce
 let md = `# ${P.meta.title}\n\n`;
 md += `**Objectif :** ${P.meta.event.name} — ${P.meta.event.note}.  \n`;
 md += `**Cibles juin 2027 :** FTP > ${P.meta.ftpGoal} W · poids ${P.meta.weightGoal} kg (départ : ${P.meta.weightStart} kg, FTP ${P.meta.ftpDefault} W, soit ${(P.meta.ftpDefault / P.meta.weightStart).toFixed(2)} → ${(P.meta.ftpGoal / P.meta.weightGoal).toFixed(2)} W/kg).  \n`;
-md += `**Période :** 4 janvier → 4 avril 2027 (13 semaines). Test FTP de départ le 31/12/2026 (à confirmer), premier test CP le 13/01/2027.  \n`;
+md += `**Période :** 4 janvier → 4 avril 2027 (13 semaines). Premier test CP le 13/01/2027.  \n`;
 md += `**Référence :** ${P.meta.reference2026}\n\n`;
-md += `> Les watts ci-dessous sont calculés sur une FTP de **${FTP} W**, à remplacer par la valeur du 31/12, puis par CP / W′ après le 13/01. Dans l'application, ils se recalculent automatiquement après chaque test.\n\n`;
+md += `> Les watts ci-dessous sont calculés sur une FTP de **${FTP} W**, à remplacer par CP / W′ après le test du 13/01. Dans l'application, ils se recalculent automatiquement après chaque test.\n\n`;
 
 md += `## Principes\n\n` + P.principles.map((x) => `- ${x}`).join("\n") + "\n\n";
 
